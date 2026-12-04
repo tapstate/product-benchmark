@@ -1,0 +1,162 @@
+{
+ "system": "ts",
+ "players": 10002,
+ "ok": false,
+ "converged_after_s": 0.6,
+ "mismatches": {
+  "missing_doc": 0,
+  "extra_doc": 0,
+  "name_tier": 0,
+  "contacts": 50,
+  "bets_count": 71,
+  "total_wagered": 71,
+  "last_game": 10,
+  "dup_docs": 0
+ },
+ "samples": [
+  {
+   "id": 3,
+   "field": "contacts",
+   "want": {
+    "contacts": [
+     {
+      "id": 8,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c8@example.com"
+     },
+     {
+      "id": 9,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c9@example.com"
+     }
+    ]
+   },
+   "got": {
+    "contacts": [
+     {
+      "id": 7,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c7@example.com"
+     },
+     {
+      "id": 8,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c8@example.com"
+     },
+     {
+      "id": 9,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c9@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "field": "bets_count",
+   "want": {
+    "bets": 14
+   },
+   "got": {
+    "bets": 15
+   }
+  },
+  {
+   "id": 6,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 2792
+   },
+   "got": {
+    "total_wagered": 2967
+   }
+  },
+  {
+   "id": 8,
+   "field": "bets_count",
+   "want": {
+    "bets": 12
+   },
+   "got": {
+    "bets": 13
+   }
+  },
+  {
+   "id": 8,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 3073
+   },
+   "got": {
+    "total_wagered": 3152
+   }
+  },
+  {
+   "id": 325,
+   "field": "contacts",
+   "want": {
+    "contacts": [
+     {
+      "id": 973,
+      "player_id": 325,
+      "kind": "phone",
+      "value": "c973@example.com"
+     },
+     {
+      "id": 975,
+      "player_id": 325,
+      "kind": "email",
+      "value": "c975@example.com"
+     }
+    ]
+   },
+   "got": {
+    "contacts": [
+     {
+      "id": 973,
+      "player_id": 325,
+      "kind": "phone",
+      "value": "c973@example.com"
+     },
+     {
+      "id": 974,
+      "player_id": 325,
+      "kind": "phone",
+      "value": "c974@example.com"
+     },
+     {
+      "id": 975,
+      "player_id": 325,
+      "kind": "email",
+      "value": "c975@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": 472,
+   "field": "bets_count",
+   "want": {
+    "bets": 14
+   },
+   "got": {
+    "bets": 15
+   }
+  },
+  {
+   "id": 472,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 3244
+   },
+   "got": {
+    "total_wagered": 3672
+   }
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "system": "ts",
+ "cases": [
+  {
+   "case": "late bet keeps last_game, adds to totals",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "case": "newer bet sets last_game",
+   "ok": true,
+   "seconds": 0.47
+  },
+  {
+   "case": "deleting latest bet restores previous last_game",
+   "ok": true,
+   "seconds": 0.47
+  },
+  {
+   "case": "bet amount update",
+   "ok": true,
+   "seconds": 0.47
+  },
+  {
+   "case": "soft delete removes contact",
+   "ok": true,
+   "seconds": 0.91
+  },
+  {
+   "case": "undelete restores contact",
+   "ok": true,
+   "seconds": 0.24
+  },
+  {
+   "case": "contact move: old parent",
+   "ok": false,
+   "want": {
+    "id": 3,
+    "name": "Player 3",
+    "tier": "Platinum",
+    "contacts": [
+     {
+      "id": 8,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c8@example.com"
+     },
+     {
+      "id": 9,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c9@example.com"
+     }
+    ],
+    "bets": 8,
+    "total_wagered": 1762,
+    "last_game": "Roulette"
+   },
+   "got": {
+    "id": 3,
+    "name": "Player 3",
+    "tier": "Platinum",
+    "contacts": [
+     {
+      "id": 7,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c7@example.com"
+     },
+     {
+      "id": 8,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c8@example.com"
+     },
+     {
+      "id": 9,
+      "player_id": 3,
+      "kind": "phone",
+      "value": "c9@example.com"
+     }
+    ],
+    "bets": 8,
+    "total_wagered": 1762,
+    "last_game": "Roulette"
+   }
+  },
+  {
+   "case": "contact move: new parent",
+   "ok": true,
+   "seconds": 0.02
+  },
+  {
+   "case": "contact primary key change",
+   "ok": true,
+   "seconds": 0.48
+  },
+  {
+   "case": "bet move: old parent",
+   "ok": false,
+   "want": {
+    "id": 6,
+    "name": "Player 6",
+    "tier": "Bronze",
+    "contacts": [
+     {
+      "id": 16,
+      "player_id": 6,
+      "kind": "phone",
+      "value": "c16@example.com"
+     },
+     {
+      "id": 17,
+      "player_id": 6,
+      "kind": "phone",
+      "value": "c17@example.com"
+     },
+     {
+      "id": 18,
+      "player_id": 6,
+      "kind": "email",
+      "value": "c18@example.com"
+     }
+    ],
+    "bets": 14,
+    "total_wagered": 2899,
+    "last_game": "Roulette"
+   },
+   "got": {
+    "id": 6,
+    "name": "Player 6",
+    "tier": "Bronze",
+    "contacts": [
+     {
+      "id": 16,
+      "player_id": 6,
+      "kind": "phone",
+      "value": "c16@example.com"
+     },
+     {
+      "id": 17,
+      "player_id": 6,
+      "kind": "phone",
+      "value": "c17@example.com"
+     },
+     {
+      "id": 18,
+      "player_id": 6,
+      "kind": "email",
+      "value": "c18@example.com"
+     }
+    ],
+    "bets": 15,
+    "total_wagered": 3074,
+    "last_game": "Roulette"
+   }
+  },
+  {
+   "case": "bet move: new parent",
+   "ok": true,
+   "seconds": 0.04
+  },
+  {
+   "case": "bet primary key change",
+   "ok": true,
+   "seconds": 0.03
+  },
+  {
+   "case": "children before parent",
+   "ok": true,
+   "seconds": 0.47
+  },
+  {
+   "case": "parent hard delete removes document",
+   "ok": true,
+   "seconds": 0.4
+  },
+  {
+   "case": "multi-row transaction",
+   "ok": true,
+   "seconds": 0.69
+  }
+ ],
+ "passed": 13,
+ "total": 15
+}

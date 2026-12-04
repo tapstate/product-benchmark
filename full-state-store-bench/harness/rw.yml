@@ -1,0 +1,10 @@
+# RisingWave single-node (meta, frontend, compute and compactor in one process; state on a local volume)
+services:
+  risingwave:
+    image: risingwavelabs/risingwave:latest
+    command: single_node
+    mem_limit: 8g
+    ports: ["127.0.0.1:4566:4566"]
+    volumes: ["rw-data:/root/.risingwave"]
+volumes:
+  rw-data:

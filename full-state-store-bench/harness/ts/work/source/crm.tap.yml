@@ -1,0 +1,7 @@
+version: tapstate/v1
+kind: source
+id: crm
+connector: postgres
+config: { host: postgres, port: 5432, database: crm, schema: public, user: postgres, password: secret }
+mode: cdc
+tables: [ players, contacts ]

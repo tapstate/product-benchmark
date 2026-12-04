@@ -1,0 +1,314 @@
+{
+ "system": "ts",
+ "players": 10002,
+ "ok": false,
+ "converged_after_s": 1.1,
+ "mismatches": {
+  "missing_doc": 0,
+  "extra_doc": 0,
+  "name_tier": 0,
+  "contacts": 5534,
+  "bets_count": 2676,
+  "total_wagered": 2676,
+  "last_game": 0,
+  "dup_docs": 0
+ },
+ "samples": [
+  {
+   "id": 44,
+   "field": "contacts",
+   "want": {
+    "contacts": [
+     {
+      "id": 130,
+      "player_id": 44,
+      "kind": "email",
+      "value": "c130@example.com"
+     },
+     {
+      "id": 132,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "c132@example.com"
+     },
+     {
+      "id": 11934,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "c11934@example.com"
+     },
+     {
+      "id": 100001900,
+      "player_id": 44,
+      "kind": "email",
+      "value": "n100001900@example.com"
+     },
+     {
+      "id": 200001287,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n200001287@example.com"
+     },
+     {
+      "id": 300006220,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n300006220@example.com"
+     },
+     {
+      "id": 300006675,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n300006675@example.com"
+     }
+    ]
+   },
+   "got": {
+    "contacts": [
+     {
+      "id": 130,
+      "player_id": 44,
+      "kind": "email",
+      "value": "c130@example.com"
+     },
+     {
+      "id": 131,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "c131@example.com"
+     },
+     {
+      "id": 132,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "c132@example.com"
+     },
+     {
+      "id": 11934,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "c11934@example.com"
+     },
+     {
+      "id": 100001900,
+      "player_id": 44,
+      "kind": "email",
+      "value": "n100001900@example.com"
+     },
+     {
+      "id": 200001287,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n200001287@example.com"
+     },
+     {
+      "id": 300006220,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n300006220@example.com"
+     },
+     {
+      "id": 300006675,
+      "player_id": 44,
+      "kind": "phone",
+      "value": "n300006675@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "field": "contacts",
+   "want": {
+    "contacts": [
+     {
+      "id": 109,
+      "player_id": 37,
+      "kind": "email",
+      "value": "c109@example.com"
+     },
+     {
+      "id": 22579,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "c22579@example.com"
+     },
+     {
+      "id": 100004244,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "n100004244@example.com"
+     },
+     {
+      "id": 200007038,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n200007038@example.com"
+     },
+     {
+      "id": 300007508,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n300007508@example.com"
+     },
+     {
+      "id": 400005684,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "n400005684@example.com"
+     },
+     {
+      "id": 400005990,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n400005990@example.com"
+     }
+    ]
+   },
+   "got": {
+    "contacts": [
+     {
+      "id": 109,
+      "player_id": 37,
+      "kind": "email",
+      "value": "c109@example.com"
+     },
+     {
+      "id": 111,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "c111@example.com"
+     },
+     {
+      "id": 22579,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "c22579@example.com"
+     },
+     {
+      "id": 100004244,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "n100004244@example.com"
+     },
+     {
+      "id": 200007038,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n200007038@example.com"
+     },
+     {
+      "id": 300007508,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n300007508@example.com"
+     },
+     {
+      "id": 400005684,
+      "player_id": 37,
+      "kind": "phone",
+      "value": "n400005684@example.com"
+     },
+     {
+      "id": 400005990,
+      "player_id": 37,
+      "kind": "email",
+      "value": "n400005990@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": 94,
+   "field": "bets_count",
+   "want": {
+    "bets": 14
+   },
+   "got": {
+    "bets": 15
+   }
+  },
+  {
+   "id": 94,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 4502
+   },
+   "got": {
+    "total_wagered": 4800
+   }
+  },
+  {
+   "id": 137,
+   "field": "bets_count",
+   "want": {
+    "bets": 14
+   },
+   "got": {
+    "bets": 15
+   }
+  },
+  {
+   "id": 137,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 3601
+   },
+   "got": {
+    "total_wagered": 3641
+   }
+  },
+  {
+   "id": 38,
+   "field": "contacts",
+   "want": {
+    "contacts": [
+     {
+      "id": 113,
+      "player_id": 38,
+      "kind": "phone",
+      "value": "c113@example.com"
+     },
+     {
+      "id": 200001926,
+      "player_id": 38,
+      "kind": "email",
+      "value": "n200001926@example.com"
+     }
+    ]
+   },
+   "got": {
+    "contacts": [
+     {
+      "id": 112,
+      "player_id": 38,
+      "kind": "phone",
+      "value": "c112@example.com"
+     },
+     {
+      "id": 113,
+      "player_id": 38,
+      "kind": "phone",
+      "value": "c113@example.com"
+     },
+     {
+      "id": 200001926,
+      "player_id": 38,
+      "kind": "email",
+      "value": "n200001926@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "id": 61,
+   "field": "bets_count",
+   "want": {
+    "bets": 10
+   },
+   "got": {
+    "bets": 11
+   }
+  }
+ ]
+}

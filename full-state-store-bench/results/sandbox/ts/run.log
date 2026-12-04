@@ -1,0 +1,59 @@
+[16:16:43] fresh stack
+{"players": 10002, "contacts": 30000, "bets": 100000}
+ Volume bench_ts-installation Creating 
+ Volume bench_ts-installation Created 
+ Container bench-server-run-89be809d4f8d Creating 
+ Container bench-server-run-89be809d4f8d Created 
+connected to 127.0.0.1:8080 (cli 0.9.0, server 0.9.0)
+logged in as demo
+Tapstate CLI. Type 'help' for commands, 'exit' to quit.
+tapstate(demo@127.0.0.1:8080)> created  source  crm
+tapstate(demo@127.0.0.1:8080)> created  source  wagers
+tapstate(demo@127.0.0.1:8080)> crm (postgres)  2 tables
+  contacts             5 fields  pk(id)
+  players              3 fields  pk(id)
+tapstate(demo@127.0.0.1:8080)> wagers (mysql)  1 table
+  bets
+    id                   int  pk
+    player_id            int
+    game                 varchar(32)
+    amount               int
+    placed_at            datetime
+    index player_id (player_id)
+    index PRIMARY (id)  unique
+tapstate(demo@127.0.0.1:8080)> created  pipeline  player_360
+unchanged  source  crm
+unchanged  source  wagers
+tapstate(demo@127.0.0.1:8080)> player_360  running
+tapstate(demo@127.0.0.1:8080)> bye
+ Container bench-mongo-1 Running 
+ Container bench-browser-gateway-1 Running 
+ Container bench-server-1 Running 
+ Container bench-mongo-1 Waiting 
+ Container bench-mongo-1 Healthy 
+ Container bench-server-1 Waiting 
+ Container bench-server-1 Healthy 
+[16:17:45] pipeline started; waiting for initial load
+{"system": "ts", "players": 10002, "ok": true, "converged_after_s": 705.5, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}}
+[16:29:31] initial load wall: {"initial_load_s": 744.7}
+[16:29:33] scripted correctness
+{"system": "ts", "cases": [{"case": "late bet keeps last_game, adds to totals", "ok": true, "seconds": 0.7}, {"case": "newer bet sets last_game", "ok": true, "seconds": 0.47}, {"case": "deleting latest bet restores previous last_game", "ok": true, "seconds": 0.47}, {"case": "bet amount update", "ok": true, "seconds": 0.47}, {"case": "soft delete removes contact", "ok": true, "seconds": 0.91}, {"case": "undelete restores contact", "ok": true, "seconds": 0.24}, {"case": "contact move: old parent", "ok": false, "want": {"id": 3, "name": "Player 3", "tier": "Platinum", "contacts": [{"id": 8, "player_id": 3, "kind": "phone", "value": "c8@example.com"}, {"id": 9, "player_id": 3, "kind": "phone", "value": "c9@example.com"}], "bets": 8, "total_wagered": 1762, "last_game": "Roulette"}, "got": {"id": 3, "name": "Player 3", "tier": "Platinum", "contacts": [{"id": 7, "player_id": 3, "kind": "phone", "value": "c7@example.com"}, {"id": 8, "player_id": 3, "kind": "phone", "value": "c8@example.com"}, {"id": 9, "player_id": 3, "kind": "phone", "value": "c9@example.com"}], "bets": 8, "total_wagered": 1762, "last_game": "Roulette"}}, {"case": "contact move: new parent", "ok": true, "seconds": 0.02}, {"case": "contact primary key change", "ok": true, "seconds": 0.48}, {"case": "bet move: old parent", "ok": false, "want": {"id": 6, "name": "Player 6", "tier": "Bronze", "contacts": [{"id": 16, "player_id": 6, "kind": "phone", "value": "c16@example.com"}, {"id": 17, "player_id": 6, "kind": "phone", "value": "c17@example.com"}, {"id": 18, "player_id": 6, "kind": "email", "value": "c18@example.com"}], "bets": 14, "total_wagered": 2899, "last_game": "Roulette"}, "got": {"id": 6, "name": "Player 6", "tier": "Bronze", "contacts": [{"id": 16, "player_id": 6, "kind": "phone", "value": "c16@example.com"}, {"id": 17, "player_id": 6, "kind": "phone", "value": "c17@example.com"}, {"id": 18, "player_id": 6, "kind": "email", "value": "c18@example.com"}], "bets": 15, "total_wagered": 3074, "last_game": "Roulette"}}, {"case": "bet move: new parent", "ok": true, "seconds": 0.04}, {"case": "bet primary key change", "ok": true, "seconds": 0.03}, {"case": "children before parent", "ok": true, "seconds": 0.47}, {"case": "parent hard delete removes document", "ok": true, "seconds": 0.4}, {"case": "multi-row transaction", "ok": true, "seconds": 0.69}], "passed": 13, "total": 15}
+[16:33:41] step 10/s
+{"system": "ts", "rate_offered": 10.0, "secs": 90.0, "applied_per_s": 10.1, "latency": {"name": {"n": 377, "pending": 0, "p50": 0.7029943466186523, "p95": 1.1282920837402344, "p99": 1.3234529495239258, "max": 1.517777681350708}, "bet": {"n": 378, "pending": 0, "p50": 0.34676122665405273, "p95": 0.5674843788146973, "p99": 0.6054000854492188, "max": 0.7742674350738525}}, "latency_first_half_p50": {"name": 0.7033593654632568, "bet": 0.3531014919281006}, "latency_second_half_p50": {"name": 0.7029943466186523, "bet": 0.34560060501098633}, "unarrived_after_grace": 6, "mongo_ops_per_s": {"insert": 0.0, "query": 549.5, "update": 113.8, "delete": 0.3, "getmore": 9.0, "command": 283.3, "tx_started": 75.5, "tx_committed": 75.0, "bytes_in": 1115035.8, "bytes_out": 1972393.2}, "kill": {}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 0.8, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 18, "bets_count": 26, "total_wagered": 26, "last_game": 2, "dup_docs": 0}}
+[16:39:18] step 25/s
+{"system": "ts", "rate_offered": 25.0, "secs": 90.0, "applied_per_s": 17.6, "latency": {"name": {"n": 375, "pending": 0, "p50": 0.8232345581054688, "p95": 1.42330002784729, "p99": 1.7424333095550537, "max": 2.1504290103912354}, "bet": {"n": 376, "pending": 0, "p50": 0.4212830066680908, "p95": 0.880828857421875, "p99": 1.3646621704101562, "max": 1.7328665256500244}}, "latency_first_half_p50": {"name": 0.7967841625213623, "bet": 0.4016268253326416}, "latency_second_half_p50": {"name": 0.8668205738067627, "bet": 0.47153258323669434}, "unarrived_after_grace": 4, "mongo_ops_per_s": {"insert": 0.0, "query": 641.2, "update": 154.8, "delete": 0.3, "getmore": 9.2, "command": 334.1, "tx_started": 93.9, "tx_committed": 90.1, "bytes_in": 2323008.5, "bytes_out": 2359765.0}, "kill": {}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 0.6, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 50, "bets_count": 71, "total_wagered": 71, "last_game": 10, "dup_docs": 0}}
+[16:44:54] step 50/s
+{"system": "ts", "rate_offered": 50.0, "secs": 90.0, "applied_per_s": 31.3, "latency": {"name": {"n": 375, "pending": 0, "p50": 0.9472956657409668, "p95": 2.1734719276428223, "p99": 2.785078525543213, "max": 3.042813539505005}, "bet": {"n": 376, "pending": 0, "p50": 1.1636316776275635, "p95": 5.111878395080566, "p99": 5.711689472198486, "max": 5.854926824569702}}, "latency_first_half_p50": {"name": 0.7784934043884277, "bet": 0.41947221755981445}, "latency_second_half_p50": {"name": 1.2479944229125977, "bet": 3.885376214981079}, "unarrived_after_grace": 8, "mongo_ops_per_s": {"insert": 0.0, "query": 785.2, "update": 205.4, "delete": 0.3, "getmore": 10.7, "command": 388.8, "tx_started": 113.4, "tx_committed": 113.1, "bytes_in": 3905142.1, "bytes_out": 2922247.5}, "kill": {}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 0.6, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 117, "bets_count": 126, "total_wagered": 126, "last_game": 12, "dup_docs": 0}}
+[16:50:30] step 100/s
+{"system": "ts", "rate_offered": 100.0, "secs": 90.0, "applied_per_s": 62.8, "latency": {"name": {"n": 375, "pending": 0, "p50": 2.059689521789551, "p95": 20.883729457855225, "p99": 21.80018448829651, "max": 23.006037712097168}, "bet": {"n": 376, "pending": 0, "p50": 3.9906535148620605, "p95": 36.29488706588745, "p99": 36.94963574409485, "max": 37.644253730773926}}, "latency_first_half_p50": {"name": 1.0029346942901611, "bet": 0.5773084163665771}, "latency_second_half_p50": {"name": 10.857028007507324, "bet": 30.923941135406494}, "unarrived_after_grace": 4, "mongo_ops_per_s": {"insert": 0.0, "query": 941.1, "update": 265.9, "delete": 0.3, "getmore": 9.6, "command": 405.0, "tx_started": 120.0, "tx_committed": 119.3, "bytes_in": 3942242.3, "bytes_out": 3227411.7}, "kill": {}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 0.6, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 242, "bets_count": 259, "total_wagered": 259, "last_game": 18, "dup_docs": 0}}
+[16:56:06] burst
+{"system": "ts", "events": 198137, "generate_s": 30.0, "generate_rate": 6601.2, "drained": true, "drain_end_s": 2301.4, "lag_after_generation_s": {"name": 2009.0, "bet": 2271.4}, "processed_rate": 86.1, "mongo_ops_per_s": {"insert": 0.0, "query": 830.7, "update": 366.0, "delete": 0.1, "getmore": 5.3, "command": 329.5, "tx_started": 110.8, "tx_committed": 110.1, "bytes_in": 2030411.1, "bytes_out": 2902452.0}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 128.3, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 5535, "bets_count": 2674, "total_wagered": 2674, "last_game": 0, "dup_docs": 0}}
+[17:38:43] kill -9 under load at 20/s
+{"system": "ts", "rate_offered": 20.0, "secs": 180.0, "applied_per_s": 16.7, "latency": {"name": {"n": 825, "pending": 0, "p50": 6.1818037033081055, "p95": 37.256877183914185, "p99": 43.85710000991821, "max": 45.457030057907104}, "bet": {"n": 825, "pending": 0, "p50": 11.441577434539795, "p95": 43.86892771720886, "p99": 50.4687659740448, "max": 52.068859815597534}}, "latency_first_half_p50": {"name": 1.1718640327453613, "bet": 0.6990528106689453}, "latency_second_half_p50": {"name": 6.860461711883545, "bet": 13.168528318405151}, "unarrived_after_grace": 7, "mongo_ops_per_s": {"insert": 0.1, "query": 552.3, "update": 134.3, "delete": 0.2, "getmore": 8.7, "command": 269.0, "tx_started": 77.4, "tx_committed": 75.9, "bytes_in": 4668156.6, "bytes_out": 2049771.3}, "kill": {"killed_at_s": 60.0, "restarted_at_s": 75.7}}
+{"system": "ts", "players": 10002, "ok": false, "converged_after_s": 1.1, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 5534, "bets_count": 2676, "total_wagered": 2676, "last_game": 0, "dup_docs": 0}}
+[17:54:51] done

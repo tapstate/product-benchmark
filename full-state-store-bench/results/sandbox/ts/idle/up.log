@@ -1,0 +1,33 @@
+ Volume bench_ts-installation Creating 
+ Volume bench_ts-installation Created 
+ Container bench-server-run-51f7abf95e70 Creating 
+ Container bench-server-run-51f7abf95e70 Created 
+connected to 127.0.0.1:8080 (cli 0.9.0, server 0.9.0)
+logged in as demo
+Tapstate CLI. Type 'help' for commands, 'exit' to quit.
+tapstate(demo@127.0.0.1:8080)> created  source  crm
+tapstate(demo@127.0.0.1:8080)> created  source  wagers
+tapstate(demo@127.0.0.1:8080)> crm (postgres)  2 tables
+  contacts             5 fields  pk(id)
+  players              3 fields  pk(id)
+tapstate(demo@127.0.0.1:8080)> wagers (mysql)  1 table
+  bets
+    id                   int  pk
+    player_id            int
+    game                 varchar(32)
+    amount               int
+    placed_at            datetime
+    index player_id (player_id)
+    index PRIMARY (id)  unique
+tapstate(demo@127.0.0.1:8080)> created  pipeline  player_360
+unchanged  source  crm
+unchanged  source  wagers
+tapstate(demo@127.0.0.1:8080)> player_360  running
+tapstate(demo@127.0.0.1:8080)> bye
+ Container bench-server-1 Running 
+ Container bench-mongo-1 Running 
+ Container bench-browser-gateway-1 Running 
+ Container bench-mongo-1 Waiting 
+ Container bench-mongo-1 Healthy 
+ Container bench-server-1 Waiting 
+ Container bench-server-1 Healthy 
