@@ -1,0 +1,208 @@
+{
+ "system": "rw",
+ "case": "b1a_poison",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "poison: PG timestamp 'infinity' as deleted_at"
+  },
+  {
+   "t": 120.2,
+   "step": "check PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    101
+   ]
+  },
+  {
+   "t": 121.5,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 121.5,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 122.2,
+   "step": "check PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "t": 122.2,
+   "step": "poison: MySQL zero date"
+  },
+  {
+   "t": 123.6,
+   "step": "check MySQL zero date: affected and later rows",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 124.8,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 124.8,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 124.9,
+   "step": "check MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 125.7,
+   "step": "ALTER bets.amount to NULL-able"
+  },
+  {
+   "t": 125.7,
+   "step": "poison: NULL amount after the column became NULL-able"
+  },
+  {
+   "t": 126.5,
+   "step": "check NULL amount after the column became NULL-able: affected and later rows",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "t": 127.8,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 127.8,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 128.5,
+   "step": "check NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "checks": [
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    101
+   ],
+   "sample": {
+    "101": {
+     "want": {
+      "id": 101,
+      "name": "Player 101",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 302,
+        "player_id": 101,
+        "kind": "email",
+        "value": "c302@example.com",
+        "verifications": [
+         {
+          "id": 302,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 303,
+        "player_id": 101,
+        "kind": "email",
+        "value": "c303@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 17,
+      "total_wagered": 5411,
+      "last_game": "Baccarat",
+      "bio": null
+     },
+     "got": {
+      "id": 101,
+      "name": "Player 101",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 301,
+        "player_id": 101,
+        "kind": "email",
+        "value": "c301@example.com",
+        "verifications": []
+       },
+       {
+        "id": 302,
+        "player_id": 101,
+        "kind": "email",
+        "value": "c302@example.com",
+        "verifications": [
+         {
+          "id": 302,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 303,
+        "player_id": 101,
+        "kind": "email",
+        "value": "c303@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 17,
+      "total_wagered": 5411,
+      "last_game": "Baccarat",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "check": "MySQL zero date: affected and later rows",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: affected and later rows",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "started": "2026-12-05T03:44:07Z",
+ "errors_in_logs": {
+  "count": 1,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T03:44:08.586488532Z  WARN            rw-streaming actor{otel.name=\"Actor 16\" actor_id=16 prev_epoch=11744512968163328 curr_epoch=11744513033699328}:executor{otel.name=\"StreamCdcScan 1000002716\"}: risingwave_connector::parser::chunk_builder: failed to parse non-pk column, padding with `NULL` error=Cannot parse value `9223372036825200000` with type `u64` into expected type `Timestamp` col"
+  ],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 129.8
+}

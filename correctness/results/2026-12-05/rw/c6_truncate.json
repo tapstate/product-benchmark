@@ -1,0 +1,318 @@
+{
+ "system": "rw",
+ "case": "c6_truncate",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "PG TRUNCATE verifications (third level)"
+  },
+  {
+   "t": 91.2,
+   "step": "full check after PG TRUNCATE",
+   "ok": false,
+   "seconds": 91.2,
+   "mismatches": {
+    "contacts": 1830
+   }
+  },
+  {
+   "t": 91.2,
+   "step": "verifications re-inserted"
+  },
+  {
+   "t": 91.4,
+   "step": "full check after re-insert",
+   "ok": true,
+   "seconds": 0.1,
+   "mismatches": {}
+  },
+  {
+   "t": 91.8,
+   "step": "MySQL TRUNCATE bets"
+  },
+  {
+   "t": 184.3,
+   "step": "full check after MySQL TRUNCATE",
+   "ok": false,
+   "seconds": 92.6,
+   "mismatches": {
+    "bets_count": 2001,
+    "total_wagered": 2001,
+    "last_game": 2001
+   }
+  },
+  {
+   "t": 184.8,
+   "step": "bets re-inserted"
+  },
+  {
+   "t": 185.1,
+   "step": "full check after re-insert",
+   "ok": true,
+   "seconds": 0.3,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "after PG TRUNCATE",
+   "ok": false,
+   "seconds": 91.2,
+   "mismatches": {
+    "contacts": 1830
+   },
+   "samples": [
+    {
+     "id": 1,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 1,
+        "player_id": 1,
+        "kind": "phone",
+        "value": "c1@example.com",
+        "verifications": []
+       },
+       {
+        "id": 2,
+        "player_id": 1,
+        "kind": "phone",
+        "value": "c2@example.com",
+        "verifications": []
+       },
+       {
+        "id": 3,
+        "player_id": 1,
+        "kind": "email",
+        "value": "c3@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 1,
+        "player_id": 1,
+        "kind": "phone",
+        "value": "c1@example.com",
+        "verifications": []
+       },
+       {
+        "id": 2,
+        "player_id": 1,
+        "kind": "phone",
+        "value": "c2@example.com",
+        "verifications": [
+         {
+          "id": 2,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 3,
+        "player_id": 1,
+        "kind": "email",
+        "value": "c3@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 2,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 4,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c4@example.com",
+        "verifications": []
+       },
+       {
+        "id": 5,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c5@example.com",
+        "verifications": []
+       },
+       {
+        "id": 6,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c6@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 4,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c4@example.com",
+        "verifications": [
+         {
+          "id": 4,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 5,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c5@example.com",
+        "verifications": []
+       },
+       {
+        "id": 6,
+        "player_id": 2,
+        "kind": "email",
+        "value": "c6@example.com",
+        "verifications": [
+         {
+          "id": 6,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 3,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 7,
+        "player_id": 3,
+        "kind": "phone",
+        "value": "c7@example.com",
+        "verifications": []
+       },
+       {
+        "id": 8,
+        "player_id": 3,
+        "kind": "email",
+        "value": "c8@example.com",
+        "verifications": []
+       },
+       {
+        "id": 9,
+        "player_id": 3,
+        "kind": "email",
+        "value": "c9@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 7,
+        "player_id": 3,
+        "kind": "phone",
+        "value": "c7@example.com",
+        "verifications": []
+       },
+       {
+        "id": 8,
+        "player_id": 3,
+        "kind": "email",
+        "value": "c8@example.com",
+        "verifications": [
+         {
+          "id": 8,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 9,
+        "player_id": 3,
+        "kind": "email",
+        "value": "c9@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "after re-insert",
+   "ok": true,
+   "seconds": 0.1,
+   "mismatches": {},
+   "samples": []
+  },
+  {
+   "check": "after MySQL TRUNCATE",
+   "ok": false,
+   "seconds": 92.6,
+   "mismatches": {
+    "bets_count": 2001,
+    "total_wagered": 2001,
+    "last_game": 2001
+   },
+   "samples": [
+    {
+     "id": 1,
+     "field": "bets_count",
+     "want": {
+      "bets": 0
+     },
+     "got": {
+      "bets": 13
+     }
+    },
+    {
+     "id": 1,
+     "field": "total_wagered",
+     "want": {
+      "total_wagered": 0
+     },
+     "got": {
+      "total_wagered": 2131
+     }
+    },
+    {
+     "id": 1,
+     "field": "last_game",
+     "want": {
+      "last_game": null
+     },
+     "got": {
+      "last_game": "Craps"
+     }
+    }
+   ]
+  },
+  {
+   "check": "after re-insert",
+   "ok": true,
+   "seconds": 0.3,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T03:46:45Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 187.7
+}

@@ -1,0 +1,329 @@
+{
+ "system": "ts",
+ "case": "c1c_minimal_pg",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "contacts REPLICA IDENTITY DEFAULT"
+  },
+  {
+   "t": 0.0,
+   "step": "contact moves 161 -> 162 with only the key in the old image",
+   "contact": 481
+  },
+  {
+   "t": 120.1,
+   "step": "check move under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    161
+   ]
+  },
+  {
+   "t": 120.1,
+   "step": "soft delete under minimal image",
+   "contact": 487
+  },
+  {
+   "t": 240.5,
+   "step": "check soft delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    163
+   ]
+  },
+  {
+   "t": 240.5,
+   "step": "hard delete under minimal image",
+   "contact": 490
+  },
+  {
+   "t": 360.8,
+   "step": "check hard delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    164
+   ]
+  },
+  {
+   "t": 360.8,
+   "step": "contacts REPLICA IDENTITY FULL again"
+  },
+  {
+   "t": 451.5,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "= null : after.deleted_at == null could not be evaluated for a row: evaluation error at <input>:45: key 'deleted_at' is not present in map.., solution=Check the expression against the fields and types the row actually carries at runtime.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 467.1,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 647.7,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 689.5,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 926.5,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 237.0,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "move under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    161
+   ],
+   "sample": {
+    "161": {
+     "want": {
+      "id": 161,
+      "name": "Player 948803",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 482,
+        "player_id": 161,
+        "kind": "phone",
+        "value": "v482",
+        "verifications": [
+         {
+          "id": 482,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 483,
+        "player_id": 161,
+        "kind": "email",
+        "value": "v483",
+        "verifications": []
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 2948,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 161,
+      "name": "Player 948803",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 481,
+        "player_id": 161,
+        "kind": "email",
+        "value": "v481",
+        "verifications": []
+       },
+       {
+        "id": 482,
+        "player_id": 161,
+        "kind": "phone",
+        "value": "v482",
+        "verifications": [
+         {
+          "id": 482,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 483,
+        "player_id": 161,
+        "kind": "email",
+        "value": "v483",
+        "verifications": []
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 2948,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "soft delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    163
+   ],
+   "sample": {
+    "163": {
+     "want": {
+      "id": 163,
+      "name": "Player 163",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 489,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v489",
+        "verifications": []
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 3186,
+      "last_game": "Poker",
+      "bio": null
+     },
+     "got": {
+      "id": 163,
+      "name": "Player 163",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 487,
+        "player_id": 163,
+        "kind": "phone",
+        "value": "v487",
+        "verifications": []
+       },
+       {
+        "id": 489,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v489",
+        "verifications": []
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 3186,
+      "last_game": "Poker",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "hard delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    164
+   ],
+   "sample": {
+    "164": {
+     "want": {
+      "id": 164,
+      "name": "Player 858194",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 491,
+        "player_id": 164,
+        "kind": "phone",
+        "value": "v491",
+        "verifications": []
+       },
+       {
+        "id": 492,
+        "player_id": 164,
+        "kind": "email",
+        "value": "v492",
+        "verifications": [
+         {
+          "id": 492,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2372,
+      "last_game": "Poker",
+      "bio": null
+     },
+     "got": {
+      "id": 164,
+      "name": "Player 858194",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 490,
+        "player_id": 164,
+        "kind": "phone",
+        "value": "v490",
+        "verifications": [
+         {
+          "id": 490,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 491,
+        "player_id": 164,
+        "kind": "phone",
+        "value": "v491",
+        "verifications": []
+       },
+       {
+        "id": 492,
+        "player_id": 164,
+        "kind": "email",
+        "value": "v492",
+        "verifications": [
+         {
+          "id": 492,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2372,
+      "last_game": "Poker",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 237.0,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T03:24:38Z",
+ "errors_in_logs": {
+  "count": 28,
+  "first": [
+   "bench-server-1: 2026-12-05T03:26:39.481Z  INFO 1 --- [] [] [] [rative.thread-0] c.h.j.i.e.TaskletExecutionService        : [127.0.0.1]:5701 [e5ea9b1b-091b-451a-8656-f265335827c2] [5.7.0] Exception in ProcessorTasklet{player_360/live_contacts#0}",
+   "bench-server-1: io.tapstate.core.common.TapstateException: TS0450001 {detail=evaluation error at <input>:45: key 'deleted_at' is not present in map., expr=op == 'd' ? before.deleted_at == null : after.deleted_at == null}",
+   "bench-server-1: Caused by: dev.cel.runtime.CelEvaluationException: evaluation error at <input>:45: key 'deleted_at' is not present in map.",
+   "bench-server-1: \tat dev.cel.runtime.CelEvaluationExceptionBuilder.build(CelEvaluationExceptionBuilder.java:64)",
+   "bench-server-1: Caused by: java.lang.IllegalArgumentException: key 'deleted_at' is not present in map.",
+   "bench-server-1: 2026-12-05T03:26:39.661Z ERROR 1 --- [] [] [] [ached.thread-14] c.hazelcast.jet.impl.MasterJobContext    : [127.0.0.1]:5701 [e5ea9b1b-091b-451a-8656-f265335827c2] [5.7.0] Execution of job 'player_360', execution 1065-47b2-fc01-0001 failed"
+  ],
+  "last": [
+   "bench-server-1: diagnostic={code=TS0450001, message=Expression op == 'd' ? before.deleted_at == null : after.deleted_at == null could not be evaluated for a row: evaluation error at <input>:45: key 'deleted_at' is not present in map.., solution=Check the expression against the fields and types the row actually carries at runtime., stackTrace=io.tapstate.core.common.TapstateException",
+   "bench-server-1: Caused by: dev.cel.runtime.CelEvaluationException",
+   "bench-server-1: \tat dev.cel.runtime.CelEvaluationExceptionBuilder.build(CelEvaluationExceptionBuilder.java:64)"
+  ]
+ },
+ "state_end": "= null : after.deleted_at == null could not be evaluated for a row: evaluation error at <input>:45: key 'deleted_at' is not present in map.., solution=Check the expression against the fields and types the row actually carries at runtime.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "rebuilt",
+ "seconds": 926.5
+}

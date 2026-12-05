@@ -1,0 +1,214 @@
+{
+ "system": "flink",
+ "case": "b1a_oversize",
+ "steps": [
+  {
+   "t": 0.1,
+   "step": "17 MB bio on 191 (over the 16 MB BSON limit)"
+  },
+  {
+   "t": 120.5,
+   "step": "check oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ]
+  },
+  {
+   "t": 211.4,
+   "step": "other changes still flowing",
+   "ok": false,
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "FAILED: org.apache.kafka.connect.errors.ConnectException: Unrecoverable exception from producer send callback\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.maybeThrowProducerSendException(WorkerSourceTask.java:340)\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.prepareToPollTask(WorkerSourceT"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 211.4,
+   "step": "bio set back to NULL"
+  },
+  {
+   "t": 211.6,
+   "step": "check after removing the oversized value",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "t": 302.5,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "FAILED: org.apache.kafka.connect.errors.ConnectException: Unrecoverable exception from producer send callback\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.maybeThrowProducerSendException(WorkerSourceTask.java:340)\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.prepareToPollTask(WorkerSourceT"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 312.8,
+   "step": "restart processing component",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 493.8,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 537.8,
+   "step": "rebuild",
+   "out": "exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 05, 2026 5:38:28 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)"
+  },
+  {
+   "t": 612.3,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 74.5,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ],
+   "sample": {
+    "191": {
+     "want": {
+      "id": 191,
+      "name": "Player 892139",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 571,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v571",
+        "verifications": []
+       },
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3683,
+      "last_game": "Slots",
+      "bio": "<17000000 characters: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...>"
+     },
+     "got": {
+      "id": 191,
+      "name": "Player 892139",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 571,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v571",
+        "verifications": []
+       },
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3683,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after removing the oversized value",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 74.5,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T05:29:38Z",
+ "errors_in_logs": {
+  "count": 6,
+  "first": [
+   "bench-connect-1: 2026-12-05 05:29:39,525 ERROR  ||  WorkerSourceTask{id=crm-0} failed to send record to crm.public.players:    [org.apache.kafka.connect.runtime.AbstractWorkerSourceTask]",
+   "bench-connect-1: org.apache.kafka.common.errors.RecordTooLargeException: The message is 17000662 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.",
+   "bench-connect-1: 2026-12-05 05:29:44,530 ERROR  ||  WorkerSourceTask{id=crm-0} Task threw an uncaught and unrecoverable exception. Task is being killed and will not recover until manually restarted   [org.apache.kafka.connect.runtime.WorkerTask]",
+   "bench-connect-1: org.apache.kafka.connect.errors.ConnectException: Unrecoverable exception from producer send callback",
+   "bench-connect-1: \tat org.apache.kafka.connect.runtime.WorkerSourceTask.maybeThrowProducerSendException(WorkerSourceTask.java:340)",
+   "bench-connect-1: Caused by: org.apache.kafka.common.errors.RecordTooLargeException: The message is 17000662 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration."
+  ],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "FAILED: org.apache.kafka.connect.errors.ConnectException: Unrecoverable exception from producer send callback\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.maybeThrowProducerSendException(WorkerSourceTask.java:340)\n\tat org.apache.kafka.connect.runtime.WorkerSourceTask.prepareToPollTask(WorkerSourceT"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "rebuilt",
+ "seconds": 612.3
+}

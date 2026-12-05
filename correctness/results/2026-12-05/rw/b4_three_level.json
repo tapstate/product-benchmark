@@ -1,0 +1,181 @@
+{
+ "system": "rw",
+ "case": "b4_three_level",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "b moves to another parent with its c",
+   "contact": 75001417
+  },
+  {
+   "t": 2.0,
+   "step": "check b move: old and new parent",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "t": 2.0,
+   "step": "b primary key change, c follows in the same transaction",
+   "contact": 428
+  },
+  {
+   "t": 3.4,
+   "step": "check b rekey with c",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 3.4,
+   "step": "b primary key change, c left on the old key",
+   "contact": 430
+  },
+  {
+   "t": 5.3,
+   "step": "check b rekey, orphaned c leaves",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "t": 5.4,
+   "step": "c moves to a b under another parent",
+   "frm": 434,
+   "to": 436
+  },
+  {
+   "t": 7.3,
+   "step": "check c move",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "t": 7.3,
+   "step": "b soft-deleted with c",
+   "contact": 440
+  },
+  {
+   "t": 8.0,
+   "step": "check b soft delete",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "t": 8.0,
+   "step": "b undeleted"
+  },
+  {
+   "t": 8.8,
+   "step": "check b undelete brings c back",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "t": 8.8,
+   "step": "c arrives before its b"
+  },
+  {
+   "t": 10.8,
+   "step": "b inserted"
+  },
+  {
+   "t": 12.1,
+   "step": "check c before b",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 12.1,
+   "step": "b hard-deleted, c kept",
+   "contact": 446
+  },
+  {
+   "t": 12.9,
+   "step": "check b hard delete",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "t": 12.9,
+   "step": "b re-inserted"
+  },
+  {
+   "t": 14.2,
+   "step": "check b re-insert brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 14.2,
+   "step": "c deleted"
+  },
+  {
+   "t": 14.9,
+   "step": "check c delete",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "checks": [
+  {
+   "check": "b move: old and new parent",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "check": "b rekey with c",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "b rekey, orphaned c leaves",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "check": "c move",
+   "ok": true,
+   "seconds": 2.0
+  },
+  {
+   "check": "b soft delete",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "check": "b undelete brings c back",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "check": "c before b",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "b hard delete",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "check": "b re-insert brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "c delete",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "started": "2026-12-05T03:49:57Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 16.2
+}

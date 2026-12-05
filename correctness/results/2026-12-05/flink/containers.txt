@@ -1,0 +1,8 @@
+bench-connect-1 debezium/connect:2.7.3.Final
+bench-taskmanager-1 flink:1.20.3-java17
+bench-jobmanager-1 flink:1.20.3-java17
+bench-kafka-1 apache/kafka:3.9.1
+bench-postgres-1 postgres:16
+bench-mongo-1 mongo:7.0
+bench-mysql-1 mysql:8.0
+mongo mongo:7.0

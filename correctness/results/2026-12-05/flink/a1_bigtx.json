@@ -1,0 +1,140 @@
+{
+ "system": "flink",
+ "case": "a1_bigtx",
+ "steps": [
+  {
+   "t": 20.1,
+   "step": "MySQL: one transaction updating every bet",
+   "rows": 23081,
+   "commit_s": 0.1
+  },
+  {
+   "t": 20.2,
+   "step": "PG: one transaction updating every contact",
+   "rows": 6299,
+   "commit_s": 0.1
+  },
+  {
+   "t": 304.7,
+   "step": "full check big transactions applied",
+   "ok": true,
+   "seconds": 284.5,
+   "mismatches": {}
+  },
+  {
+   "t": 304.9,
+   "step": "C8: another all-bets transaction"
+  },
+  {
+   "t": 318.2,
+   "step": "C8: kill -9 3 s after commit, restart after 10 s",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 337.7,
+   "step": "full check after kill during big transaction",
+   "ok": true,
+   "seconds": 19.5,
+   "mismatches": {}
+  },
+  {
+   "t": 337.7,
+   "step": "load finished",
+   "applied_per_s": 0.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.45818614959716797,
+     "p95": 0.7020649909973145,
+     "p99": 3.657280445098877,
+     "max": 5.823689699172974
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.4390113353729248,
+     "p95": 0.5242350101470947,
+     "p99": 6.090253114700317,
+     "max": 8.690732955932617
+    }
+   },
+   "unarrived_after_grace": 0
+  }
+ ],
+ "checks": [
+  {
+   "check": "big transactions applied",
+   "ok": true,
+   "seconds": 284.5,
+   "mismatches": {},
+   "samples": []
+  },
+  {
+   "check": "after kill during big transaction",
+   "ok": true,
+   "seconds": 19.5,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:10:58Z",
+ "load": {
+  "applied_per_s": 0.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.45818614959716797,
+    "p95": 0.7020649909973145,
+    "p99": 3.657280445098877,
+    "max": 5.823689699172974
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.4390113353729248,
+    "p95": 0.5242350101470947,
+    "p99": 6.090253114700317,
+    "max": 8.690732955932617
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 18,
+  "first": [
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-1",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-0",
+   "bench-jobmanager-1: 2026-12-05 04:16:06,709 WARN  org.apache.pekko.remote.ReliableDeliverySupervisor           [] - Association with remote system [pekko.tcp://flink@172.18.0.8:35887] has failed, address is now gated for [50] ms. Reason: [Disassociated] ",
+   "bench-jobmanager-1: 2026-12-05 04:16:15,497 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       [] - Join[34] -> Calc[35] (1/2) (48af119e778271e12302e7221558d6c0_e7acaffeb06bd67a58a3bd358b640c77_0_0) switched from RUNNING to FAILED on 172.18.0.8:35887-a07f0a @ bench-taskmanager-1.bench_default (dataPort=45669).",
+   "bench-jobmanager-1: java.util.concurrent.TimeoutException: The heartbeat of TaskManager with id 172.18.0.8:35887-a07f0a timed out.",
+   "bench-jobmanager-1: 2026-12-05 04:16:15,505 WARN  org.apache.flink.runtime.checkpoint.CheckpointFailureManager [] - Failed to trigger or complete checkpoint 39 for job 4e2db57f3099b28cf89e126bbe7dd3ee. (0 consecutive failed attempts so far)"
+  ],
+  "last": [
+   "bench-jobmanager-1: 2026-12-05 04:16:21,810 WARN  org.apache.flink.runtime.jobmaster.slotpool.DeclarativeSlotPoolBridge [] - Could not acquire the minimum required resources, failing slot requests. Acquired: []. Current slot pool status: Registered TMs: 0, registered slots: 0 free slots: 0",
+   "bench-jobmanager-1: 2026-12-05 04:16:21,811 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       [] - Source: players[1] -> MiniBatchAssigner[2] -> DropUpdateBefore[3] (2/2) (48af119e778271e12302e7221558d6c0_cbc357ccb763df2852fee8c4fc7d55f2_1_3) switched from SCHEDULED to FAILED on [unassigned resource].",
+   "bench-jobmanager-1: org.apache.flink.runtime.jobmanager.scheduler.NoResourceAvailableException: Could not acquire the minimum required resources."
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 339.1
+}

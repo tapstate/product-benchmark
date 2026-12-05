@@ -1,0 +1,60 @@
+{
+ "system": "rw",
+ "case": "c3_torn",
+ "steps": [
+  {
+   "t": 20.8,
+   "step": "check final state of 121",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "t": 22.8,
+   "step": "torn transaction states observed",
+   "torn": 20,
+   "distinct_states": 41,
+   "examples": [
+    [
+     "tx-0",
+     "c361@example.com"
+    ],
+    [
+     "tx-1",
+     "tx-0"
+    ],
+    [
+     "tx-2",
+     "tx-1"
+    ],
+    [
+     "tx-3",
+     "tx-2"
+    ],
+    [
+     "tx-4",
+     "tx-3"
+    ]
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "final state of 121",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "started": "2026-12-05T03:46:21Z",
+ "torn_states": 20,
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 24.1
+}
