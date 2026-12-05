@@ -1,0 +1,37 @@
+[23:31:16] wipe
+[23:31:33] tiers up
+{"players": 2002, "contacts": 6000, "bets": 20000}
+connected to 127.0.0.1:8080 (cli 0.9.0, server 0.9.0)
+logged in as demo
+Tapstate CLI. Type 'help' for commands, 'exit' to quit.
+tapstate(demo@127.0.0.1:8080)> created  source  crm
+tapstate(demo@127.0.0.1:8080)> created  source  wagers
+tapstate(demo@127.0.0.1:8080)> crm (postgres)  2 tables
+  contacts             5 fields  pk(id)
+  players              3 fields  pk(id)
+tapstate(demo@127.0.0.1:8080)> wagers (mysql)  1 table
+  bets
+    id                   int  pk
+    player_id            int
+    game                 varchar(32)
+    amount               int
+    placed_at            datetime
+    index player_id (player_id)
+    index PRIMARY (id)  unique
+tapstate(demo@127.0.0.1:8080)> created  pipeline  player_360
+unchanged  source  crm
+unchanged  source  wagers
+tapstate(demo@127.0.0.1:8080)> player_360  running
+tapstate(demo@127.0.0.1:8080)> bye
+[23:32:33] pipeline started; waiting for initial load
+{"system": "ts", "players": 2002, "ok": true, "converged_after_s": 147.9, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[23:35:02] initial load wall: {"initial_load_s": 191.0}
+[23:35:02] step 20/s
+{"system": "ts", "rate_offered": 20.0, "secs": 60.0, "applied_per_s": 20.1, "latency": {"name": {"n": 225, "pending": 0, "p50": 0.5892903804779053, "p95": 0.9991617202758789, "p99": 1.2235438823699951, "max": 1.3990240097045898}, "bet": {"n": 225, "pending": 0, "p50": 0.31720638275146484, "p95": 0.5790073871612549, "p99": 0.7068827152252197, "max": 0.8133904933929443}}, "latency_first_half_p50": {"name": 0.5635147094726562, "bet": 0.307314395904541}, "latency_second_half_p50": {"name": 0.6880309581756592, "bet": 0.34528517723083496}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.
+[23:36:05] step 50/s
+{"system": "ts", "rate_offered": 50.0, "secs": 60.0, "applied_per_s": 50.0, "latency": {"name": {"n": 225, "pending": 0, "p50": 0.788219690322876, "p95": 1.2782812118530273, "p99": 1.478377342224121, "max": 1.5716803073883057}, "bet": {"n": 226, "pending": 0, "p50": 0.5003206729888916, "p95": 0.8812344074249268, "p99": 1.1451294422149658, "max": 1.345167636871338}}, "latency_first_half_p50": {"name": 0.8169426918029785, "bet": 0.5060529708862305}, "latency_second_half_p50": {"name": 0.7606172561645508, "bet": 0.5003206729888916}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "
+[23:37:08] step 100/s
+{"system": "ts", "rate_offered": 100.0, "secs": 60.0, "applied_per_s": 99.7, "latency": {"name": {"n": 225, "pending": 0, "p50": 3.752681255340576, "p95": 5.987239837646484, "p99": 6.48248291015625, "max": 6.8811445236206055}, "bet": {"n": 225, "pending": 0, "p50": 13.873133897781372, "p95": 17.751800775527954, "p99": 17.951955318450928, "max": 18.15170383453369}}, "latency_first_half_p50": {"name": 2.622354030609131, "bet": 7.698638916015625}, "latency_second_half_p50": {"name": 4.77377462387085, "bet": 17.18135094642639}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "query"
+[23:38:23] step 100 failed clearly; stopping steps
+{"system": "ts", "players": 2002, "ok": false, "converged_after_s": 0.1, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 244, "bets_count": 286, "total_wagered": 286, "last_game": 1, "dup_docs": 0}, "bad_ids": {"contacts": [16, 34, 48, 90, 107, 119, 130, 145, 151, 152, 74, 17, 142, 59, 60, 20, 2, 35, 194, 210, 237, 244, 264, 272, 273, 289, 307, 312, 262, 279, 261, 206, 242, 297, 311, 187, 197, 211, 328, 329, 335, 358, 380, 386, 388, 400, 414, 417, 436, 447, 454, 406, 367, 366, 315, 331, 424, 444, 476, 481, 484, 503, 509, 518, 617, 628, 551, 584, 605, 627, 534, 524,
+[23:38:55] done

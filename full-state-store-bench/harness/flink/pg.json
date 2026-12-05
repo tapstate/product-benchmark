@@ -1,0 +1,6 @@
+{"name": "crm", "config": {
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector", "plugin.name": "pgoutput",
+  "database.hostname": "postgres", "database.port": "5432", "database.user": "postgres", "database.password": "secret",
+  "database.dbname": "crm", "topic.prefix": "crm", "table.include.list": "public.players,public.contacts",
+  "slot.name": "dbz_crm", "publication.autocreate.mode": "filtered", "snapshot.mode": "initial",
+  "poll.interval.ms": "50", "max.batch.size": "4096", "max.queue.size": "16384", "tombstones.on.delete": "false"}}

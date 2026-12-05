@@ -1,0 +1,26 @@
+version: tapstate/v1
+kind: pipeline
+id: player_360
+source: [ crm ]
+settings: { read_mode: snapshot_and_cdc }
+transforms:
+  - id: live_contacts
+    type: filter
+    from: contacts
+    expr: "op == 'd' ? before.deleted_at == null : after.deleted_at == null"
+  - id: contact_fields
+    type: map
+    from: live_contacts
+    fields: { deleted_at: false }
+  - id: player
+    type: nest
+    from: { p: players, c: contact_fields }
+    root:
+      from: p
+      key: [ id ]
+      embed:
+        - { from: c, on: { player_id: id }, as: array, path: contacts, arrayKey: [ id ] }
+view:
+  id: player_360
+  from: player
+  primary_key: id

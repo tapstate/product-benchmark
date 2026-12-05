@@ -1,0 +1,19 @@
+meta meta_barrier_duration_seconds{database_id="1"}: n=126 mean=0.088s p99<=0.24986195379611664
+meta meta_barrier_wait_commit_duration_seconds: n=126 mean=0.008s p99<=0.1
+meta storage_version_checkpoint_latency: n=4 mean=0.016s p99<=0.1
+compute state_store_sync_duration: n=126 mean=0.046s p99<=0.1
+compute state_store_sync_size: n=126 mean=2512489.159s p99<=16777216.0
+compute state_store_uploader_upload_task_latency: n=126 mean=0.044s p99<=0.1
+compute state_store_uploader_wait_poll_latency: n=126 mean=0.000s p99<=0.001
+compute stream_barrier_batch_size: n=6552 mean=1.000s p99<=1.0
+compute stream_barrier_inflight_duration_seconds{partial_graph="database 1"}: n=126 mean=0.042s p99<=0.1
+compute stream_barrier_sync_storage_duration_seconds{partial_graph="database 1"}: n=126 mean=0.046s p99<=0.1
+hummock before [(6007978, 27, 'hummock')]
+hummock after [(497315748, 246, 'hummock')]
+hummock end [(4259441013, 857, 'hummock')]
+kill-compute name: killed_at 60.0s, worst probe latency 16.875s, probes back under 2 s for probes sent 25.5s after kill, unarrived 0
+kill-compute bet: killed_at 60.0s, worst probe latency 18.812s, probes back under 2 s for probes sent 29.8s after kill, unarrived 0
+check-after-kill-compute: ok=True []
+kill-meta name: killed_at 60.0s, worst probe latency 13.532s, probes back under 2 s for probes sent 0.1s after kill, unarrived 0
+kill-meta bet: killed_at 60.0s, worst probe latency 13.13s, probes back under 2 s for probes sent 14.4s after kill, unarrived 0
+check-after-kill-meta: ok=True []

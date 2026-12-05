@@ -1,0 +1,4 @@
+bench-risingwave-1 risingwavelabs/risingwave:latest
+bench-postgres-1 postgres:16
+bench-mysql-1 mysql:8.0
+bench-mongo-1 mongo:7.0

@@ -1,0 +1,82 @@
+{
+ "system": "rw",
+ "cases": [
+  {
+   "case": "late bet keeps last_game, adds to totals",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "case": "newer bet sets last_game",
+   "ok": true,
+   "seconds": 0.91
+  },
+  {
+   "case": "deleting latest bet restores previous last_game",
+   "ok": true,
+   "seconds": 1.13
+  },
+  {
+   "case": "bet amount update",
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "case": "soft delete removes contact",
+   "ok": true,
+   "seconds": 1.13
+  },
+  {
+   "case": "undelete restores contact",
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "case": "contact move: old parent",
+   "ok": true,
+   "seconds": 1.13
+  },
+  {
+   "case": "contact move: new parent",
+   "ok": true,
+   "seconds": 0.02
+  },
+  {
+   "case": "contact primary key change",
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "case": "bet move: old parent",
+   "ok": true,
+   "seconds": 0.9
+  },
+  {
+   "case": "bet move: new parent",
+   "ok": true,
+   "seconds": 0.02
+  },
+  {
+   "case": "bet primary key change",
+   "ok": true,
+   "seconds": 0.02
+  },
+  {
+   "case": "children before parent",
+   "ok": true,
+   "seconds": 0.71
+  },
+  {
+   "case": "parent hard delete removes document",
+   "ok": true,
+   "seconds": 0.63
+  },
+  {
+   "case": "multi-row transaction",
+   "ok": true,
+   "seconds": 0.68
+  }
+ ],
+ "passed": 15,
+ "total": 15
+}

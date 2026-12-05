@@ -1,0 +1,6 @@
+kafka_log_bytes: 
+flink_ckpt_bytes: 122642609
+mongo_db admin 81920
+mongo_db config 552960
+mongo_db local 167923712
+mongo_db views 44273664

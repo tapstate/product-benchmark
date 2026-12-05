@@ -1,0 +1,36 @@
+version: tapstate/v1
+kind: pipeline
+id: player_360
+source: [ crm, wagers ]
+settings: { read_mode: snapshot_and_cdc }
+transforms:
+  # A soft-deleted contact is an UPDATE at the source. Here it stops matching, so it leaves the array.
+  - id: live_contacts
+    type: filter
+    from: contacts
+    expr: "op == 'd' ? before.deleted_at == null : after.deleted_at == null"
+  - id: contact_fields
+    type: map
+    from: live_contacts
+    fields: { deleted_at: false }
+  - id: player
+    type: nest
+    from: { p: players, c: contact_fields, b: bets }
+    root:
+      from: p
+      key: [ id ]
+      embed:
+        - { from: c, on: { player_id: id }, as: array, path: contacts, arrayKey: [ id ] }
+        # Bets are not copied into the document, only the numbers over them.
+        - from: b
+          on: { player_id: id }
+          as: rollup
+          arrayKey: [ id ]
+          rollup:
+            bets:          { count: true }
+            total_wagered: { sum: $amount, default: 0 }
+            last_game:     { last: { value: $game, by: $placed_at } }
+view:
+  id: player_360
+  from: player
+  primary_key: id

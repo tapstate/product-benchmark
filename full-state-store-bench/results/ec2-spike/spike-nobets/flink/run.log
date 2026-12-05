@@ -1,0 +1,72 @@
+[23:56:57] wipe
+[23:57:14] tiers up
+Bucket created successfully `m/flink`.
+Bucket created successfully `m/hummock`.
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+6 drives online, 0 drives offline, EC:3
+	Topic: _probe	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 3,1,2	Elr: 	LastKnownElr: 
+{"players": 2002, "contacts": 6000, "bets": 20000}
+{"name":"crm","config":{"connector.class":"io.debezium.connector.postgresql.PostgresConnector","plugin.name":"pgoutput","database.hostname":"src","database.port":"5432","database.user":"postgres","database.password":"secret","database.dbname":"crm","topic.prefix":"crm","table.include.list":"public.players,public.contacts","slot.name":"dbz_crm","publication.autocreate.mode":"filtered","snapshot.mode":"initial","poll.interval.ms":"50","max.batch.size":"4096","max.queue.size":"16384","tombstones.on.delete":"false","topic.creation.default.replication.factor":"3","topic.creation.default.partitions":"4","name":"crm"},"tasks":[],"type":"source"}
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+Dec 04, 2026 11:58:28 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+[34;1m[INFO] Executing SQL from file.[0m
+
+Command history file path: /root/.flink-sql-history
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> 
+> CREATE TABLE players (id INT, name STRING, tier STRING, PRIMARY KEY (id) NOT ENFORCED) WITH (
+>   'connector' = 'kafka', 'topic' = 'crm.public.players', 'properties.bootstrap.servers' = 'n1:9092,n2:9092,n3:9092',
+>   'properties.group.id' = 'flink', 'scan.startup.mode' = 'earliest-offset', 'format' = 'debezium-json')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TABLE contacts (id INT, player_id INT, kind STRING, `value` STRING, deleted_at BIGINT, PRIMARY KEY (id) NOT ENFORCED) WITH (
+>   'connector' = 'kafka', 'topic' = 'crm.public.contacts', 'properties.bootstrap.servers' = 'n1:9092,n2:9092,n3:9092',
+>   'properties.group.id' = 'flink', 'scan.startup.mode' = 'earliest-offset', 'format' = 'debezium-json')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> 
+> CREATE TABLE player_360 (
+>   id INT, name STRING, tier STRING,
+>   contacts ARRAY<ROW<id INT, player_id INT, kind STRING, `value` STRING>>,
+>   PRIMARY KEY (id) NOT ENFORCED
+> ) WITH ('connector' = 'mongodb', 'uri' = 'mongodb://n1:27017,n2:27017,n3:27017/?replicaSet=rs0',
+>   'database' = 'views', 'collection' = 'flink_player_360',
+>   'sink.buffer-flush.max-rows' = '1000', 'sink.buffer-flush.interval' = '200ms',
+>   'sink.delivery-guarantee' = 'at-least-once')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> 
+> -- Soft-deleted contacts drop out of the filter; ARRAY_AGG retracts them from the array.
+> CREATE VIEW contact_arr AS
+>   SELECT player_id,
+>          ARRAY_AGG(CAST(ROW(id, player_id, kind, `value`) AS ROW<id INT, player_id INT, kind STRING, `value` STRING>))[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Submitting SQL update statement to the cluster...[0m
+[34;1m[INFO] SQL update statement has been successfully submitted to the cluster:[0m
+Job ID: 196f4060e95ae6669a77224f488ce253
+
+
+Flink SQL> 
+Shutting down the session...
+done.
+[23:58:35] pipeline started; waiting for initial load
+{"system": "flink", "players": 2002, "ok": true, "converged_after_s": 5.2, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[23:58:41] initial load wall: {"initial_load_s": 52.4}
+[23:58:41] step 1000/s
+{"system": "flink", "rate_offered": 1000.0, "secs": 60.0, "applied_per_s": 954.5, "latency": {"name": {"n": 451, "pending": 0, "p50": 0.4082207679748535, "p95": 0.5458409786224365, "p99": 0.5842545032501221, "max": 0.6706039905548096}, "bet": {"n": 0, "pending": 0, "p50": null, "p95": null, "p99": null, "max": null}}, "latency_first_half_p50": {"name": 0.41530537605285645, "bet": null}, "latency_second_half_p50": {"name": 0.38411545753479004, "bet": null}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "query": 18.8, "update": 932.1, "delete": 4.8, "getmore": 402.0, "command": 
+[23:59:43] step 3000/s
+{"system": "flink", "rate_offered": 3000.0, "secs": 60.0, "applied_per_s": 2489.2, "latency": {"name": {"n": 451, "pending": 0, "p50": 0.3808023929595947, "p95": 0.5256202220916748, "p99": 0.6220290660858154, "max": 0.7475347518920898}, "bet": {"n": 0, "pending": 0, "p50": null, "p95": null, "p99": null, "max": null}}, "latency_first_half_p50": {"name": 0.3526926040649414, "bet": null}, "latency_second_half_p50": {"name": 0.40525174140930176, "bet": null}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "query": 17.8, "update": 2309.5, "delete": 0.0, "getmore": 614.1, "command":
+{"system": "flink", "players": 2002, "ok": true, "converged_after_s": 0.3, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[00:00:47] done

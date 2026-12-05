@@ -1,0 +1,38 @@
+[23:39:18] fresh RisingWave
+Bucket created successfully `m/flink`.
+Bucket created successfully `m/hummock`.
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+6 drives online, 0 drives offline, EC:3
+{"players": 2002, "contacts": 6000, "bets": 20000}
+psql:rw/prod/job.sql:2: NOTICE:  Neither wildcard ("*") nor regular (non-generated) columns appear in the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard ("*") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source.
+                        
+CREATE_SOURCE
+CREATE_TABLE
+CREATE_TABLE
+psql:rw/prod/job.sql:7: NOTICE:  Neither wildcard ("*") nor regular (non-generated) columns appear in the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard ("*") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source.
+                        
+CREATE_SOURCE
+CREATE_TABLE
+CREATE_MATERIALIZED_VIEW
+CREATE_SINK
+{"system": "rw", "players": 2002, "ok": true, "converged_after_s": 0.1, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game"
+ barrier_interval_ms                    | 1000                                          | The interval of periodic barrier.                                                                                                                                                  | t
+ checkpoint_frequency                   | 1                                             | There will be a checkpoint for every n barriers.                                                                                                                                   | t
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+6 drives online, 0 drives offline, EC:3
+[23:40:23] 120 s step at 3000/s
+{"system": "rw", "rate_offered": 3000.0, "secs": 120.0, "applied_per_s": 2808.7, "latency": {"name": {"n": 525, "pending": 0, "p50": 0.682936429977417, "p95": 1.0066511631011963, "p99": 1.1513144969940186, "max": 1.2192316055297852}, "bet": {"n": 526, "pending": 0, "p50": 0.8296570777893066, "p95": 1.248988151550293, "p99": 1.4399404525756836, "max": 1.4832634925842285}}, "latency_first_half_p50":
+[23:42:29] kill -9 compute node at 3000/s
+{"system": "rw", "rate_offered": 3000.0, "secs": 180.0, "applied_per_s": 2533.0, "latency": {"name": {"n": 825, "pending": 0, "p50": 0.7814223766326904, "p95": 13.015409469604492, "p99": 16.42371964454651, "max": 17.151742458343506}, "bet": {"n": 826, "pending": 0, "p50": 1.0648553371429443, "p95": 17.452117204666138, "p99": 18.302470207214355, "max": 18.811896324157715}}, "latency_first_half_p50"
+{"system": "rw", "players": 2002, "ok": true, "converged_after_s": 2.0, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+rw-compactor Up 5 minutes
+rw-frontend Up 5 minutes
+rw-compute Up About a minute
+rw-meta Up 5 minutes
+rw-meta-pg Up 5 minutes
+[23:45:35] kill -9 meta node at 3000/s
+{"system": "rw", "rate_offered": 3000.0, "secs": 180.0, "applied_per_s": 2399.5, "latency": {"name": {"n": 825, "pending": 0, "p50": 0.7880585193634033, "p95": 6.465085029602051, "p99": 12.125806093215942, "max": 13.53237247467041}, "bet": {"n": 826, "pending": 0, "p50": 1.0697596073150635, "p95": 7.191678762435913, "p99": 12.191691637039185, "max": 13.130245447158813}}, "latency_first_half_p50": 
+{"system": "rw", "players": 2002, "ok": true, "converged_after_s": 4.0, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[23:48:44] done

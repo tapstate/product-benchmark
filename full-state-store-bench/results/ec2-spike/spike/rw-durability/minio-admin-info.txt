@@ -1,0 +1,27 @@
+●  n1:9000
+   Uptime: 29 seconds 
+   Version: 2026-11-23T00-10-37Z
+   Network: 3/3 OK 
+   Drives: 2/2 OK 
+   Pool: 1
+
+●  n2:9000
+   Uptime: 28 seconds 
+   Version: 2026-11-23T00-10-37Z
+   Network: 3/3 OK 
+   Drives: 2/2 OK 
+   Pool: 1
+
+●  n3:9000
+   Uptime: 28 seconds 
+   Version: 2026-11-23T00-10-37Z
+   Network: 3/3 OK 
+   Drives: 2/2 OK 
+   Pool: 1
+
+┌──────┬───────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage          │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 2.8% (total: 578 GiB) │ 6                   │ 1            │
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+6 drives online, 0 drives offline, EC:3

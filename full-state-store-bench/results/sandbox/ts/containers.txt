@@ -1,0 +1,5 @@
+bench-browser-gateway-1 nginx:1.27.5-alpine
+bench-server-1 ghcr.io/tapstate/tapstate:0.9.0
+bench-postgres-1 postgres:16
+bench-mongo-1 mongo:7.0
+bench-mysql-1 mysql:8.0

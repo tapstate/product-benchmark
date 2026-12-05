@@ -9,8 +9,9 @@ and the evidence so that anyone can rerun it and check a result.
 |---|---|---|---|
 | [`cloud-oracle-to-atlas/`](cloud-oracle-to-atlas/) | managed cloud services | Oracle tables to MongoDB Atlas | Tapstate Cloud, Confluent Cloud, Fivetran |
 | [`self-hosted-nest-vs-kafka-flink/`](self-hosted-nest-vs-kafka-flink/) | self-hosted, one 2 CPU / 8 GB engine | MongoDB collections to MongoDB | Tapstate NEST, Debezium + Kafka + Flink |
+| [`full-state-store-bench/`](full-state-store-bench/) | self-hosted: one host, plus a production-style spike | PostgreSQL + MySQL to nested MongoDB documents (array + rollup) | Tapstate 0.9.0, Debezium + Kafka + Flink, RisingWave |
 
-The two benchmarks are independent. Each folder holds its own README, harness, configuration and
+The benchmarks are independent. Each folder holds its own README, harness, configuration and
 results, and is run from inside that folder.
 
 ## License

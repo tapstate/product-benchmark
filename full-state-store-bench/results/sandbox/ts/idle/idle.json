@@ -1,0 +1,220 @@
+{
+ "mongo_idle_ops_per_s": {
+  "insert": 0.0,
+  "query": 40.7,
+  "update": 16.2,
+  "delete": 0.0,
+  "getmore": 0.0,
+  "command": 75.9,
+  "tx_started": 13.6,
+  "tx_committed": 13.4,
+  "bytes_in": 221007.6,
+  "bytes_out": 377905.0
+ },
+ "docker": [
+  {
+   "bench-browser-gateway-1": {
+    "cpu": 0.0,
+    "mem_mib": 2.4
+   },
+   "bench-server-1": {
+    "cpu": 35.76,
+    "mem_mib": 1944.6
+   },
+   "bench-postgres-1": {
+    "cpu": 0.0,
+    "mem_mib": 56.5
+   },
+   "bench-mysql-1": {
+    "cpu": 0.55,
+    "mem_mib": 442.8
+   },
+   "bench-mongo-1": {
+    "cpu": 14.93,
+    "mem_mib": 1250.3
+   }
+  },
+  {
+   "bench-browser-gateway-1": {
+    "cpu": 0.0,
+    "mem_mib": 2.4
+   },
+   "bench-server-1": {
+    "cpu": 44.69,
+    "mem_mib": 1945.6
+   },
+   "bench-postgres-1": {
+    "cpu": 0.0,
+    "mem_mib": 56.9
+   },
+   "bench-mysql-1": {
+    "cpu": 0.52,
+    "mem_mib": 442.7
+   },
+   "bench-mongo-1": {
+    "cpu": 14.18,
+    "mem_mib": 1251.3
+   }
+  }
+ ],
+ "db_size_on_disk": {
+  "admin": 81920,
+  "config": 368640,
+  "local": 132259840,
+  "tapstate_cache": 29794304,
+  "tapstate_config": 1789952,
+  "views": 3911680
+ },
+ "collections": {
+  "tapstate_cache.nest_state": {
+   "count": 10002,
+   "size": 75655990,
+   "storage": 24203264,
+   "indexes": 3887104
+  },
+  "views.player_360": {
+   "count": 10002,
+   "size": 3754187,
+   "storage": 2826240,
+   "indexes": 1085440
+  },
+  "tapstate_cache.connector_specs": {
+   "count": 8,
+   "size": 257428,
+   "storage": 110592,
+   "indexes": 20480
+  },
+  "tapstate_cache.connector_catalog": {
+   "count": 8,
+   "size": 78667,
+   "storage": 69632,
+   "indexes": 20480
+  },
+  "tapstate_cache.pipeline_observation": {
+   "count": 1,
+   "size": 21733,
+   "storage": 45056,
+   "indexes": 20480
+  },
+  "tapstate_cache.pipeline_run_progress": {
+   "count": 1,
+   "size": 1118,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_cache.srs_consumer_offsets": {
+   "count": 2,
+   "size": 7550,
+   "storage": 36864,
+   "indexes": 40960
+  },
+  "tapstate_cache.snapshot_counts": {
+   "count": 3,
+   "size": 969,
+   "storage": 36864,
+   "indexes": 73728
+  },
+  "tapstate_cache.srs_chains": {
+   "count": 2,
+   "size": 4639,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_cache.pipeline_rate_history": {
+   "count": 13,
+   "size": 7581,
+   "storage": 36864,
+   "indexes": 110592
+  },
+  "tapstate_cache.pipeline_state": {
+   "count": 1,
+   "size": 310,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_cache.workload_claims": {
+   "count": 5,
+   "size": 5940,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_config.configuration_version": {
+   "count": 1,
+   "size": 71,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_config.alert_instances": {
+   "count": 3,
+   "size": 5769,
+   "storage": 36864,
+   "indexes": 503808
+  },
+  "tapstate_config.cluster_keys": {
+   "count": 1,
+   "size": 253,
+   "storage": 36864,
+   "indexes": 20480
+  },
+  "tapstate_config.alert_rules": {
+   "count": 6,
+   "size": 4797,
+   "storage": 36864,
+   "indexes": 40960
+  },
+  "tapstate_cache.srs_log_bounds": {
+   "count": 3,
+   "size": 475,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.snapshot_orders": {
+   "count": 1,
+   "size": 306,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.srs_models": {
+   "count": 3,
+   "size": 4695,
+   "storage": 20480,
+   "indexes": 40960
+  },
+  "tapstate_cache.cluster_membership": {
+   "count": 1,
+   "size": 240,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.connector_artifact_holdings": {
+   "count": 8,
+   "size": 3745,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.schema_migrations": {
+   "count": 2,
+   "size": 542,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.srs_model_contexts": {
+   "count": 3,
+   "size": 3071,
+   "storage": 20480,
+   "indexes": 40960
+  },
+  "tapstate_cache.cache_identity": {
+   "count": 1,
+   "size": 478,
+   "storage": 20480,
+   "indexes": 20480
+  },
+  "tapstate_cache.srs_consumers": {
+   "count": 2,
+   "size": 1529,
+   "storage": 20480,
+   "indexes": 61440
+  }
+ }
+}

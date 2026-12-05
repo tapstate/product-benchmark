@@ -1,0 +1,18 @@
+{
+ "system": "rw",
+ "players": 10002,
+ "ok": true,
+ "converged_after_s": 0.8,
+ "mismatches": {
+  "missing_doc": 0,
+  "extra_doc": 0,
+  "name_tier": 0,
+  "contacts": 0,
+  "bets_count": 0,
+  "total_wagered": 0,
+  "last_game": 0,
+  "dup_docs": 0
+ },
+ "samples": [],
+ "bad_ids": {}
+}
