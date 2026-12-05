@@ -1,0 +1,266 @@
+{
+ "system": "flink",
+ "case": "b3d_slot_drop",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "slots",
+   "slots": [
+    [
+     "dbz_crm",
+     54
+    ]
+   ]
+  },
+  {
+   "t": 0.0,
+   "step": "slot dropped by hand, then 10 updates on 181..190",
+   "dropped": [
+    "dbz_crm"
+   ]
+  },
+  {
+   "t": 30.0,
+   "step": "slots 30 s later",
+   "slots": [
+    [
+     "dbz_crm",
+     true,
+     "0/29F3310"
+    ]
+   ],
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 210.3,
+   "step": "check updates made right after the slot drop",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "updates made right after the slot drop",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190
+   ],
+   "sample": {
+    "181": {
+     "want": {
+      "id": 181,
+      "name": "gap-0",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 541,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v541",
+        "verifications": []
+       },
+       {
+        "id": 542,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v542",
+        "verifications": [
+         {
+          "id": 542,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 543,
+        "player_id": 181,
+        "kind": "email",
+        "value": "v543",
+        "verifications": []
+       },
+       {
+        "id": 200000211,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "n200000211@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 19,
+      "total_wagered": 5322,
+      "last_game": "Craps",
+      "bio": null
+     },
+     "got": {
+      "id": 181,
+      "name": "Player 26927",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 541,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v541",
+        "verifications": []
+       },
+       {
+        "id": 542,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v542",
+        "verifications": [
+         {
+          "id": 542,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 543,
+        "player_id": 181,
+        "kind": "email",
+        "value": "v543",
+        "verifications": []
+       },
+       {
+        "id": 200000211,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "n200000211@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 19,
+      "total_wagered": 5322,
+      "last_game": "Craps",
+      "bio": null
+     }
+    },
+    "182": {
+     "want": {
+      "id": 182,
+      "name": "gap-1",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 546,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v546",
+        "verifications": [
+         {
+          "id": 546,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2107,
+      "last_game": "Blackjack",
+      "bio": null
+     },
+     "got": {
+      "id": 182,
+      "name": "Player 413375",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 546,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v546",
+        "verifications": [
+         {
+          "id": 546,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2107,
+      "last_game": "Blackjack",
+      "bio": null
+     }
+    }
+   }
+  }
+ ],
+ "started": "2026-12-05T05:26:07Z",
+ "errors_in_logs": {
+  "count": 7,
+  "first": [
+   "bench-connect-1: 2026-12-05 05:26:07,098 ERROR  Postgres|crm|streaming  Producer failure   [io.debezium.pipeline.ErrorHandler]",
+   "bench-connect-1: org.postgresql.util.PSQLException: Database connection failed when reading from copy",
+   "bench-connect-1: Caused by: java.io.EOFException",
+   "bench-connect-1: 2026-12-05 05:26:07,146 WARN   ||  WorkerSourceTask{id=crm-0} failed to poll records from SourceTask. Will retry operation.   [org.apache.kafka.connect.runtime.AbstractWorkerSourceTask]",
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: org.postgresql.util.PSQLException: Database connection failed when reading from copy"
+  ],
+  "last": [
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: org.postgresql.util.PSQLException: Database connection failed when reading from copy",
+   "bench-connect-1: Caused by: java.io.EOFException"
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 211.7
+}

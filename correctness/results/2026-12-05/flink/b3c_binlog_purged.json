@@ -1,0 +1,82 @@
+{
+ "system": "flink",
+ "case": "b3c_binlog_purged",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "pause",
+   "out": "paused"
+  },
+  {
+   "t": 10.1,
+   "step": "60 bets on 251..300 while paused, binlogs purged",
+   "kept": "mysql-bin.000006"
+  },
+  {
+   "t": 10.2,
+   "step": "resume",
+   "out": "resumed"
+  },
+  {
+   "t": 70.2,
+   "step": "state after resume",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 70.5,
+   "step": "check bets written into the purged binlogs",
+   "ok": true,
+   "seconds": 0.3
+  }
+ ],
+ "checks": [
+  {
+   "check": "bets written into the purged binlogs",
+   "ok": true,
+   "seconds": 0.3
+  }
+ ],
+ "started": "2026-12-05T05:50:50Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 71.9
+}

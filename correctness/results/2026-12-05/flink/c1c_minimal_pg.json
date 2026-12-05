@@ -1,0 +1,466 @@
+{
+ "system": "flink",
+ "case": "c1c_minimal_pg",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "contacts REPLICA IDENTITY DEFAULT"
+  },
+  {
+   "t": 0.0,
+   "step": "contact moves 161 -> 162 with only the key in the old image",
+   "contact": 482
+  },
+  {
+   "t": 120.1,
+   "step": "check move under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    161,
+    162
+   ]
+  },
+  {
+   "t": 120.1,
+   "step": "soft delete under minimal image",
+   "contact": 487
+  },
+  {
+   "t": 240.3,
+   "step": "check soft delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    163
+   ]
+  },
+  {
+   "t": 240.3,
+   "step": "hard delete under minimal image",
+   "contact": 491
+  },
+  {
+   "t": 360.8,
+   "step": "check hard delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    164
+   ]
+  },
+  {
+   "t": 360.8,
+   "step": "contacts REPLICA IDENTITY FULL again"
+  },
+  {
+   "t": 453.0,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "CANCELED"
+     ],
+     [
+      "player_360",
+      "CANCELED"
+     ],
+     [
+      "player_360",
+      "RESTARTING"
+     ],
+     [
+      "player_360",
+      "CANCELED"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 463.3,
+   "step": "restart processing component",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 644.2,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 687.2,
+   "step": "rebuild",
+   "out": "exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 05, 2026 5:04:07 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)"
+  },
+  {
+   "t": 758.1,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 70.9,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "move under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    161,
+    162
+   ],
+   "sample": {
+    "161": {
+     "want": {
+      "id": 161,
+      "name": "Player 247444",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 483,
+        "player_id": 161,
+        "kind": "email",
+        "value": "v483",
+        "verifications": []
+       },
+       {
+        "id": 400000095,
+        "player_id": 161,
+        "kind": "email",
+        "value": "n400000095@example.com",
+        "verifications": []
+       },
+       {
+        "id": 400000405,
+        "player_id": 161,
+        "kind": "email",
+        "value": "n400000405@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2601,
+      "last_game": "Craps",
+      "bio": null
+     },
+     "got": {
+      "id": 161,
+      "name": "Player 247444",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 482,
+        "player_id": 161,
+        "kind": "phone",
+        "value": "v482",
+        "verifications": [
+         {
+          "id": 482,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 483,
+        "player_id": 161,
+        "kind": "email",
+        "value": "v483",
+        "verifications": []
+       },
+       {
+        "id": 400000095,
+        "player_id": 161,
+        "kind": "email",
+        "value": "n400000095@example.com",
+        "verifications": []
+       },
+       {
+        "id": 400000405,
+        "player_id": 161,
+        "kind": "email",
+        "value": "n400000405@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2601,
+      "last_game": "Craps",
+      "bio": null
+     }
+    },
+    "162": {
+     "want": {
+      "id": 162,
+      "name": "Player 162",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 482,
+        "player_id": 162,
+        "kind": "phone",
+        "value": "v482",
+        "verifications": [
+         {
+          "id": 482,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 485,
+        "player_id": 162,
+        "kind": "email",
+        "value": "v485",
+        "verifications": []
+       },
+       {
+        "id": 486,
+        "player_id": 162,
+        "kind": "email",
+        "value": "v486",
+        "verifications": [
+         {
+          "id": 486,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3449,
+      "last_game": "Blackjack",
+      "bio": null
+     },
+     "got": {
+      "id": 162,
+      "name": "Player 162",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 485,
+        "player_id": 162,
+        "kind": "email",
+        "value": "v485",
+        "verifications": []
+       },
+       {
+        "id": 486,
+        "player_id": 162,
+        "kind": "email",
+        "value": "v486",
+        "verifications": [
+         {
+          "id": 486,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3449,
+      "last_game": "Blackjack",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "soft delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    163
+   ],
+   "sample": {
+    "163": {
+     "want": {
+      "id": 163,
+      "name": "Player 163",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 488,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v488",
+        "verifications": [
+         {
+          "id": 488,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 489,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v489",
+        "verifications": []
+       },
+       {
+        "id": 100000360,
+        "player_id": 163,
+        "kind": "phone",
+        "value": "n100000360@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 16,
+      "total_wagered": 3491,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 163,
+      "name": "Player 163",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 487,
+        "player_id": 163,
+        "kind": "phone",
+        "value": "v487",
+        "verifications": []
+       },
+       {
+        "id": 488,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v488",
+        "verifications": [
+         {
+          "id": 488,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 489,
+        "player_id": 163,
+        "kind": "email",
+        "value": "v489",
+        "verifications": []
+       },
+       {
+        "id": 100000360,
+        "player_id": 163,
+        "kind": "phone",
+        "value": "n100000360@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 16,
+      "total_wagered": 3491,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "hard delete under minimal image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    164
+   ],
+   "sample": {
+    "164": {
+     "want": {
+      "id": 164,
+      "name": "Player 204269",
+      "tier": "Gold",
+      "contacts": [],
+      "bets": 10,
+      "total_wagered": 2007,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 164,
+      "name": "Player 204269",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 491,
+        "player_id": 164,
+        "kind": "phone",
+        "value": "v491",
+        "verifications": []
+       }
+      ],
+      "bets": 10,
+      "total_wagered": 2007,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 70.9,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:52:48Z",
+ "errors_in_logs": {
+  "count": 800,
+  "first": [
+   "bench-taskmanager-1: 2026-12-05 04:57:24,641 WARN  org.apache.flink.runtime.taskmanager.Task                    [] - Source: contacts[5] -> MiniBatchAssigner[6] -> Calc[7] (1/2)#134 (fd5f41002fa8d651f931c9f2578236dc_6cdc5bb954874d922eaee11a8e7b5dd5_0_134) switched from RUNNING to FAILED with failure cause:",
+   "bench-taskmanager-1: java.io.IOException: Failed to deserialize consumer record due to",
+   "bench-taskmanager-1: Caused by: java.io.IOException: Failed to deserialize consumer record ConsumerRecord(topic = crm.public.contacts, partition = 0, leaderEpoch = 0, offset = 8490, CreateTime = 1796446368767, serialized key size = 10, serialized value size = 497, headers = RecordHeaders(headers = [], isReadOnly = false), key = [B@3437ee30, value = [B@10d72280).",
+   "bench-taskmanager-1: Caused by: java.io.IOException: Corrupt Debezium JSON message '{\"before\":null,\"after\":{\"id\":482,\"player_id\":162,\"kind\":\"phone\",\"value\":\"v482\",\"deleted_at\":null},\"source\":{\"version\":\"2.7.3.Final\",\"connector\":\"postgresql\",\"name\":\"crm\",\"ts_ms\":1796446368316,\"snapshot\":\"false\",\"db\":\"crm\",\"sequence\":\"[\\\"43004984\\\",\\\"43018632\\\"]\",\"ts_us\":1796446368316525,\"ts_ns\":1796446368316525000,\"schema\":\"public\",\"ta",
+   "bench-taskmanager-1: Caused by: java.lang.IllegalStateException: The \"before\" field of UPDATE message is null, if you are using Debezium Postgres Connector, please check the Postgres table has been set REPLICA IDENTITY to FULL level.",
+   "bench-taskmanager-1: 2026-12-05 04:57:24,642 INFO  org.apache.flink.runtime.taskexecutor.TaskExecutor           [] - Un-registering task and sending final execution state FAILED to JobManager for task Source: contacts[5] -> MiniBatchAssigner[6] -> Calc[7] (1/2)#134 fd5f41002fa8d651f931c9f2578236dc_6cdc5bb954874d922eaee11a8e7b5dd5_0_134."
+  ],
+  "last": [
+   "bench-jobmanager-1: Caused by: java.io.IOException: Failed to deserialize consumer record ConsumerRecord(topic = crm.public.contacts, partition = 0, leaderEpoch = 0, offset = 8490, CreateTime = 1796446368767, serialized key size = 10, serialized value size = 497, headers = RecordHeaders(headers = [], isReadOnly = false), key = [B@52873361, value = [B@1f26420a).",
+   "bench-jobmanager-1: Caused by: java.io.IOException: Corrupt Debezium JSON message '{\"before\":null,\"after\":{\"id\":482,\"player_id\":162,\"kind\":\"phone\",\"value\":\"v482\",\"deleted_at\":null},\"source\":{\"version\":\"2.7.3.Final\",\"connector\":\"postgresql\",\"name\":\"crm\",\"ts_ms\":1796446368316,\"snapshot\":\"false\",\"db\":\"crm\",\"sequence\":\"[\\\"43004984\\\",\\\"43018632\\\"]\",\"ts_us\":1796446368316525,\"ts_ns\":1796446368316525000,\"schema\":\"public\",\"ta",
+   "bench-jobmanager-1: Caused by: java.lang.IllegalStateException: The \"before\" field of UPDATE message is null, if you are using Debezium Postgres Connector, please check the Postgres table has been set REPLICA IDENTITY to FULL level."
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "CANCELED"
+   ],
+   [
+    "player_360",
+    "RESTARTING"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "rebuilt",
+ "seconds": 758.1
+}

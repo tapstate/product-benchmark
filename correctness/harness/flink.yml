@@ -1,0 +1,68 @@
+# Debezium (Kafka Connect) -> Kafka (KRaft, one broker) -> Flink SQL -> MongoDB
+x-flink-props: &flinkprops
+  FLINK_PROPERTIES: |
+    jobmanager.rpc.address: jobmanager
+    taskmanager.numberOfTaskSlots: 4
+    parallelism.default: 2
+    taskmanager.memory.process.size: 2048m
+    jobmanager.memory.process.size: 1024m
+    state.backend.type: hashmap
+    execution.checkpointing.dir: file:///flink-ckpt
+    state.checkpoints.dir: file:///flink-ckpt
+    execution.checkpointing.interval: 10s
+    execution.checkpointing.mode: EXACTLY_ONCE
+    restart-strategy.type: fixed-delay
+    restart-strategy.fixed-delay.attempts: 1000
+    restart-strategy.fixed-delay.delay: 2s
+    heartbeat.timeout: 10000
+    heartbeat.interval: 2000
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xmx1g -Xms1g"
+  connect:
+    image: debezium/connect:2.7.3.Final
+    depends_on: [kafka]
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: dbz
+      CONFIG_STORAGE_TOPIC: dbz_configs
+      OFFSET_STORAGE_TOPIC: dbz_offsets
+      STATUS_STORAGE_TOPIC: dbz_status
+      KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
+      CONNECT_OFFSET_FLUSH_INTERVAL_MS: "5000"
+      HEAP_OPTS: "-Xms512m -Xmx1g"
+    ports: ["127.0.0.1:8083:8083"]
+  jobmanager:
+    image: flink:1.20.3-java17
+    command: jobmanager
+    environment: *flinkprops
+    ports: ["127.0.0.1:8081:8081"]
+    volumes: ["./flink-lib/flink-sql-connector-kafka-3.4.0-1.20.jar:/opt/flink/lib/kafka.jar:ro",
+              "./flink-lib/flink-sql-connector-mongodb-2.0.0-1.20.jar:/opt/flink/lib/mongodb.jar:ro",
+              "./flink:/job:ro", "flink-ckpt:/flink-ckpt"]
+  taskmanager:
+    image: flink:1.20.3-java17
+    command: taskmanager
+    depends_on: [jobmanager]
+    environment: *flinkprops
+    volumes: ["./flink-lib/flink-sql-connector-kafka-3.4.0-1.20.jar:/opt/flink/lib/kafka.jar:ro",
+              "./flink-lib/flink-sql-connector-mongodb-2.0.0-1.20.jar:/opt/flink/lib/mongodb.jar:ro",
+              "flink-ckpt:/flink-ckpt"]
+volumes:
+  flink-ckpt:

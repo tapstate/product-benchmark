@@ -1,0 +1,159 @@
+{
+ "system": "rw",
+ "case": "b2_add_column",
+ "steps": [
+  {
+   "t": 20.0,
+   "step": "PG: ALTER TABLE players ADD COLUMN vip"
+  },
+  {
+   "t": 25.0,
+   "step": "PG: backfill vip for every tenth player",
+   "rows": 200
+  },
+  {
+   "t": 55.2,
+   "step": "RisingWave: ALTER TABLE players ADD COLUMN vip",
+   "out": "ALTER_TABLE"
+  },
+  {
+   "t": 59.9,
+   "step": "redeploy the pipeline with vip in the document",
+   "out": "DROP_SINK\nDROP_MATERIALIZED_VIEW\nCREATE_MATERIALIZED_VIEW\nCREATE_SINK"
+  },
+  {
+   "t": 302.8,
+   "step": "load finished",
+   "applied_per_s": 14.9,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.5660269260406494,
+     "p95": 1.0011348724365234,
+     "p99": 1.6854476928710938,
+     "max": 3.2853777408599854
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.7236449718475342,
+     "p95": 1.3224968910217285,
+     "p99": 1.3294651508331299,
+     "max": 2.7824480533599854
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 484.0,
+   "step": "full check vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.2,
+   "mismatches": {
+    "extra_cols": 1476
+   }
+  },
+  {
+   "t": 489.1,
+   "step": "refresh history the product's way",
+   "out": "DROP_MATERIALIZED_VIEW\nDROP_TABLE\nCREATE_TABLE\nCREATE_MATERIALIZED_VIEW\nCREATE_SINK"
+  },
+  {
+   "t": 489.2,
+   "step": "full check vip after refreshing history",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.2,
+   "mismatches": {
+    "extra_cols": 1476
+   },
+   "samples": [
+    {
+     "id": 1,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 6,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 7,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  },
+  {
+   "check": "vip after refreshing history",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:05:56Z",
+ "load": {
+  "applied_per_s": 14.9,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.5660269260406494,
+    "p95": 1.0011348724365234,
+    "p99": 1.6854476928710938,
+    "max": 3.2853777408599854
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.7236449718475342,
+    "p95": 1.3224968910217285,
+    "p99": 1.3294651508331299,
+    "max": 2.7824480533599854
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 490.6
+}

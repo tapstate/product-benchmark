@@ -1,0 +1,49 @@
+{
+ "system": "rw",
+ "case": "c7_parent_reinsert",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "parent 131 deleted, children kept"
+  },
+  {
+   "t": 1.0,
+   "step": "document removed",
+   "ok": true
+  },
+  {
+   "t": 1.0,
+   "step": "parent 131 re-inserted"
+  },
+  {
+   "t": 2.4,
+   "step": "check re-inserted parent shows its children again",
+   "ok": true,
+   "seconds": 1.4
+  }
+ ],
+ "checks": [
+  {
+   "check": "document removed",
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "check": "re-inserted parent shows its children again",
+   "ok": true,
+   "seconds": 1.4
+  }
+ ],
+ "started": "2026-12-05T03:49:53Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 3.7
+}

@@ -1,0 +1,202 @@
+{
+ "system": "ts",
+ "case": "b3a_pause",
+ "steps": [
+  {
+   "t": 30.3,
+   "step": "pause",
+   "out": "connected to 127.0.0.1:8080 (cli 0.9.0, server 0.9.0)\nlogged in as demo\nTapstate CLI. Type 'help' for commands, 'exit' to quit.\ntapstate(demo@127.0.0.1:8080)> player_360  paused\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 40.6,
+   "step": "state while paused",
+   "state": "24 records, 0ms wait\n  width      view.player_360  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- no records counter is published (no live job)\nlag        not published\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 210.9,
+   "step": "resume",
+   "out": "connected to 127.0.0.1:8080 (cli 0.9.0, server 0.9.0)\nlogged in as demo\nTapstate CLI. Type 'help' for commands, 'exit' to quit.\ntapstate(demo@127.0.0.1:8080)> player_360  running\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 303.4,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 56.14479732513428,
+     "p95": 174.8451006412506,
+     "p99": 186.64502692222595,
+     "max": 189.64520287513733
+    },
+    "bet": {
+     "n": 1476,
+     "pending": 0,
+     "p50": 64.5631034374237,
+     "p95": 169.38820362091064,
+     "p99": 181.18809127807617,
+     "max": 184.18856811523438
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 485.0,
+   "step": "full check after pause and resume",
+   "ok": false,
+   "seconds": 181.6,
+   "mismatches": {
+    "contacts": 2
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "after pause and resume",
+   "ok": false,
+   "seconds": 181.6,
+   "mismatches": {
+    "contacts": 2
+   },
+   "samples": [
+    {
+     "id": 141,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 422,
+        "player_id": 141,
+        "kind": "email",
+        "value": "v422",
+        "verifications": [
+         {
+          "id": 422,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "v423",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 422,
+        "player_id": 141,
+        "kind": "email",
+        "value": "v422",
+        "verifications": [
+         {
+          "id": 422,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "v423",
+        "verifications": []
+       },
+       {
+        "id": 75001415,
+        "player_id": 141,
+        "kind": "email",
+        "value": "mk75001415@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 145,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v433",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "v75001458",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v433",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "v75001458",
+        "verifications": [
+         {
+          "id": 75001458,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "started": "2026-12-05T02:54:45Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 56.14479732513428,
+    "p95": 174.8451006412506,
+    "p99": 186.64502692222595,
+    "max": 189.64520287513733
+   },
+   "bet": {
+    "n": 1476,
+    "pending": 0,
+    "p50": 64.5631034374237,
+    "p95": 169.38820362091064,
+    "p99": 181.18809127807617,
+    "max": 184.18856811523438
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 2,
+  "first": [
+   "bench-server-1: 2026-12-05T02:55:16.116Z  WARN 1 --- [] [] [] [servation-batch] i.tapstate.app.ProcessObservationWriter  : Observation follow-up failed for pipeline player_360",
+   "bench-server-1: io.tapstate.core.common.TapstateException: TS0480009"
+  ],
+  "last": []
+ },
+ "state_end": "0  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 3m2s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "healthy",
+ "seconds": 486.5
+}

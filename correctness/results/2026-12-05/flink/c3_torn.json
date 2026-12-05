@@ -1,0 +1,74 @@
+{
+ "system": "flink",
+ "case": "c3_torn",
+ "steps": [
+  {
+   "t": 20.1,
+   "step": "check final state of 121",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 22.1,
+   "step": "torn transaction states observed",
+   "torn": 19,
+   "distinct_states": 40,
+   "examples": [
+    [
+     "tx-0",
+     "c362@example.com"
+    ],
+    [
+     "tx-1",
+     "tx-0"
+    ],
+    [
+     "tx-2",
+     "tx-1"
+    ],
+    [
+     "tx-3",
+     "tx-2"
+    ],
+    [
+     "tx-4",
+     "tx-3"
+    ]
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "final state of 121",
+   "ok": true,
+   "seconds": 0.1
+  }
+ ],
+ "started": "2026-12-05T03:57:44Z",
+ "torn_states": 19,
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 23.5
+}

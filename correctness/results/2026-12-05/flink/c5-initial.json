@@ -1,0 +1,125 @@
+{
+ "system": "flink",
+ "players": 2002,
+ "ok": false,
+ "converged_after_s": 0.2,
+ "mismatches": {
+  "missing_doc": 2,
+  "extra_doc": 0,
+  "name_tier": 0,
+  "extra_cols": 0,
+  "contacts": 0,
+  "bets_count": 9,
+  "total_wagered": 11,
+  "last_game": 0,
+  "dup_docs": 0
+ },
+ "samples": [
+  {
+   "id": 412,
+   "field": "bets_count",
+   "want": {
+    "bets": 12
+   },
+   "got": {
+    "bets": 13
+   }
+  },
+  {
+   "id": 412,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 2861
+   },
+   "got": {
+    "total_wagered": 3136
+   }
+  },
+  {
+   "id": 572,
+   "field": "bets_count",
+   "want": {
+    "bets": 9
+   },
+   "got": {
+    "bets": 10
+   }
+  },
+  {
+   "id": 572,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 2366
+   },
+   "got": {
+    "total_wagered": 2665
+   }
+  },
+  {
+   "id": 697,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 2792
+   },
+   "got": {
+    "total_wagered": 2411
+   }
+  },
+  {
+   "id": 795,
+   "field": "bets_count",
+   "want": {
+    "bets": 13
+   },
+   "got": {
+    "bets": 14
+   }
+  },
+  {
+   "id": 795,
+   "field": "total_wagered",
+   "want": {
+    "total_wagered": 3485
+   },
+   "got": {
+    "total_wagered": 3769
+   }
+  },
+  {
+   "id": 1093,
+   "field": "bets_count",
+   "want": {
+    "bets": 11
+   },
+   "got": {
+    "bets": 10
+   }
+  }
+ ],
+ "bad_ids": {
+  "bets_count": [
+   412,
+   572,
+   795,
+   1093,
+   1407,
+   1959,
+   1995,
+   900002,
+   1037
+  ],
+  "total_wagered": [
+   412,
+   572,
+   697,
+   795,
+   1093,
+   1407,
+   1500,
+   1959,
+   1995,
+   900002,
+   1037
+  ]
+ }
+}

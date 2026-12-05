@@ -1,0 +1,243 @@
+{
+ "system": "ts",
+ "case": "c2_minimal_mysql",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "MySQL session binlog_row_image MINIMAL"
+  },
+  {
+   "t": 0.0,
+   "step": "amount update",
+   "bet": 1019
+  },
+  {
+   "t": 0.0,
+   "step": "bet moves 172 -> 173",
+   "bet": 2033
+  },
+  {
+   "t": 0.0,
+   "step": "bet delete",
+   "bet": 50
+  },
+  {
+   "t": 120.3,
+   "step": "check changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ]
+  },
+  {
+   "t": 211.1,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 1m29s\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 226.7,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 407.2,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 454.0,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 694.1,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 240.1,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ],
+   "sample": {
+    "171": {
+     "want": {
+      "id": 171,
+      "name": "Player 171",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 100000369,
+        "player_id": 171,
+        "kind": "email",
+        "value": "n100000369@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 3315,
+      "last_game": "Roulette",
+      "bio": null
+     },
+     "got": {
+      "id": 171,
+      "name": "Player 171",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 100000369,
+        "player_id": 171,
+        "kind": "email",
+        "value": "n100000369@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 3215,
+      "last_game": "Roulette",
+      "bio": null
+     }
+    },
+    "172": {
+     "want": {
+      "id": 172,
+      "name": "Player 172",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3065,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 172,
+      "name": "Player 172",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       }
+      ],
+      "bets": 15,
+      "total_wagered": 3365,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 240.1,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T03:40:05Z",
+ "errors_in_logs": {
+  "count": 13,
+  "first": [
+   "bench-server-1: 2026-12-05T03:40:05.402Z ERROR 1 --- [] [] [] [ blc-mysql:3306] i.d.relational.TableSchemaBuilder        : Error requesting a row value, row: 1, requested index: 1 at position 1",
+   "bench-server-1: 2026-12-05T03:40:05.403Z ERROR 1 --- [] [] [] [ blc-mysql:3306] i.d.c.m.MySqlStreamingChangeEventSource  : Error during binlog processing. Last offset stored = null, binlog reader near position = mysql-bin.000003/10216210",
+   "bench-server-1: 2026-12-05T03:40:05.403Z ERROR 1 --- [] [] [] [ blc-mysql:3306] io.debezium.pipeline.ErrorHandler        : Producer failure",
+   "bench-server-1: io.debezium.DebeziumException: Error processing binlog event",
+   "bench-server-1: Caused by: org.apache.kafka.connect.errors.ConnectException: Error while processing event at offset {transaction_id=null, ts_sec=1796442005, file=mysql-bin.000003, pos=10216124, gtids=70658498-f04e-11f1-b36f-c602eb49aca3:18949-18949, row=1, server_id=1, event=2}",
+   "bench-server-1: Caused by: org.apache.kafka.connect.errors.ConnectException: Data row is smaller than a column index, internal schema representation is probably out of sync with real database schema"
+  ],
+  "last": [
+   "bench-server-1: io.debezium.DebeziumException: Error processing binlog event",
+   "bench-server-1: Caused by: org.apache.kafka.connect.errors.ConnectException: Error while processing event at offset {transaction_id=null, ts_sec=1796442005, file=mysql-bin.000003, pos=10216430, gtids=70658498-f04e-11f1-b36f-c602eb49aca3:1-18949, row=1, server_id=1, event=2}",
+   "bench-server-1: Caused by: org.apache.kafka.connect.errors.ConnectException: Data row is smaller than a column index, internal schema representation is probably out of sync with real database schema"
+  ]
+ },
+ "state_end": "  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 2m55s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "rebuilt",
+ "seconds": 694.1
+}

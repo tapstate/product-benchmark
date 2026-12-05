@@ -1,0 +1,126 @@
+{
+ "system": "rw",
+ "case": "a1_bigtx",
+ "steps": [
+  {
+   "t": 20.1,
+   "step": "MySQL: one transaction updating every bet",
+   "rows": 23093,
+   "commit_s": 0.1
+  },
+  {
+   "t": 20.2,
+   "step": "PG: one transaction updating every contact",
+   "rows": 6301,
+   "commit_s": 0.1
+  },
+  {
+   "t": 256.7,
+   "step": "full check big transactions applied",
+   "ok": true,
+   "seconds": 236.5,
+   "mismatches": {}
+  },
+  {
+   "t": 256.8,
+   "step": "C8: another all-bets transaction"
+  },
+  {
+   "t": 270.2,
+   "step": "C8: kill -9 3 s after commit, restart after 10 s",
+   "out": "bench-risingwave-1"
+  },
+  {
+   "t": 302.0,
+   "step": "full check after kill during big transaction",
+   "ok": true,
+   "seconds": 31.8,
+   "mismatches": {}
+  },
+  {
+   "t": 302.3,
+   "step": "load finished",
+   "applied_per_s": 0.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.541501522064209,
+     "p95": 1.1436312198638916,
+     "p99": 11.631654262542725,
+     "max": 14.62934136390686
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.8565394878387451,
+     "p95": 1.8716704845428467,
+     "p99": 12.036361455917358,
+     "max": 15.036454677581787
+    }
+   },
+   "unarrived_after_grace": 0
+  }
+ ],
+ "checks": [
+  {
+   "check": "big transactions applied",
+   "ok": true,
+   "seconds": 236.5,
+   "mismatches": {},
+   "samples": []
+  },
+  {
+   "check": "after kill during big transaction",
+   "ok": true,
+   "seconds": 31.8,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T03:50:13Z",
+ "load": {
+  "applied_per_s": 0.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.541501522064209,
+    "p95": 1.1436312198638916,
+    "p99": 11.631654262542725,
+    "max": 14.62934136390686
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.8565394878387451,
+    "p95": 1.8716704845428467,
+    "p99": 12.036361455917358,
+    "max": 15.036454677581787
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 15,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T03:54:43.903363058Z  WARN rw-standalone-meta opendal::services: service=fs name= path=hummock_001/backup/manifest.json: read failed NotFound (permanent) at read, context: { service: fs, path: hummock_001/backup/manifest.json, range: 0- } => entity not found, source: No such file or directory (os error 2)",
+   "bench-risingwave-1: 2026-12-05T03:54:43.903376355Z  WARN rw-standalone-meta opendal::services: service=fs name= path=hummock_001/backup/manifest.json: read failed NotFound (permanent) at read, context: { service: fs, path: hummock_001/backup/manifest.json, range: 0- } => entity not found, source: No such file or directory (os error 2)",
+   "bench-risingwave-1: 2026-12-05T03:54:43.959517809Z  WARN    rw-standalone-meta risingwave_meta::rpc::metrics: failed to get fragment backfill progress error=cluster under recovery[bootstrap]",
+   "bench-risingwave-1: 2026-12-05T03:54:43.961826717Z  WARN    rw-standalone-meta bootstrap_recovery:recovery_attempt: risingwave_meta::barrier::rpc: failed to connect to node e=failed to create RPC client to 127.0.0.1:5688: transport error: tcp connect error: Connection refused (os error 111) worker_id=2 node=WorkerNode { id: 2, r#type: ComputeNode, host: Some(HostAddress { host: \"127.0.0.1\", port: 5688 }), state: Runn",
+   "bench-risingwave-1: 2026-12-05T03:54:43.965512358Z  WARN    rw-standalone-meta bootstrap_recovery:recovery_attempt: risingwave_meta::barrier::worker: failed to inject database initial barrier database_id=1 e=unconnected worker node 2",
+   "bench-risingwave-1: 2026-12-05T03:54:44.007177215Z  WARN      rw-standalone-meta risingwave_meta::barrier::checkpoint::recovery: failed to inject initial barrier database_id=1 e=unconnected worker node 2"
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T03:54:44.107662934Z  WARN rw-standalone-compactor risingwave_common::telemetry::report: Telemetry failed to set the tracking ID; event reporting will be disabled",
+   "bench-risingwave-1: 2026-12-05T03:54:44.107698921Z  WARN rw-standalone-compactor risingwave_common::telemetry::report: Telemetry failed to set the event reporting sender; event reporting will be disabled",
+   "bench-risingwave-1: 2026-12-05T03:54:46.796170229Z ERROR ThreadId(129) risingwave_connector_node: Unexpected exception while performing keepalive status update on the replication stream thread=\"debezium-postgresconnector-RW_CDC_6-keep-alive\" class=\"io.debezium.connector.postgresql.connection.PostgresReplicationConnection\" error=\"java.lang.InterruptedException: sleep interrupted\\n\\tat java.base/java.lang.Thread.sleep0"
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 303.6
+}

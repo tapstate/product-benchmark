@@ -1,0 +1,98 @@
+{
+ "system": "rw",
+ "case": "b3a_pause",
+ "steps": [
+  {
+   "t": 30.1,
+   "step": "pause",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 40.1,
+   "step": "state while paused",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 210.2,
+   "step": "resume",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 302.9,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.5634148120880127,
+     "p95": 0.9816901683807373,
+     "p99": 1.1698570251464844,
+     "max": 1.35856032371521
+    },
+    "bet": {
+     "n": 1476,
+     "pending": 0,
+     "p50": 0.7225728034973145,
+     "p95": 1.3211431503295898,
+     "p99": 1.3237292766571045,
+     "max": 1.328648328781128
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 303.1,
+   "step": "full check after pause and resume",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "after pause and resume",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T03:55:17Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.5634148120880127,
+    "p95": 0.9816901683807373,
+    "p99": 1.1698570251464844,
+    "max": 1.35856032371521
+   },
+   "bet": {
+    "n": 1476,
+    "pending": 0,
+    "p50": 0.7225728034973145,
+    "p95": 1.3211431503295898,
+    "p99": 1.3237292766571045,
+    "max": 1.328648328781128
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 304.4
+}

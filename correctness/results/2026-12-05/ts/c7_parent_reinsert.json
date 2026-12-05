@@ -1,0 +1,46 @@
+{
+ "system": "ts",
+ "case": "c7_parent_reinsert",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "parent 131 deleted, children kept"
+  },
+  {
+   "t": 1.0,
+   "step": "document removed",
+   "ok": true
+  },
+  {
+   "t": 1.0,
+   "step": "parent 131 re-inserted"
+  },
+  {
+   "t": 1.7,
+   "step": "check re-inserted parent shows its children again",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "checks": [
+  {
+   "check": "document removed",
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "check": "re-inserted parent shows its children again",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "started": "2026-12-05T02:31:11Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": "  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 1m10s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "healthy",
+ "seconds": 3.5
+}
