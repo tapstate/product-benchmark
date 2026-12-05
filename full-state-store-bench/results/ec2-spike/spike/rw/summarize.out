@@ -1,0 +1,4 @@
+initial load 22.1 s (correct after load: True)
+  1000/s applied   984.8/s | name p50 0.67 p99 1.16 | bet p50 1.12 p99 1.92 | unarrived 0 | held yes | mongo ops/applied 1.1
+  3000/s applied  2808.9/s | name p50 0.67 p99 1.07 | bet p50 0.85 p99 1.46 | unarrived 0 | held yes | mongo ops/applied 0.9
+check-final.json: ok=True mismatches={}

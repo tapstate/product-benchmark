@@ -1,0 +1,24 @@
+[23:53:47] wipe
+[23:54:04] tiers up
+Bucket created successfully `m/flink`.
+Bucket created successfully `m/hummock`.
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+6 drives online, 0 drives offline, EC:3
+{"players": 2002, "contacts": 6000, "bets": 20000}
+psql:rw/nobets/job.sql:2: NOTICE:  Neither wildcard ("*") nor regular (non-generated) columns appear in the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard ("*") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source.
+                        
+CREATE_SOURCE
+CREATE_TABLE
+CREATE_TABLE
+CREATE_MATERIALIZED_VIEW
+CREATE_SINK
+[23:54:50] pipeline started; waiting for initial load
+{"system": "rw", "players": 2002, "ok": true, "converged_after_s": 0.1, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[23:54:50] initial load wall: {"initial_load_s": 18.3}
+[23:54:50] step 1000/s
+{"system": "rw", "rate_offered": 1000.0, "secs": 60.0, "applied_per_s": 953.7, "latency": {"name": {"n": 451, "pending": 0, "p50": 0.6580812931060791, "p95": 0.9740800857543945, "p99": 1.0536575317382812, "max": 1.1085269451141357}, "bet": {"n": 0, "pending": 0, "p50": null, "p95": null, "p99": null, "max": null}}, "latency_first_half_p50": {"name": 0.6674726009368896, "bet": null}, "latency_second_half_p50": {"name": 0.6524832248687744, "bet": null}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "query": 18.9, "update": 871.1, "delete": 0.0, "getmore": 168.8, "command": 126.7
+[23:55:53] step 3000/s
+{"system": "rw", "rate_offered": 3000.0, "secs": 60.0, "applied_per_s": 2490.6, "latency": {"name": {"n": 450, "pending": 0, "p50": 0.5499448776245117, "p95": 0.7782719135284424, "p99": 0.8483946323394775, "max": 0.8962478637695312}, "bet": {"n": 0, "pending": 0, "p50": null, "p95": null, "p99": null, "max": null}}, "latency_first_half_p50": {"name": 0.5435612201690674, "bet": null}, "latency_second_half_p50": {"name": 0.5525317192077637, "bet": null}, "unarrived_after_grace": 0, "mongo_ops_per_s": {"insert": 0.0, "query": 18.3, "update": 2083.1, "delete": 0.0, "getmore": 456.8, "command": 343
+{"system": "rw", "players": 2002, "ok": true, "converged_after_s": 0.3, "mismatches": {"missing_doc": 0, "extra_doc": 0, "name_tier": 0, "contacts": 0, "bets_count": 0, "total_wagered": 0, "last_game": 0, "dup_docs": 0}, "bad_ids": {}}
+[23:56:57] done

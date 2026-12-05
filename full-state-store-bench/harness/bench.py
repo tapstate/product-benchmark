@@ -30,6 +30,9 @@ KINDS = ["email", "phone"]
 MIX = [("bet_insert", 45), ("bet_insert_late", 5), ("bet_update", 8), ("bet_delete", 4), ("bet_move", 3),
        ("player_update", 15), ("contact_insert", 8), ("contact_soft_toggle", 8), ("contact_move", 3),
        ("contact_rekey", 1)]
+NO_BETS = bool(os.environ.get("BENCH_NO_BETS"))   # view without the bets rollup: PostgreSQL changes only
+if NO_BETS:
+    MIX = [(e, w) for e, w in MIX if not e.startswith("bet")]
 if os.environ.get("BENCH_NO_MOVES"):   # isolate the key-move defect from everything else
     MIX = [(e, w) for e, w in MIX if e not in ("bet_move", "contact_move")]
 PG_EVENTS = {"player_update", "contact_insert", "contact_soft_toggle", "contact_move", "contact_rekey"}
@@ -83,6 +86,8 @@ def worker(idx, nworkers, rate, secs, kind, seed_ids, counter, stop_at):
     conn = pg() if kind == "pg" else my()
     cur = conn.cursor()
     events = [(e, w) for e, w in MIX if (e in PG_EVENTS) == (kind == "pg")]
+    if not events:
+        return
     names, weights = zip(*events)
     max_player, max_bet, max_contact = seed_ids
     next_id = 100_000_000 * (idx + 1)        # private id range for inserts and re-keys, resumed across runs
@@ -183,7 +188,7 @@ class Probes:
             due = t0 + k * period
             if due > time.time():
                 time.sleep(due - time.time())
-            if k % 2:
+            if k % 2 or NO_BETS:
                 s = self.seq["name"] = self.seq["name"] + 1
                 with self.lock: self.sent["name"][s] = time.time()
                 p.execute("UPDATE players SET name = %s WHERE id = %s", (f"probe-{s}", PROBE_NAME_PLAYER))
@@ -341,6 +346,8 @@ def step(a):
         for i in range(nw):
             kind = "pg" if i < nw // 2 else "my"
             share = (pg_share if kind == "pg" else 1 - pg_share) * a.rate / (nw // 2)
+            if share <= 0:
+                continue   # a rate of 0 would mean unpaced
             pr = mp.Process(target=worker, args=(i, nw, share, a.secs, kind, ids, counter, stop_at)); pr.start(); procs.append(pr)
     sampler = StatsSampler(); sampler.start()
     m0 = mongo_counters(); t0 = time.time()
@@ -496,8 +503,9 @@ def compare(target):
         g = got.get(pid)
         if not g:
             bad["missing_doc"] += 1; continue
-        for f, key in (("name_tier", ("name", "tier")), ("contacts", ("contacts",)), ("bets_count", ("bets",)),
-                       ("total_wagered", ("total_wagered",)), ("last_game", ("last_game",))):
+        fields = (("name_tier", ("name", "tier")), ("contacts", ("contacts",)), ("bets_count", ("bets",)),
+                  ("total_wagered", ("total_wagered",)), ("last_game", ("last_game",)))
+        for f, key in fields[:2] if NO_BETS else fields:
             if any(g[k] != want[k] for k in key):
                 bad[f] += 1
                 bad_ids.setdefault(f, []).append(pid)

@@ -28,9 +28,10 @@ Three systems do the same job with the same generator, probes and checker:
 There are two passes:
 
 1. **Single host** (2026-12-04, results below): everything on one 4 vCPU / 15 GB machine, one MongoDB node. Measured.
-2. **Production-style state stores** (in progress): five EC2 instances, a 3-member MongoDB replica set, distributed MinIO,
-   3 Kafka brokers, Flink with RocksDB checkpoints on S3, and RisingWave with its processes split and Hummock on S3.
-   The layout is in [`harness/prod/SPEC.md`](harness/prod/SPEC.md). This section will be added when the run is done.
+2. **Production-style state stores, spike only** (2026-12-05, [results below](#production-style-spike-five-ec2-instances)):
+   five EC2 instances, a 3-member MongoDB replica set, distributed MinIO, 3 Kafka brokers, and RisingWave with its
+   processes split and Hummock on MinIO. The layout is in [`harness/prod/SPEC.md`](harness/prod/SPEC.md). Only short
+   spikes with a small data set were run; the planned full run was cancelled.
 
 ## Single-host results
 
@@ -130,6 +131,72 @@ while idle.
 | Flink | Kafka 1.1 GB, Kafka Connect 0.8 to 1.0 GB, JobManager 0.5 GB, TaskManager 1.0 to 1.1 GB | about 3.5 GB |
 | RisingWave single-node | 1 (8 GB limit; it does not start with 4 GB) | up to 2.2 GB |
 
+## Production-style spike (five EC2 instances)
+
+Five m6i.xlarge instances (4 vCPU / 16 GB each; the spec asked for m6i.2xlarge, which the account's vCPU quota did not
+allow) in one cluster placement group in ap-southeast-1, each with 200 GB gp3 at 6,000 IOPS and 250 MB/s:
+
+| Host | Role |
+|---|---|
+| src | PostgreSQL 16 and MySQL 8.0 sources, load generator and checker |
+| cmp | the system under test: Tapstate server, Flink JobManager + TaskManager, or RisingWave compute, meta, frontend and compactor |
+| n1, n2, n3 | MongoDB 7.0 replica set (sink, and Tapstate's state store); 3 Kafka 3.9.1 brokers and Debezium 2.7.3 Connect (Flink run); MinIO with 6 drives, EC:3 (RisingWave run) |
+
+Memory was halved to fit 16 GB (Flink TaskManager 6 GB, RisingWave compute 8 GB). MinIO is Chainguard's build, since
+the usual registries no longer serve MinIO images. Tapstate ran without the demo's nginx gateway, because with host
+networking the CLI reaches the server directly.
+
+Each spike seeds 2,000 players (6,000 contacts, 20,000 bets), times the initial load, then runs 60 s steady steps with
+a 60 s grace for late probes, and ends with a full comparison against the sources. Tapstate ran at 20, 50 and 100
+changes/s; Flink and RisingWave at 1,000 and 3,000. A step **holds** when probe p99 is at most 5 s, nothing is pending,
+and the second-half p50 is at most twice the first-half p50.
+
+### Full view (contacts array and bet rollup)
+
+| System | offered/s | applied/s | name p50 / p99 s | bet p50 / p99 s | held | Mongo ops per applied change | initial load s | final check |
+|---|---:|---:|---|---|---|---:|---:|---|
+| Tapstate 0.9.0 | 20 | 20 | 0.59 / 1.22 | 0.32 / 0.71 | yes | 103 | 191 | contacts wrong for 244 players, bet rollup for 286 |
+| Tapstate 0.9.0 | 50 | 50 | 0.79 / 1.48 | 0.50 / 1.15 | yes | 58 | | |
+| Tapstate 0.9.0 | 100 | 100 | 3.75 / 6.48 | 13.87 / 17.95 | no | 37 | | |
+| Debezium + Kafka + Flink SQL | 1,000 | 985 | 0.60 / 0.92 | 0.32 / 0.64 | yes | 5.1 | 69 | exact |
+| Debezium + Kafka + Flink SQL | 3,000 | 2,807 | 1.43 / 1.95 | 0.96 / 1.45 | yes | 3.3 | | |
+| RisingWave 3.1.2 | 1,000 | 985 | 0.67 / 1.16 | 1.12 / 1.92 | yes | 1.1 | 22 | exact |
+| RisingWave 3.1.2 | 3,000 | 2,809 | 0.67 / 1.07 | 0.85 / 1.46 | yes | 0.9 | | |
+
+### Without the bet rollup (players and contacts array only, PostgreSQL changes only)
+
+| System | offered/s | applied/s | name p50 / p99 s | held | Mongo ops per applied change | initial load s | final check |
+|---|---:|---:|---|---|---:|---:|---|
+| Tapstate 0.9.0 | 20 | 20 | 0.69 / 1.29 | yes | 82 | 64 | contacts wrong for 561 players (unchanged on a later re-check) |
+| Tapstate 0.9.0 | 50 | 50 | 0.97 / 2.30 | yes | 53 | | |
+| Tapstate 0.9.0 | 100 | 99 | 14.10 / 24.96 | no | 33 | | |
+| Debezium + Kafka + Flink SQL | 1,000 | 954 | 0.41 / 0.58 | yes | 1.7 | 52 | exact |
+| Debezium + Kafka + Flink SQL | 3,000 | 2,489 | 0.38 / 0.62 | yes | 1.4 | | |
+| RisingWave 3.1.2 | 1,000 | 954 | 0.66 / 1.05 | yes | 1.2 | 18 | exact |
+| RisingWave 3.1.2 | 3,000 | 2,491 | 0.55 / 0.85 | yes | 1.2 | | |
+
+At 3,000/s offered, the PostgreSQL-only generator topped out near 2,500 applied changes/s; neither Flink nor RisingWave
+was near its own limit there.
+
+### Findings
+
+- Spreading the state store over a replica set and separate hosts did not move Tapstate's limit much: it held 50
+  changes/s and failed at 100, with or without the rollup. Neither the Tapstate server nor the MongoDB primary was
+  CPU-bound at the limit. Flink and RisingWave held about 2,500 to 2,800 changes/s with p99 under 2 s.
+- The "Mongo ops per applied change" column divides all operations counted on the primary by applied changes. That
+  includes replication traffic from the secondaries and about 134 ops/s of Tapstate polling while idle, which is why
+  the ratio falls as the rate rises. A separate profiler and oplog measurement on the same cluster, with the idle
+  baseline subtracted, found about 61 operations per change (about 10 writes, 3.4 transactions) at 1 change/s, and
+  about 7 operations (about 6 writes, 1 majority transaction) per change in a burst at about 100/s.
+- Tapstate's final mismatches come from changes that move a contact or bet to another player: the row stays under the
+  old player. The count did not change on a later re-check, so it is not lag.
+- RisingWave with Hummock on MinIO (EC:3): kill -9 of the compute node at 3,000/s gave a worst probe latency of 17 to
+  19 s and was back under 2 s about 30 s after the kill. kill -9 of the meta node gave a worst probe of 13.5 s. Both
+  checks afterwards were exact, with no lost changes. Barriers averaged 88 ms and state-store syncs 46 ms
+  ([`report.out`](results/ec2-spike/spike/rw-durability/report.out)).
+
+Raw step files, logs and checks are under [`results/ec2-spike/`](results/ec2-spike/).
+
 ## Setup (single host)
 
 - One host with 4 vCPU and 15 GB RAM running Docker. The sources, MongoDB, the system under test and the load generator
@@ -195,4 +262,4 @@ back to `flink` before running `analyze.py` on it.
 | `run.sh`, `run_extra.sh`, `ts_idle.sh` | the sequences above |
 | `base.yml`, `ts.yml`, `flink.yml`, `rw.yml` | Compose files: sources and MongoDB, then one file per system |
 | `sys/*.sh` | per-system start and kill commands |
-| `prod/SPEC.md` | the production-style layout for the second pass |
+| `prod/SPEC.md` | the production-style layout for the second pass (the spike harness for it is not included) |

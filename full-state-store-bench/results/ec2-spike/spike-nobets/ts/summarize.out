@@ -1,0 +1,5 @@
+initial load 63.7 s (correct after load: True)
+    20/s applied    20.0/s | name p50 0.69 p99 1.29 | bet p50 - p99 - | unarrived 0 | held yes | mongo ops/applied 82.0
+    50/s applied    49.9/s | name p50 0.97 p99 2.30 | bet p50 - p99 - | unarrived 0 | held yes | mongo ops/applied 53.2
+   100/s applied    99.0/s | name p50 14.10 p99 24.96 | bet p50 - p99 - | unarrived 0 | held no | mongo ops/applied 32.6
+check-final.json: ok=False mismatches={'contacts': 561}
