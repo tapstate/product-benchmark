@@ -35,9 +35,10 @@ has each worker ping the shared client pool, then replays the backlog to the tar
    start it. Copy snapshots the source into the target and switches to change capture. The capture starts from a
    position taken before the snapshot, which the MongoDB connector rounds down to the whole second, so it can capture
    the last second of the initial load again; Tapstate delivers at least once and the upsert sink absorbs this
-   overlap. The pipeline has its state once the target holds every initial document and every event captured so
-   far: update statements on the target reach the initial count plus the ring's events, with the ring no longer
-   growing.
+   overlap. The pipeline writes some of these repeats and skips others, so the target's counters cannot tell when
+   they are done. The pipeline has its state once the target holds every initial document and the pipeline has
+   read every event captured so far: its SRS read position (`srs_consumer_offsets` in the store) equals the ring's
+   largest sequence, with the ring and the target's update count no longer changing.
 3. Stop the pipeline and keep that state, then stop the whole Tapstate server (`docker stop`). Tapstate is measured
    as one pipeline including SRS, so nothing of it may run while the backlog is written. Stopping the pipeline alone
    is not enough: at revision 1b8c0e08 the source connection keeps its own SRS capture (a `mode: cdc` source with SRS on by

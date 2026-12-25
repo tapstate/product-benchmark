@@ -122,7 +122,7 @@ sequenceDiagram
   S->>TS: apply tapstate/pipeline/*.tap.yml, start
   TS->>T: snapshot initial documents
   S->>T: poll until estimatedDocumentCount = initial
-  S->>T: poll until update statements >= initial + SRS ring events (capture overlap with the snapshot applied)
+  S->>ST: poll until the pipeline's SRS read position reaches the ring's end (capture overlap with the snapshot read)
   S->>TS: read the resolved plan, assert parallelism and batch
   S->>TS: stop the pipeline, keeping state
   S->>TS: docker stop (whole server, SRS capture included)
@@ -194,7 +194,7 @@ sh rig/run-on-cluster.sh <env-id> a_small_1 b_small_1
 python3 rig/fill_results.py --size small --out-dir <dir> ~/copybench/results/<env-id>-a_small_1-b_small_1/{a_small_1,b_small_1}
 ```
 
-`SIZE=medium` or `SIZE=large` selects a larger workload; the default is Small. `fill_results.py` writes the
+`SIZE=medium` or `SIZE=large` selects a larger workload; the default is Small. To skip a path, give `-` as its label (`run-on-cluster.sh <env-id> - b_medium_1` runs only B, `<env-id> a_medium_1 -` only A); a campaign takes `PATHS=a`, `PATHS=b` or the default `PATHS=ab`. `fill_results.py` writes the
 tables to `<dir>/<size>/README.md`. The steps are the campaign diagram above.
 Parameters are in [`rig/params.env`](rig/params.env).
 

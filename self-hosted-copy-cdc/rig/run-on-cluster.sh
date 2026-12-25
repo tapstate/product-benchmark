@@ -1,8 +1,10 @@
 #!/bin/sh
 # run-on-cluster.sh ENV_ID A_LABEL B_LABEL: run ON the Bench Host, from a copy of self-hosted-copy-cdc.
-# One clean A/B pair on a ready bench Copy cluster. Every script runs on the node it acts on; this host only
+# One clean A/B pair on a ready bench Copy cluster; a label of - skips that path (not both). Every script runs on the node it acts on; this host only
 # connects with `bench ssh`, ships scripts and collects results.
 #   SIZE=medium sh rig/run-on-cluster.sh <env-id> a_medium_1 b_medium_1
+#   SIZE=medium sh rig/run-on-cluster.sh <env-id> - b_medium_1    # B only
+#   SIZE=medium sh rig/run-on-cluster.sh <env-id> a_medium_1 -    # A only
 # Steps: ship this directory to all four nodes -> check the runtime's images and connector (load or pull missing
 #   ones) -> reset source/store/target (rig/reset-db-node.sh) and remove Tapstate (rig/reset-runtime.sh) ->
 #   start a node-local sampler on every node (rig/sample-node-start.sh) -> path A (rig/run-direct.sh) on the
@@ -13,11 +15,13 @@
 # first failed step; a run whose reset verification failed is never started.
 # Environment: SIZE (small, medium or large, default small; rig/params.env maps it to INITIAL / BACKLOG on the runtime);
 #   COPYBENCH_JAVA_OPTS (passed to the runtime when set); RESULTS; ARTIFACTS (default ~/copybench/artifacts, holds TAPSTATE_TARBALL of rig/pins.env and
-#   mongodb-connector.jar for a runtime that lacks them); JOB_TIMEOUT_S per run (default per SIZE, rig/params.env).
+#   mongodb-connector.jar for a runtime that lacks them); JOB_TIMEOUT_S per run (default per SIZE, rig/params.env);
+#   TAPSTATE_IMAGE (default in rig/pins.env) and TAPSTATE_JAVA_OPTS (the server's JAVA_TOOL_OPTIONS) for experiments.
 set -eu
 ENV_ID=${1:?usage: run-on-cluster.sh ENV_ID A_LABEL B_LABEL}
 A=${2:?usage: run-on-cluster.sh ENV_ID A_LABEL B_LABEL}
 B=${3:?usage: run-on-cluster.sh ENV_ID A_LABEL B_LABEL}
+[ "$A" != - ] || [ "$B" != - ] || { echo "run-on-cluster: A_LABEL and B_LABEL cannot both be -" >&2; exit 2; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 RES=${RESULTS:-$HOME/copybench/results/$ENV_ID-$A-$B}
 ARTIFACTS=${ARTIFACTS:-$HOME/copybench/artifacts}
@@ -109,7 +113,8 @@ reset_all() {
     tail -n 1 "$TMP/reset" > "$RES/$1/reset-$r.json"
     log "reset $r for $1 OK $(cat "$RES/$1/reset-$r.json")"
   done
-  echo "STORE_URI='$STORE_URI' sh ~/self-hosted-copy-cdc/rig/reset-runtime.sh ${2:-}" | on runtime > "$TMP/reset"
+  echo "STORE_URI='$STORE_URI' TAPSTATE_IMAGE='$TAPSTATE_IMAGE' ${TAPSTATE_JAVA_OPTS:+JAVA_OPTS='$TAPSTATE_JAVA_OPTS'} sh ~/self-hosted-copy-cdc/rig/reset-runtime.sh ${2:-}" \
+    | on runtime > "$TMP/reset"
   cat "$TMP/reset" >> "$RES/$1/reset.log"
   [ -z "${2:-}" ] || tail -n 1 "$TMP/reset" > "$RES/$1/reset-runtime.json"
   log "reset runtime ${2:-} for $1 OK $(tail -n 1 "$TMP/reset")"
@@ -134,16 +139,18 @@ EOF
   log "$1 OK"
 }
 
-reset_all "$A"
+# LABELS: the runs of this pair, without a skipped path.
+LABELS=""
+[ "$A" = - ] || { LABELS=$A; reset_all "$A"; }
+[ "$B" = - ] || LABELS="$LABELS $B"
 for r in runtime source store target; do
   echo "sh ~/self-hosted-copy-cdc/rig/sample-node-start.sh $r ~/samples/$SID" | on "$r" > /dev/null
 done
 log "samplers started -> ~/samples/$SID on each node"
 
 FAILED=""
-run_job "$A" run-direct.sh || FAILED="$FAILED $A"
-reset_all "$B" install
-run_job "$B" run-copy.sh || FAILED="$FAILED $B"
+[ "$A" = - ] || run_job "$A" run-direct.sh || FAILED="$FAILED $A"
+[ "$B" = - ] || { reset_all "$B" install; run_job "$B" run-copy.sh || FAILED="$FAILED $B"; }
 
 for r in runtime source store target; do
   echo "sh ~/self-hosted-copy-cdc/rig/sample-node-stop.sh ~/samples/$SID" | on "$r" > /dev/null
@@ -156,9 +163,9 @@ for r in runtime source store target; do
   echo 'cd ~ && tar cz $(ls -d samples copybench/runs 2>/dev/null) | base64' | on "$r" \
     | base64 -d | tar xz -C "$RES/nodes/$r"
 done
-for l in "$A" "$B"; do cp -R "$RES/nodes/runtime/copybench/runs/$l/." "$RES/$l/"; done
+for l in $LABELS; do cp -R "$RES/nodes/runtime/copybench/runs/$l/." "$RES/$l/"; done
 # Each run dir gets the campaign's samples; the summaries cut them to that run's phases.
-for l in "$A" "$B"; do
+for l in $LABELS; do
   for r in runtime source store target; do cp "$RES/nodes/$r/samples/$SID/sample-$r.jsonl" "$RES/$l/"; done
   python3 "$ROOT/rig/sample_summary.py" "$RES/$l" "$RES/$l/phases.jsonl" > "$RES/$l/sample-summary.txt"
 done

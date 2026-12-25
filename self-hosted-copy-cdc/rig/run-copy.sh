@@ -107,18 +107,31 @@ api POST "/api/pipelines/$PIPE:start" > /dev/null
 wait_for "target count $INITIAL" '[ "$(target_count)" = "$INITIAL" ]'
 
 # The change capture starts from a position sampled before the snapshot's first row, which the MongoDB connector
-# truncates to the whole second, so it can capture the initial load's last second again; the upsert sink absorbs
-# the overlap (SnapshotPhase at 1b8c0e08). Those events do not change the document count, so wait until all of
-# them reached the target too: update statements since the start >= INITIAL + ring events, with the ring unchanged
+# truncates to the whole second, so it can capture the initial load's last second again (SnapshotPhase at 1b8c0e08).
+# The pipeline writes some of these repeats to the target and skips others, so the target's update count cannot
+# tell when they are done. Wait until the pipeline has read the whole ring instead: its read sequence
+# (srs_consumer_offsets) equals the ring's largestSequence, with the ring and the target's update count unchanged
 # since the previous poll. Otherwise they would be replayed after the restart and counted towards the backlog.
-DRAIN_EVENTS=-1
+# A pipeline reads one ring; a second ring fails the SRS evidence below anyway.
+SRS_READ="let s = 0;
+  for (const x of db.adminCommand({listDatabases: 1, nameOnly: true}).databases) {
+    if (!x.name.startsWith('tapstate_cache')) continue;
+    const d = db.getSiblingDB(x.name);
+    const ids = d.srs_consumers.find({pipelineId: '$PIPE'}, {_id: 1}).toArray().map(c => c._id);
+    d.srs_consumer_offsets.find({_id: {\$in: ids}}).forEach(o => o.progress.perTableSeq.forEach(t => s += Number(t.sequence)));
+  }
+  return s;"
+srs_read() { mongo "$STORE_URI" "$SRS_READ"; }
+DRAIN_EVENTS=-1 DRAIN_UPDATES=-1
 drained() {
-  e=$(ring_events) u=$(( $(target_updates) - UPDATES_AT_START ))
-  [ "$e" = "$DRAIN_EVENTS" ] && [ "$u" -ge $((INITIAL + e)) ] && return 0
-  DRAIN_EVENTS=$e; return 1
+  e=$(ring_events) r=$(srs_read) u=$(target_updates)
+  if [ "$e" = "$DRAIN_EVENTS" ] && [ "$u" = "$DRAIN_UPDATES" ] && { [ "$e" = 0 ] || [ "$r" = $((e - 1)) ]; }; then
+    return 0
+  fi
+  DRAIN_EVENTS=$e DRAIN_UPDATES=$u; return 1
 }
-wait_for "snapshot-phase SRS events on the target" drained
-echo "run-copy: snapshot phase drained, $DRAIN_EVENTS SRS events captured during the snapshot reached the target"
+wait_for "the pipeline to read the snapshot-phase SRS events" drained
+echo "run-copy: snapshot phase drained, the pipeline read the $DRAIN_EVENTS SRS events captured during the snapshot; $((DRAIN_UPDATES - UPDATES_AT_START - INITIAL)) of them were written to the target"
 
 # Parallelism assertion, before the timer: GET /api/pipelines/<id>/status carries plan.nodes[] with each node's
 # effective parallelism and batch.maxRecords (PipelineObservationApiTest at 1b8c0e08). The run's plan is fixed
