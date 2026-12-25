@@ -1,0 +1,101 @@
+{
+ "system": "rw",
+ "case": "b3d_source_restart",
+ "steps": [
+  {
+   "t": 32.7,
+   "step": "restart PostgreSQL",
+   "out": "bench-postgres-1"
+  },
+  {
+   "t": 103.0,
+   "step": "restart MySQL",
+   "out": "bench-mysql-1"
+  },
+  {
+   "t": 542.3,
+   "step": "load finished",
+   "applied_per_s": 4.4,
+   "latency": {
+    "name": {
+     "n": 119,
+     "pending": 1,
+     "p50": 0.5338869094848633,
+     "p95": 0.9621047973632812,
+     "p99": 1.1193418502807617,
+     "max": 1.1950900554656982
+    },
+    "bet": {
+     "n": 120,
+     "pending": 0,
+     "p50": 0.8069944381713867,
+     "p95": 1.4062774181365967,
+     "p99": 1.407935380935669,
+     "max": 1.409358024597168
+    }
+   },
+   "unarrived_after_grace": 1
+  },
+  {
+   "t": 542.5,
+   "step": "full check after source restarts",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "after source restarts",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:21:13Z",
+ "load": {
+  "applied_per_s": 4.4,
+  "latency": {
+   "name": {
+    "n": 119,
+    "pending": 1,
+    "p50": 0.5338869094848633,
+    "p95": 0.9621047973632812,
+    "p99": 1.1193418502807617,
+    "max": 1.1950900554656982
+   },
+   "bet": {
+    "n": 120,
+    "pending": 0,
+    "p50": 0.8069944381713867,
+    "p95": 1.4062774181365967,
+    "p99": 1.407935380935669,
+    "max": 1.409358024597168
+   }
+  },
+  "unarrived_after_grace": 1
+ },
+ "errors_in_logs": {
+  "count": 24,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T04:21:45.14331989Z ERROR ThreadId(59) risingwave_connector_node: Producer failure thread=\"debezium-postgresconnector-RW_CDC_6-change-event-source-coordinator\" class=\"io.debezium.pipeline.ErrorHandler\" error=\"org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.\\n\\tat org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:458)\\n\\tat org.p",
+   "bench-risingwave-1: 2026-12-05T04:21:45.143802316Z ERROR ThreadId(125) risingwave_connector_node: Unexpected exception while performing keepalive status update on the replication stream thread=\"debezium-postgresconnector-RW_CDC_6-keep-alive\" class=\"io.debezium.connector.postgresql.connection.PostgresReplicationConnection\" error=\"java.lang.InterruptedException: sleep interrupted\\n\\tat java.base/java.lang.Thread.sleep0",
+   "bench-risingwave-1: 2026-12-05T04:21:45.477880645Z  INFO ThreadId(57) risingwave_connector_node: Failed with retriable exception, will retry later; attempt #1 out of infinity thread=\"pool-1-thread-1\" class=\"io.debezium.embedded.async.RetryingCallable\" error=\"org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.\\n\\tat io.debezium.pipel",
+   "bench-risingwave-1: 2026-12-05T04:21:55.924047982Z ERROR ThreadId(132) risingwave_connector_node: Unexpected exception while performing keepalive status update on the replication stream thread=\"debezium-postgresconnector-RW_CDC_6-keep-alive\" class=\"io.debezium.connector.postgresql.connection.PostgresReplicationConnection\" error=\"java.lang.InterruptedException: sleep interrupted\\n\\tat java.base/java.lang.Thread.sleep0",
+   "bench-risingwave-1: 2026-12-05T04:22:53.771034026Z ERROR ThreadId(77) risingwave_connector_node: Error during binlog processing. Last offset stored = {ts_sec=1796444565, file=mysql-bin.000003, pos=10547939, gtids=847eab3b-f05d-11f1-9976-9e9e0271ab74:1-19989, server_id=1, event=1}, binlog reader near position = mysql-bin.000003/10547939 thread=\"blc-mysql:3306\" class=\"io.debezium.connector.binlog.BinlogStreamingChangeE",
+   "bench-risingwave-1: 2026-12-05T04:22:53.773053972Z ERROR ThreadId(77) risingwave_connector_node: Producer failure thread=\"blc-mysql:3306\" class=\"io.debezium.pipeline.ErrorHandler\" error=\"io.debezium.DebeziumException: Failed to read next byte from position 362368\\n\\tat io.debezium.connector.binlog.BinlogStreamingChangeEventSource.wrap(BinlogStreamingChangeEventSource.java:1209)\\n\\tat io.debezium.connector.binlog.Binl"
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T04:22:56.204855787Z ERROR            rw-streaming actor{otel.name=\"Actor 31\" actor_id=31 prev_epoch=11744665516507136 curr_epoch=11744665582043136}:executor{otel.name=\"Source 1F00002712\"}: risingwave_stream::executor::source::reader_stream: build stream source reader error, retry in 1s error=Connector configuration is not valid. Unable to connect: Communications link failure",
+   "bench-risingwave-1: 2026-12-05T04:22:56.204926877Z  WARN ThreadId(173) risingwave_connector_node: failed to stop the engine#14 thread=\"rw-dbz-engine-runner-14\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"java.lang.IllegalStateException: Engine has been already shut down.\\n\\tat io.debezium.embedded.async.AsyncEmbeddedEngine.close(AsyncEmbeddedEngine.java:265)\\n\\tat com.risingwave.connector.s",
+   "bench-risingwave-1: 2026-12-05T04:22:57.198513807Z ERROR ThreadId(172) risingwave_connector_node: Failed to send handshake message to channel. sourceId=14 thread=\"Thread-1192\" class=\"com.risingwave.connector.source.core.JniDbzSourceHandler\""
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 543.8
+}

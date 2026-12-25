@@ -1,0 +1,76 @@
+{
+ "system": "rw",
+ "case": "c1c_minimal_pg",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "contacts REPLICA IDENTITY DEFAULT"
+  },
+  {
+   "t": 0.0,
+   "step": "contact moves 161 -> 162 with only the key in the old image",
+   "contact": 481
+  },
+  {
+   "t": 1.5,
+   "step": "check move under minimal image",
+   "ok": true,
+   "seconds": 1.5
+  },
+  {
+   "t": 1.5,
+   "step": "soft delete under minimal image",
+   "contact": 488
+  },
+  {
+   "t": 3.6,
+   "step": "check soft delete under minimal image",
+   "ok": true,
+   "seconds": 2.1
+  },
+  {
+   "t": 3.6,
+   "step": "hard delete under minimal image",
+   "contact": 491
+  },
+  {
+   "t": 5.7,
+   "step": "check hard delete under minimal image",
+   "ok": true,
+   "seconds": 2.1
+  },
+  {
+   "t": 5.7,
+   "step": "contacts REPLICA IDENTITY FULL again"
+  }
+ ],
+ "checks": [
+  {
+   "check": "move under minimal image",
+   "ok": true,
+   "seconds": 1.5
+  },
+  {
+   "check": "soft delete under minimal image",
+   "ok": true,
+   "seconds": 2.1
+  },
+  {
+   "check": "hard delete under minimal image",
+   "ok": true,
+   "seconds": 2.1
+  }
+ ],
+ "started": "2026-12-05T04:14:07Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 7.0
+}

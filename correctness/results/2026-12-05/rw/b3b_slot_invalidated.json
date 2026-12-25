@@ -1,0 +1,111 @@
+{
+ "system": "rw",
+ "case": "b3b_slot_invalidated",
+ "steps": [
+  {
+   "t": 0.1,
+   "step": "pause",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 10.1,
+   "step": "50 updates on 201..250 while paused"
+  },
+  {
+   "t": 12.3,
+   "step": "slots after 300 MB of WAL",
+   "slots": [
+    [
+     "rw_crm",
+     false,
+     "lost"
+    ]
+   ]
+  },
+  {
+   "t": 12.4,
+   "step": "resume",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 72.4,
+   "step": "state after resume",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 72.6,
+   "step": "check updates made before the slot was lost",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "t": 164.0,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 174.3,
+   "step": "restart processing component",
+   "out": "bench-risingwave-1"
+  },
+  {
+   "t": 354.7,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 371.2,
+   "step": "rebuild",
+   "out": " the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard (\"*\") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source."
+  },
+  {
+   "t": 371.4,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "updates made before the slot was lost",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:47:15Z",
+ "errors_in_logs": {
+  "count": 337,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T04:47:26.782667124Z ERROR ThreadId(58) risingwave_connector_node: Producer failure thread=\"debezium-postgresconnector-RW_CDC_6-change-event-source-coordinator\" class=\"io.debezium.pipeline.ErrorHandler\" error=\"org.postgresql.util.PSQLException: Database connection failed when reading from copy\\n\\tat org.postgresql.core.v3.QueryExecutorImpl.readFromCopy(QueryExecutorImpl.java:1339)\\n\\tat ",
+   "bench-risingwave-1: 2026-12-05T04:47:26.783666558Z ERROR ThreadId(126) risingwave_connector_node: Unexpected exception while performing keepalive status update on the replication stream thread=\"debezium-postgresconnector-RW_CDC_6-keep-alive\" class=\"io.debezium.connector.postgresql.connection.PostgresReplicationConnection\" error=\"java.lang.InterruptedException: sleep interrupted\\n\\tat java.base/java.lang.Thread.sleep0",
+   "bench-risingwave-1: 2026-12-05T04:47:27.048458038Z  INFO ThreadId(56) risingwave_connector_node: Failed with retriable exception, will retry later; attempt #1 out of infinity thread=\"pool-1-thread-1\" class=\"io.debezium.embedded.async.RetryingCallable\" error=\"org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.\\n\\tat io.debezium.pipel",
+   "bench-risingwave-1: 2026-12-05T04:47:37.4327743Z  WARN ThreadId(56) risingwave_connector_node: Unable to obtain valid replication slot {}: wal_status is lost thread=\"pool-1-thread-1\" class=\"io.debezium.connector.postgresql.connection.PostgresConnection\"",
+   "bench-risingwave-1: 2026-12-05T04:47:37.433442365Z ERROR ThreadId(53) risingwave_connector_node: Engine has failed with  thread=\"rw-dbz-engine-runner-6\" class=\"io.debezium.embedded.async.AsyncEmbeddedEngine\" error=\"java.util.concurrent.ExecutionException: org.apache.kafka.connect.errors.ConnectException: Unable to obtain valid replication slot {}: wal_status is lost\\n\\tat java.base/java.util.concurrent.FutureTask.rep",
+   "bench-risingwave-1: 2026-12-05T04:47:37.437990133Z ERROR ThreadId(53) risingwave_connector_node: engine#6 terminated with error. message: org.apache.kafka.connect.errors.ConnectException: Unable to obtain valid replication slot {}: wal_status is lost thread=\"rw-dbz-engine-runner-6\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"org.apache.kafka.connect.errors.ConnectException: Unable to obtain"
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T04:48:27.493943666Z ERROR            rw-streaming actor{otel.name=\"Actor 0\" actor_id=0 prev_epoch=11744765901406208 curr_epoch=11744765966942208}:executor{otel.name=\"Source 2712\"}: risingwave_stream::executor::source::reader_stream: build stream source reader error, retry in 1s error=Unable to obtain valid replication slot {}: wal_status is lost source_name=\"pg_src\" source_id=6 actor_id",
+   "bench-risingwave-1: 2026-12-05T04:48:27.493970607Z  WARN ThreadId(581) risingwave_connector_node: failed to stop the engine#6 thread=\"rw-dbz-engine-runner-6\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"java.lang.IllegalStateException: Engine has been already shut down.\\n\\tat io.debezium.embedded.async.AsyncEmbeddedEngine.close(AsyncEmbeddedEngine.java:265)\\n\\tat com.risingwave.connector.sou",
+   "bench-risingwave-1: 2026-12-05T04:48:28.444567372Z ERROR ThreadId(580) risingwave_connector_node: Failed to send handshake message to channel. sourceId=6 thread=\"Thread-985\" class=\"com.risingwave.connector.source.core.JniDbzSourceHandler\""
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "rebuilt",
+ "seconds": 371.4
+}

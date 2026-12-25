@@ -1,0 +1,180 @@
+{
+ "system": "flink",
+ "case": "b3a_pause",
+ "steps": [
+  {
+   "t": 30.0,
+   "step": "pause",
+   "out": "paused"
+  },
+  {
+   "t": 40.0,
+   "step": "state while paused",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "PAUSED",
+      "PAUSED"
+     ],
+     "wagers": [
+      "PAUSED",
+      "PAUSED"
+     ]
+    }
+   }
+  },
+  {
+   "t": 210.1,
+   "step": "resume",
+   "out": "resumed"
+  },
+  {
+   "t": 302.8,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 35.69614362716675,
+     "p95": 168.0106704235077,
+     "p99": 179.8107295036316,
+     "max": 182.81065559387207
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 35.041451930999756,
+     "p95": 166.86664152145386,
+     "p99": 178.66670513153076,
+     "max": 181.66660070419312
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 483.1,
+   "step": "full check after pause and resume",
+   "ok": false,
+   "seconds": 180.3,
+   "mismatches": {
+    "missing_doc": 4
+   }
+  },
+  {
+   "t": 573.7,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 584.0,
+   "step": "restart processing component",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 764.8,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 806.5,
+   "step": "rebuild",
+   "out": "exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 05, 2026 4:29:56 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)"
+  },
+  {
+   "t": 867.2,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 60.8,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "after pause and resume",
+   "ok": false,
+   "seconds": 180.3,
+   "mismatches": {
+    "missing_doc": 4
+   },
+   "samples": []
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 60.8,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:16:37Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 35.69614362716675,
+    "p95": 168.0106704235077,
+    "p99": 179.8107295036316,
+    "max": 182.81065559387207
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 35.041451930999756,
+    "p95": 166.86664152145386,
+    "p99": 178.66670513153076,
+    "max": 181.66660070419312
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "rebuilt",
+ "seconds": 867.2
+}

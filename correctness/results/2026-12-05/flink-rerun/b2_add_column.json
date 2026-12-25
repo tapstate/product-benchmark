@@ -1,0 +1,222 @@
+{
+ "system": "flink",
+ "case": "b2_add_column",
+ "steps": [
+  {
+   "t": 20.0,
+   "step": "PG: ALTER TABLE players ADD COLUMN vip"
+  },
+  {
+   "t": 25.0,
+   "step": "PG: backfill vip for every tenth player",
+   "rows": 200
+  },
+  {
+   "t": 69.4,
+   "step": "redeploy the pipeline with vip in the document",
+   "out": "Flink SQL> \nShutting down the session...\ndone."
+  },
+  {
+   "t": 302.4,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.4413905143737793,
+     "p95": 24.459022998809814,
+     "p99": 34.74894690513611,
+     "max": 37.49110221862793
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.380340576171875,
+     "p95": 44.2431640625,
+     "p99": 56.044472217559814,
+     "max": 59.04322075843811
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 482.7,
+   "step": "full check vip after the plain redeploy",
+   "ok": false,
+   "seconds": 180.3,
+   "mismatches": {
+    "missing_doc": 2,
+    "extra_cols": 1283,
+    "bets_count": 12,
+    "total_wagered": 12
+   }
+  },
+  {
+   "t": 482.7,
+   "step": "refresh history the product's way",
+   "out": "Debezium incremental snapshot of public.players requested"
+  },
+  {
+   "t": 729.1,
+   "step": "full check vip after refreshing history",
+   "ok": false,
+   "seconds": 246.4,
+   "mismatches": {
+    "bets_count": 13,
+    "total_wagered": 13
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "vip after the plain redeploy",
+   "ok": false,
+   "seconds": 180.3,
+   "mismatches": {
+    "missing_doc": 2,
+    "extra_cols": 1283,
+    "bets_count": 12,
+    "total_wagered": 12
+   },
+   "samples": [
+    {
+     "id": 2,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 5,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 6,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  },
+  {
+   "check": "vip after refreshing history",
+   "ok": false,
+   "seconds": 246.4,
+   "mismatches": {
+    "bets_count": 13,
+    "total_wagered": 13
+   },
+   "samples": [
+    {
+     "id": 234,
+     "field": "bets_count",
+     "want": {
+      "bets": 12
+     },
+     "got": {
+      "bets": 13
+     }
+    },
+    {
+     "id": 234,
+     "field": "total_wagered",
+     "want": {
+      "total_wagered": 3600
+     },
+     "got": {
+      "total_wagered": 4052
+     }
+    },
+    {
+     "id": 718,
+     "field": "bets_count",
+     "want": {
+      "bets": 10
+     },
+     "got": {
+      "bets": 11
+     }
+    }
+   ]
+  }
+ ],
+ "started": "2026-12-05T06:02:11Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.4413905143737793,
+    "p95": 24.459022998809814,
+    "p99": 34.74894690513611,
+    "max": 37.49110221862793
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.380340576171875,
+    "p95": 44.2431640625,
+    "p99": 56.044472217559814,
+    "max": 59.04322075843811
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 6,
+  "first": [
+   "bench-taskmanager-1: 2026-12-05 06:03:06,178 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - Join[42] -> Calc[43] -> ConstraintEnforcer[44] (1/2)#0 (66559ecfce41abd8fe30c18ac6003f79_ff74559f8e92c3dfb4013c9a0a1b350c_0_0) switched from RUNNING to CANCELED due to CancelTaskException.",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-1",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-0",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client"
+  ],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 730.5
+}

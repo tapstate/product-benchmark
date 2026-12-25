@@ -1,0 +1,195 @@
+{
+ "system": "ts",
+ "case": "b1a_oversize",
+ "steps": [
+  {
+   "t": 0.2,
+   "step": "17 MB bio on 191 (over the 16 MB BSON limit)"
+  },
+  {
+   "t": 120.7,
+   "step": "check oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ]
+  },
+  {
+   "t": 211.4,
+   "step": "other changes still flowing",
+   "ok": false,
+   "state": "ption: TS0480037 {id=unknown}\n        TS0480037 The record for 'unknown' no longer fits in one stored document.\n        TS0480037 {id=unknown}\n        The store is healthy and retrying will not help. Reduce what is held under this one id.\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 211.4,
+   "step": "bio set back to NULL"
+  },
+  {
+   "t": 211.5,
+   "step": "check after removing the oversized value",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 302.3,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "ption: TS0480037 {id=unknown}\n        TS0480037 The record for 'unknown' no longer fits in one stored document.\n        TS0480037 {id=unknown}\n        The store is healthy and retrying will not help. Reduce what is held under this one id.\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 317.9,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 498.6,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 542.5,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 786.1,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 243.6,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ],
+   "sample": {
+    "191": {
+     "want": {
+      "id": 191,
+      "name": "Player 197520",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 571,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v571",
+        "verifications": []
+       },
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 100000222,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "n100000222@example.com",
+        "verifications": []
+       },
+       {
+        "id": 300000005,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v300000005",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 2878,
+      "last_game": "Slots",
+      "bio": "<17000000 characters: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...>"
+     },
+     "got": {
+      "id": 191,
+      "name": "Player 197520",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 571,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v571",
+        "verifications": []
+       },
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 100000222,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "n100000222@example.com",
+        "verifications": []
+       },
+       {
+        "id": 300000005,
+        "player_id": 191,
+        "kind": "phone",
+        "value": "v300000005",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 2878,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after removing the oversized value",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 243.6,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:04:16Z",
+ "errors_in_logs": {
+  "count": 12,
+  "first": [
+   "bench-server-1: 2026-12-05T04:04:17.189Z ERROR 1 --- [] [] [] [ration.thread-2] c.h.r.impl.operations.AddAllOperation    : [127.0.0.1]:5701 [8cf5da48-5f66-4472-bfd9-35acc340f0e4] [5.7.0] io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}",
+   "bench-server-1: com.hazelcast.core.HazelcastException: io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}",
+   "bench-server-1: Caused by: io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}",
+   "bench-server-1: 2026-12-05T04:04:17.418Z  WARN 1 --- [] [] [] [te-cdc-postgres] i.tapstate.adapters.pdk.PdkCapturePort   : cdc stream for connector postgres stopped on a failure [TS0060024]: {connector=postgres, detail=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}}",
+   "bench-server-1: diagnostic={code=TS0060024, rawMessage=TS0060024 {connector=postgres, detail=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}}, stackTrace=io.tapstate.core.common.TapstateException",
+   "bench-server-1: \tat java.base/java.lang.Thread.run(Unknown Source), codeSource=tapstate-standard, params={connector=postgres, detail=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}}, cause={rawMessage=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}, stackTrace=com.hazelcast.core.HazelcastException"
+  ],
+  "last": [
+   "bench-server-1: diagnostic={code=TS0060024, rawMessage=TS0060024 {connector=postgres, detail=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}}, stackTrace=io.tapstate.core.common.TapstateException",
+   "bench-server-1: \tat java.base/java.lang.Thread.run(Unknown Source), codeSource=tapstate-standard, params={connector=postgres, detail=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}}, cause={rawMessage=io.tapstate.core.common.TapstateException: TS0480037 {id=unknown}, stackTrace=com.hazelcast.core.HazelcastException",
+   "bench-server-1: \tat com.hazelcast.internal.util.executor.HazelcastManagedThread.run(HazelcastManagedThread.java:111), cause={code=TS0480037, rawMessage=TS0480037 {id=unknown}, stackTrace=io.tapstate.core.common.TapstateException"
+  ]
+ },
+ "state_end": "ption: TS0480037 {id=unknown}\n        TS0480037 The record for 'unknown' no longer fits in one stored document.\n        TS0480037 {id=unknown}\n        The store is healthy and retrying will not help. Reduce what is held under this one id.\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "rebuilt",
+ "seconds": 786.1
+}

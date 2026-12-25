@@ -1,0 +1,292 @@
+{
+ "system": "rw",
+ "case": "b3d_slot_drop",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "slots",
+   "slots": [
+    [
+     "rw_crm",
+     55
+    ]
+   ]
+  },
+  {
+   "t": 0.0,
+   "step": "slot dropped by hand, then 10 updates on 181..190",
+   "dropped": [
+    "rw_crm"
+   ]
+  },
+  {
+   "t": 30.1,
+   "step": "slots 30 s later",
+   "slots": [],
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 210.1,
+   "step": "check updates made right after the slot drop",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190
+   ]
+  },
+  {
+   "t": 300.8,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 311.1,
+   "step": "restart processing component",
+   "out": "bench-risingwave-1"
+  },
+  {
+   "t": 492.0,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 508.4,
+   "step": "rebuild",
+   "out": " the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard (\"*\") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source."
+  },
+  {
+   "t": 508.6,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "updates made right after the slot drop",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190
+   ],
+   "sample": {
+    "181": {
+     "want": {
+      "id": 181,
+      "name": "gap-0",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 541,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v541",
+        "verifications": []
+       },
+       {
+        "id": 542,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v542",
+        "verifications": [
+         {
+          "id": 542,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 543,
+        "player_id": 181,
+        "kind": "email",
+        "value": "v543",
+        "verifications": []
+       },
+       {
+        "id": 100000382,
+        "player_id": 181,
+        "kind": "email",
+        "value": "n100000382@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 19,
+      "total_wagered": 5197,
+      "last_game": "Blackjack",
+      "bio": null
+     },
+     "got": {
+      "id": 181,
+      "name": "Player 373868",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 541,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v541",
+        "verifications": []
+       },
+       {
+        "id": 542,
+        "player_id": 181,
+        "kind": "phone",
+        "value": "v542",
+        "verifications": [
+         {
+          "id": 542,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 543,
+        "player_id": 181,
+        "kind": "email",
+        "value": "v543",
+        "verifications": []
+       },
+       {
+        "id": 100000382,
+        "player_id": 181,
+        "kind": "email",
+        "value": "n100000382@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 19,
+      "total_wagered": 5197,
+      "last_game": "Blackjack",
+      "bio": null
+     }
+    },
+    "182": {
+     "want": {
+      "id": 182,
+      "name": "gap-1",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 544,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v544",
+        "verifications": [
+         {
+          "id": 544,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 546,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v546",
+        "verifications": [
+         {
+          "id": 546,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 2859,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 182,
+      "name": "Player 913890",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 544,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v544",
+        "verifications": [
+         {
+          "id": 544,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 546,
+        "player_id": 182,
+        "kind": "phone",
+        "value": "v546",
+        "verifications": [
+         {
+          "id": 546,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 2859,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:30:16Z",
+ "errors_in_logs": {
+  "count": 400,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T04:32:37.224413681Z ERROR ThreadId(2012) risingwave_connector_node: Engine has failed with  thread=\"rw-dbz-engine-runner-6\" class=\"io.debezium.embedded.async.AsyncEmbeddedEngine\" error=\"java.util.concurrent.ExecutionException: io.debezium.DebeziumException: The connector is trying to read change stream starting at PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.post",
+   "bench-risingwave-1: 2026-12-05T04:32:37.225912715Z ERROR ThreadId(2012) risingwave_connector_node: engine#6 terminated with error. message: io.debezium.DebeziumException: The connector is trying to read change stream starting at PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='RW_CDC_6'db='crm', lsn=LSN{0/2808968}, txId=14509, messageType=U",
+   "bench-risingwave-1: 2026-12-05T04:32:37.226138907Z  WARN ThreadId(2012) risingwave_connector_node: failed to stop the engine#6 thread=\"rw-dbz-engine-runner-6\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"java.lang.IllegalStateException: Engine has been already shut down.\\n\\tat io.debezium.embedded.async.AsyncEmbeddedEngine.close(AsyncEmbeddedEngine.java:265)\\n\\tat com.risingwave.connector.so",
+   "bench-risingwave-1: 2026-12-05T04:32:37.226136672Z ERROR            rw-streaming actor{otel.name=\"Actor 0\" actor_id=0 prev_epoch=11744703592923136 curr_epoch=11744703658524672}:executor{otel.name=\"Source 2712\"}: risingwave_stream::executor::source::reader_stream: build stream source reader error, retry in 1s error=The connector is trying to read change stream starting at PostgresOffsetContext [sourceInfoSchema=Schema",
+   "bench-risingwave-1: 2026-12-05T04:32:38.186828579Z ERROR ThreadId(2011) risingwave_connector_node: Failed to send handshake message to channel. sourceId=6 thread=\"Thread-7375\" class=\"com.risingwave.connector.source.core.JniDbzSourceHandler\"",
+   "bench-risingwave-1: 2026-12-05T04:32:38.289715704Z ERROR ThreadId(2020) risingwave_connector_node: 1 task(s) out of 1 failed to start. thread=\"rw-dbz-engine-runner-6\" class=\"io.debezium.embedded.async.AsyncEmbeddedEngine\""
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T04:33:46.901957792Z ERROR ThreadId(2719) risingwave_connector_node: engine#6 terminated with error. message: io.debezium.DebeziumException: The connector is trying to read change stream starting at PostgresOffsetContext [sourceInfoSchema=Schema{io.debezium.connector.postgresql.Source:STRUCT}, sourceInfo=source_info[server='RW_CDC_6'db='crm', lsn=LSN{0/2808968}, txId=14509, messageType=U",
+   "bench-risingwave-1: 2026-12-05T04:33:46.90216675Z  WARN ThreadId(2719) risingwave_connector_node: failed to stop the engine#6 thread=\"rw-dbz-engine-runner-6\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"java.lang.IllegalStateException: Engine has been already shut down.\\n\\tat io.debezium.embedded.async.AsyncEmbeddedEngine.close(AsyncEmbeddedEngine.java:265)\\n\\tat com.risingwave.connector.sou",
+   "bench-risingwave-1: 2026-12-05T04:33:46.902375784Z ERROR            rw-streaming actor{otel.name=\"Actor 0\" actor_id=0 prev_epoch=11744708180443136 curr_epoch=11744708246044672}:executor{otel.name=\"Source 2712\"}: risingwave_stream::executor::source::reader_stream: build stream source reader error, retry in 1s error=The connector is trying to read change stream starting at PostgresOffsetContext [sourceInfoSchema=Schema"
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "rebuilt",
+ "seconds": 508.6
+}

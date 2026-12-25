@@ -1,0 +1,329 @@
+{
+ "system": "flink",
+ "case": "c2_minimal_mysql",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "MySQL session binlog_row_image MINIMAL"
+  },
+  {
+   "t": 0.0,
+   "step": "amount update",
+   "bet": 1019
+  },
+  {
+   "t": 0.0,
+   "step": "bet moves 172 -> 173",
+   "bet": 2033
+  },
+  {
+   "t": 0.1,
+   "step": "bet delete",
+   "bet": 50
+  },
+  {
+   "t": 120.6,
+   "step": "check changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ]
+  },
+  {
+   "t": 211.1,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "FAILED: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped.\n\tat io.debezium.pipeline.ErrorHandler.setProducerThrowable(ErrorHandler.java:67)\n\tat io.debezium.connector.binlog.BinlogStreamingChangeEventSource.handleEvent(BinlogS"
+     ]
+    }
+   }
+  },
+  {
+   "t": 221.3,
+   "step": "restart processing component",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 402.5,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 444.4,
+   "step": "rebuild",
+   "out": "exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 05, 2026 5:12:42 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)"
+  },
+  {
+   "t": 515.4,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 71.0,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ],
+   "sample": {
+    "171": {
+     "want": {
+      "id": 171,
+      "name": "Player 778964",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 400000049,
+        "player_id": 171,
+        "kind": "phone",
+        "value": "v400000049",
+        "verifications": []
+       }
+      ],
+      "bets": 11,
+      "total_wagered": 2578,
+      "last_game": "Poker",
+      "bio": null
+     },
+     "got": {
+      "id": 171,
+      "name": "Player 778964",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 400000049,
+        "player_id": 171,
+        "kind": "phone",
+        "value": "v400000049",
+        "verifications": []
+       }
+      ],
+      "bets": 11,
+      "total_wagered": 2478,
+      "last_game": "Poker",
+      "bio": null
+     }
+    },
+    "172": {
+     "want": {
+      "id": 172,
+      "name": "Player 379955",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       },
+       {
+        "id": 516,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v516",
+        "verifications": [
+         {
+          "id": 516,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 100000031,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v100000031",
+        "verifications": []
+       },
+       {
+        "id": 400000202,
+        "player_id": 172,
+        "kind": "email",
+        "value": "n400000202@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 2780,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 172,
+      "name": "Player 379955",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       },
+       {
+        "id": 516,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v516",
+        "verifications": [
+         {
+          "id": 516,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 100000031,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v100000031",
+        "verifications": []
+       },
+       {
+        "id": 400000202,
+        "player_id": 172,
+        "kind": "email",
+        "value": "n400000202@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 3080,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 71.0,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T05:05:26Z",
+ "errors_in_logs": {
+  "count": 9,
+  "first": [
+   "bench-connect-1: 2026-12-05 05:05:26,452 ERROR  MySQL|wagers|binlog  Error processing before of row in bets because it's different column size with internal schema size 5, but before size 1, restart connector with schema recovery mode.   [io.debezium.connector.binlog.BinlogStreamingChangeEventSource]",
+   "bench-connect-1: 2026-12-05 05:05:26,460 ERROR  MySQL|wagers|binlog  Error during binlog processing. Last offset stored = {ts_sec=1796447037, file=mysql-bin.000003, pos=10221675, gtids=84d65114-f05d-11f1-81de-aed874786443:1-18954, server_id=1, event=2}, binlog reader near position = mysql-bin.000003/10221761   [io.debezium.connector.binlog.BinlogStreamingChangeEventSource]",
+   "bench-connect-1: 2026-12-05 05:05:26,461 ERROR  MySQL|wagers|binlog  Producer failure   [io.debezium.pipeline.ErrorHandler]",
+   "bench-connect-1: io.debezium.DebeziumException: Error processing binlog event",
+   "bench-connect-1: Caused by: io.debezium.DebeziumException: Error processing row in bets, internal schema size 5, but row size 1 , restart connector with schema recovery mode.",
+   "bench-connect-1: 2026-12-05 05:05:26,514 ERROR  ||  WorkerSourceTask{id=wagers-0} Task threw an uncaught and unrecoverable exception. Task is being killed and will not recover until manually restarted   [org.apache.kafka.connect.runtime.WorkerTask]"
+  ],
+  "last": [
+   "bench-connect-1: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped.",
+   "bench-connect-1: Caused by: io.debezium.DebeziumException: Error processing binlog event",
+   "bench-connect-1: Caused by: io.debezium.DebeziumException: Error processing row in bets, internal schema size 5, but row size 1 , restart connector with schema recovery mode."
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "FAILED: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped.\n\tat io.debezium.pipeline.ErrorHandler.setProducerThrowable(ErrorHandler.java:67)\n\tat io.debezium.connector.binlog.BinlogStreamingChangeEventSource.handleEvent(BinlogS"
+   ]
+  }
+ },
+ "after": "rebuilt",
+ "seconds": 515.4
+}

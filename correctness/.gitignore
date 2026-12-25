@@ -1,0 +1,11 @@
+# Downloaded at setup time
+harness/flink-lib/
+harness/tapstate-cli/
+# Written by a run (published runs live under results/)
+harness/results/
+harness/ts/work-*/
+harness/flink/job-wrong.sql
+harness/flink/job-right.sql
+harness/flink/job-vip.sql
+harness/rw/mv-*.sql
+harness/rw/refresh.sql

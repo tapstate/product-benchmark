@@ -1,0 +1,552 @@
+{
+ "system": "ts",
+ "case": "b1a_poison",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "poison: PG timestamp 'infinity' as deleted_at"
+  },
+  {
+   "t": 1.3,
+   "step": "check PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 2.5,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 2.5,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 2.6,
+   "step": "check PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 2.6,
+   "step": "poison: MySQL zero date"
+  },
+  {
+   "t": 123.1,
+   "step": "check MySQL zero date: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    103,
+    104
+   ]
+  },
+  {
+   "t": 184.0,
+   "step": "changes still flowing",
+   "ok": false
+  },
+  {
+   "t": 184.3,
+   "step": "state",
+   "state": "oot=[103]}, message=Rollup field `last_game` of document [103] met a Instant value where its column was declared String., solution=The value is not coerced. Fix the row, or rediscover the source if the column's declared type has changed.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 184.3,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 305.0,
+   "step": "flowing again after the fix, with no restart",
+   "ok": false
+  },
+  {
+   "t": 395.5,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "oot=[103]}, message=Rollup field `last_game` of document [103] met a Instant value where its column was declared String., solution=The value is not coerced. Fix the row, or rediscover the source if the column's declared type has changed.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 411.1,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 591.7,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 633.2,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 820.6,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 187.4,
+   "mismatches": {}
+  },
+  {
+   "t": 820.6,
+   "step": "recovery",
+   "after": "rebuilt"
+  },
+  {
+   "t": 820.7,
+   "step": "check MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 821.4,
+   "step": "ALTER bets.amount to NULL-able"
+  },
+  {
+   "t": 821.4,
+   "step": "poison: NULL amount after the column became NULL-able"
+  },
+  {
+   "t": 941.8,
+   "step": "check NULL amount after the column became NULL-able: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    105,
+    106
+   ]
+  },
+  {
+   "t": 1002.8,
+   "step": "changes still flowing",
+   "ok": false
+  },
+  {
+   "t": 1003.1,
+   "step": "state",
+   "state": "8c9933772d47dc9f11becb5600c02926d97613d3, table=bets, version=0}\n    Stop continuation and restore the exact retained model or complete the authorized full rebuild. Do not use the latest discovery model as a substitute.\n    source: wagers\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 1003.1,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 1123.9,
+   "step": "flowing again after the fix, with no restart",
+   "ok": false
+  },
+  {
+   "t": 1214.4,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "8c9933772d47dc9f11becb5600c02926d97613d3, table=bets, version=0}\n    Stop continuation and restore the exact retained model or complete the authorized full rebuild. Do not use the latest discovery model as a substitute.\n    source: wagers\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 1229.9,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 1410.6,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 1454.2,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 1641.7,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 187.5,
+   "mismatches": {}
+  },
+  {
+   "t": 1641.7,
+   "step": "recovery",
+   "after": "rebuilt"
+  },
+  {
+   "t": 1641.8,
+   "step": "check NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  }
+ ],
+ "checks": [
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "check": "MySQL zero date: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    103,
+    104
+   ],
+   "sample": {
+    "103": {
+     "want": {
+      "id": 103,
+      "name": "Player 668176",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 307,
+        "player_id": 103,
+        "kind": "phone",
+        "value": "c307@example.com",
+        "verifications": []
+       },
+       {
+        "id": 308,
+        "player_id": 103,
+        "kind": "email",
+        "value": "c308@example.com",
+        "verifications": [
+         {
+          "id": 308,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 309,
+        "player_id": 103,
+        "kind": "phone",
+        "value": "c309@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 16,
+      "total_wagered": 3378,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 103,
+      "name": "Player 668176",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 307,
+        "player_id": 103,
+        "kind": "phone",
+        "value": "c307@example.com",
+        "verifications": []
+       },
+       {
+        "id": 308,
+        "player_id": 103,
+        "kind": "email",
+        "value": "c308@example.com",
+        "verifications": [
+         {
+          "id": 308,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 309,
+        "player_id": 103,
+        "kind": "phone",
+        "value": "c309@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 15,
+      "total_wagered": 3373,
+      "last_game": "Slots",
+      "bio": null
+     }
+    },
+    "104": {
+     "want": {
+      "id": 104,
+      "name": "Player 104",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 310,
+        "player_id": 104,
+        "kind": "email",
+        "value": "c310@example.com",
+        "verifications": [
+         {
+          "id": 310,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 311,
+        "player_id": 104,
+        "kind": "email",
+        "value": "c311@example.com",
+        "verifications": []
+       },
+       {
+        "id": 312,
+        "player_id": 104,
+        "kind": "phone",
+        "value": "c312@example.com",
+        "verifications": [
+         {
+          "id": 312,
+          "method": "call"
+         }
+        ]
+       }
+      ],
+      "bets": 17,
+      "total_wagered": 3203,
+      "last_game": "Slots",
+      "bio": null
+     },
+     "got": {
+      "id": 104,
+      "name": "Player 104",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 310,
+        "player_id": 104,
+        "kind": "email",
+        "value": "c310@example.com",
+        "verifications": [
+         {
+          "id": 310,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 311,
+        "player_id": 104,
+        "kind": "email",
+        "value": "c311@example.com",
+        "verifications": []
+       },
+       {
+        "id": 312,
+        "player_id": 104,
+        "kind": "phone",
+        "value": "c312@example.com",
+        "verifications": [
+         {
+          "id": 312,
+          "method": "call"
+         }
+        ]
+       }
+      ],
+      "bets": 16,
+      "total_wagered": 3197,
+      "last_game": "Slots",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 187.4,
+   "mismatches": {},
+   "samples": []
+  },
+  {
+   "check": "MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: affected and later rows",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    105,
+    106
+   ],
+   "sample": {
+    "105": {
+     "want": {
+      "id": 105,
+      "name": "Player 105",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 313,
+        "player_id": 105,
+        "kind": "email",
+        "value": "c313@example.com",
+        "verifications": []
+       },
+       {
+        "id": 314,
+        "player_id": 105,
+        "kind": "phone",
+        "value": "c314@example.com",
+        "verifications": [
+         {
+          "id": 314,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 6,
+      "total_wagered": 1225,
+      "last_game": "NullAmount",
+      "bio": null
+     },
+     "got": {
+      "id": 105,
+      "name": "Player 105",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 313,
+        "player_id": 105,
+        "kind": "email",
+        "value": "c313@example.com",
+        "verifications": []
+       },
+       {
+        "id": 314,
+        "player_id": 105,
+        "kind": "phone",
+        "value": "c314@example.com",
+        "verifications": [
+         {
+          "id": 314,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 5,
+      "total_wagered": 1225,
+      "last_game": "Poker",
+      "bio": null
+     }
+    },
+    "106": {
+     "want": {
+      "id": 106,
+      "name": "Player 734750",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 316,
+        "player_id": 106,
+        "kind": "email",
+        "value": "c316@example.com",
+        "verifications": [
+         {
+          "id": 316,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 317,
+        "player_id": 106,
+        "kind": "phone",
+        "value": "c317@example.com",
+        "verifications": []
+       },
+       {
+        "id": 318,
+        "player_id": 106,
+        "kind": "email",
+        "value": "c318@example.com",
+        "verifications": [
+         {
+          "id": 318,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 1885,
+      "last_game": "AfterNull",
+      "bio": null
+     },
+     "got": {
+      "id": 106,
+      "name": "Player 734750",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 316,
+        "player_id": 106,
+        "kind": "email",
+        "value": "c316@example.com",
+        "verifications": [
+         {
+          "id": 316,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 317,
+        "player_id": 106,
+        "kind": "phone",
+        "value": "c317@example.com",
+        "verifications": []
+       },
+       {
+        "id": 318,
+        "player_id": 106,
+        "kind": "email",
+        "value": "c318@example.com",
+        "verifications": [
+         {
+          "id": 318,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 8,
+      "total_wagered": 1878,
+      "last_game": "Craps",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 187.5,
+   "mismatches": {},
+   "samples": []
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  }
+ ],
+ "started": "2026-12-05T01:57:06Z",
+ "after": "healthy",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": "  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 2m10s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "seconds": 1643.5
+}

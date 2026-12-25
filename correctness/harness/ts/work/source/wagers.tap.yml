@@ -1,0 +1,7 @@
+version: tapstate/v1
+kind: source
+id: wagers
+connector: mysql
+config: { host: mysql, port: 3306, database: wagers, username: root, password: secret }
+mode: cdc
+tables: [ bets ]

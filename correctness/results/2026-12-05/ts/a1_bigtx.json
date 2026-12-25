@@ -1,0 +1,334 @@
+{
+ "system": "ts",
+ "case": "a1_bigtx",
+ "steps": [
+  {
+   "t": 20.1,
+   "step": "MySQL: one transaction updating every bet",
+   "rows": 23052,
+   "commit_s": 0.1
+  },
+  {
+   "t": 20.2,
+   "step": "PG: one transaction updating every contact",
+   "rows": 6309,
+   "commit_s": 0.1
+  },
+  {
+   "t": 607.3,
+   "step": "full check big transactions applied",
+   "ok": false,
+   "seconds": 587.1,
+   "mismatches": {
+    "contacts": 2
+   }
+  },
+  {
+   "t": 607.4,
+   "step": "C8: another all-bets transaction"
+  },
+  {
+   "t": 625.9,
+   "step": "C8: kill -9 3 s after commit, restart after 10 s",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 1154.0,
+   "step": "full check after kill during big transaction",
+   "ok": false,
+   "seconds": 528.0,
+   "mismatches": {
+    "contacts": 2
+   }
+  },
+  {
+   "t": 1154.0,
+   "step": "load finished",
+   "applied_per_s": 0.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 12.700534582138062,
+     "p95": 133.94447660446167,
+     "p99": 143.69077467918396,
+     "max": 145.71292805671692
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 14.812553405761719,
+     "p95": 147.41252541542053,
+     "p99": 159.2125108242035,
+     "max": 162.21247458457947
+    }
+   },
+   "unarrived_after_grace": 0
+  }
+ ],
+ "checks": [
+  {
+   "check": "big transactions applied",
+   "ok": false,
+   "seconds": 587.1,
+   "mismatches": {
+    "contacts": 2
+   },
+   "samples": [
+    {
+     "id": 145,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "u433",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "u435",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "u75001458",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "u433",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "u435",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "u75001458",
+        "verifications": [
+         {
+          "id": 75001458,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 141,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "u421",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "u423",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "u421",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "u423",
+        "verifications": []
+       },
+       {
+        "id": 75001415,
+        "player_id": 141,
+        "kind": "email",
+        "value": "mk75001415@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "after kill during big transaction",
+   "ok": false,
+   "seconds": 528.0,
+   "mismatches": {
+    "contacts": 2
+   },
+   "samples": [
+    {
+     "id": 145,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v433",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v435",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "v75001458",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v433",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "v435",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "v75001458",
+        "verifications": [
+         {
+          "id": 75001458,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 141,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "v421",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "v423",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "v421",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "v423",
+        "verifications": []
+       },
+       {
+        "id": 75001415,
+        "player_id": 141,
+        "kind": "email",
+        "value": "mk75001415@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "started": "2026-12-05T02:35:29Z",
+ "load": {
+  "applied_per_s": 0.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 12.700534582138062,
+    "p95": 133.94447660446167,
+    "p99": 143.69077467918396,
+    "max": 145.71292805671692
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 14.812553405761719,
+    "p95": 147.41252541542053,
+    "p99": 159.2125108242035,
+    "max": 162.21247458457947
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": "0  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 9m5s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "healthy",
+ "seconds": 1155.8
+}

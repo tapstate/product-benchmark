@@ -1,0 +1,273 @@
+{
+ "system": "rw",
+ "case": "c2_minimal_mysql",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "MySQL session binlog_row_image MINIMAL"
+  },
+  {
+   "t": 0.0,
+   "step": "amount update",
+   "bet": 1019
+  },
+  {
+   "t": 0.0,
+   "step": "bet moves 172 -> 173",
+   "bet": 2033
+  },
+  {
+   "t": 0.0,
+   "step": "bet delete",
+   "bet": 50
+  },
+  {
+   "t": 120.5,
+   "step": "check changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ]
+  },
+  {
+   "t": 211.0,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 221.3,
+   "step": "restart processing component",
+   "out": "bench-risingwave-1"
+  },
+  {
+   "t": 401.8,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 418.3,
+   "step": "rebuild",
+   "out": " the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard (\"*\") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source."
+  },
+  {
+   "t": 418.4,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "changes under MINIMAL row image",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    171,
+    172,
+    173,
+    174
+   ],
+   "sample": {
+    "171": {
+     "want": {
+      "id": 171,
+      "name": "Player 981272",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 100000078,
+        "player_id": 171,
+        "kind": "phone",
+        "value": "v100000078",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 2579,
+      "last_game": "Baccarat",
+      "bio": null
+     },
+     "got": {
+      "id": 171,
+      "name": "Player 981272",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 512,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v512",
+        "verifications": [
+         {
+          "id": 512,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 513,
+        "player_id": 171,
+        "kind": "email",
+        "value": "v513",
+        "verifications": []
+       },
+       {
+        "id": 100000078,
+        "player_id": 171,
+        "kind": "phone",
+        "value": "v100000078",
+        "verifications": []
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 2479,
+      "last_game": "Baccarat",
+      "bio": null
+     }
+    },
+    "172": {
+     "want": {
+      "id": 172,
+      "name": "Player 172",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       },
+       {
+        "id": 516,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v516",
+        "verifications": [
+         {
+          "id": 516,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 11,
+      "total_wagered": 2020,
+      "last_game": "Baccarat",
+      "bio": null
+     },
+     "got": {
+      "id": 172,
+      "name": "Player 172",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 514,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v514",
+        "verifications": [
+         {
+          "id": 514,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 515,
+        "player_id": 172,
+        "kind": "phone",
+        "value": "v515",
+        "verifications": []
+       },
+       {
+        "id": 516,
+        "player_id": 172,
+        "kind": "email",
+        "value": "v516",
+        "verifications": [
+         {
+          "id": 516,
+          "method": "link"
+         }
+        ]
+       }
+      ],
+      "bets": 12,
+      "total_wagered": 2320,
+      "last_game": "Baccarat",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:14:14Z",
+ "errors_in_logs": {
+  "count": 400,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T04:14:57.834437419Z ERROR ThreadId(2213) risingwave_connector_node: Failed to send handshake message to channel. sourceId=14 thread=\"Thread-13242\" class=\"com.risingwave.connector.source.core.JniDbzSourceHandler\"",
+   "bench-risingwave-1: 2026-12-05T04:14:58.449867579Z ERROR ThreadId(2230) risingwave_connector_node: Error processing before of row in bets because it's different column size with internal schema size 5, but before size 1, restart connector with schema recovery mode. thread=\"blc-mysql:3306\" class=\"io.debezium.connector.binlog.BinlogStreamingChangeEventSource\"",
+   "bench-risingwave-1: 2026-12-05T04:14:58.450383259Z ERROR ThreadId(2230) risingwave_connector_node: Error during binlog processing. Last offset stored = {transaction_id=847eab3b-f05d-11f1-9976-9e9e0271ab74:18941, file=mysql-bin.000003, pos=10209895, gtids=847eab3b-f05d-11f1-9976-9e9e0271ab74:1-18940, server_id=1, event=2}, binlog reader near position = mysql-bin.000003/10209981 thread=\"blc-mysql:3306\" class=\"io.debezi",
+   "bench-risingwave-1: 2026-12-05T04:14:58.450571301Z ERROR ThreadId(2230) risingwave_connector_node: Producer failure thread=\"blc-mysql:3306\" class=\"io.debezium.pipeline.ErrorHandler\" error=\"io.debezium.DebeziumException: Error processing binlog event\\n\\tat io.debezium.connector.binlog.BinlogStreamingChangeEventSource.handleEvent(BinlogStreamingChangeEventSource.java:593)\\n\\tat io.debezium.connector.binlog.BinlogStream",
+   "bench-risingwave-1: 2026-12-05T04:14:58.925722463Z ERROR ThreadId(2224) risingwave_connector_node: Engine has failed with  thread=\"rw-dbz-engine-runner-14\" class=\"io.debezium.embedded.async.AsyncEmbeddedEngine\" error=\"java.util.concurrent.ExecutionException: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped.\\n\\tat java.base/java.util.c",
+   "bench-risingwave-1: 2026-12-05T04:14:58.938983032Z ERROR ThreadId(2224) risingwave_connector_node: engine#14 terminated with error. message: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped. thread=\"rw-dbz-engine-runner-14\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"org.apache.kafka.connect.errors.ConnectEx"
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T04:16:14.720933434Z ERROR ThreadId(2936) risingwave_connector_node: engine#14 terminated with error. message: org.apache.kafka.connect.errors.ConnectException: An exception occurred in the change event producer. This connector will be stopped. thread=\"rw-dbz-engine-runner-14\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"org.apache.kafka.connect.errors.ConnectEx",
+   "bench-risingwave-1: 2026-12-05T04:16:14.721027378Z ERROR            rw-streaming actor{otel.name=\"Actor 171\" actor_id=171 prev_epoch=11744639181193216 curr_epoch=11744639246729216}:executor{otel.name=\"Source AB00002712\"}: risingwave_stream::executor::source::reader_stream: build stream source reader error, retry in 1s error=An exception occurred in the change event producer. This connector will be stopped. source_nam",
+   "bench-risingwave-1: 2026-12-05T04:16:14.721051733Z  WARN ThreadId(2936) risingwave_connector_node: failed to stop the engine#14 thread=\"rw-dbz-engine-runner-14\" class=\"com.risingwave.connector.source.core.DbzCdcEngineRunner\" error=\"java.lang.IllegalStateException: Engine has been already shut down.\\n\\tat io.debezium.embedded.async.AsyncEmbeddedEngine.close(AsyncEmbeddedEngine.java:265)\\n\\tat com.risingwave.connector."
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "rebuilt",
+ "seconds": 418.4
+}

@@ -1,0 +1,229 @@
+{
+ "system": "flink",
+ "case": "b3d_source_restart",
+ "steps": [
+  {
+   "t": 39.8,
+   "step": "restart PostgreSQL",
+   "out": "bench-postgres-1"
+  },
+  {
+   "t": 110.1,
+   "step": "restart MySQL",
+   "out": "bench-mysql-1"
+  },
+  {
+   "t": 542.4,
+   "step": "load finished",
+   "applied_per_s": 4.6,
+   "latency": {
+    "name": {
+     "n": 118,
+     "pending": 1,
+     "p50": 0.5330073833465576,
+     "p95": 0.8992648124694824,
+     "p99": 0.9524965286254883,
+     "max": 0.9983088970184326
+    },
+    "bet": {
+     "n": 119,
+     "pending": 0,
+     "p50": 0.29695773124694824,
+     "p95": 0.3947634696960449,
+     "p99": 0.4926717281341553,
+     "max": 0.4948303699493408
+    }
+   },
+   "unarrived_after_grace": 1
+  },
+  {
+   "t": 723.8,
+   "step": "full check after source restarts",
+   "ok": false,
+   "seconds": 181.4,
+   "mismatches": {
+    "contacts": 3,
+    "bets_count": 81,
+    "total_wagered": 99
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "after source restarts",
+   "ok": false,
+   "seconds": 181.4,
+   "mismatches": {
+    "contacts": 3,
+    "bets_count": 81,
+    "total_wagered": 99
+   },
+   "samples": [
+    {
+     "id": 123,
+     "field": "bets_count",
+     "want": {
+      "bets": 5
+     },
+     "got": {
+      "bets": 4
+     }
+    },
+    {
+     "id": 123,
+     "field": "total_wagered",
+     "want": {
+      "total_wagered": 1668
+     },
+     "got": {
+      "total_wagered": 1399
+     }
+    },
+    {
+     "id": 157,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 469,
+        "player_id": 157,
+        "kind": "email",
+        "value": "v469",
+        "verifications": []
+       },
+       {
+        "id": 470,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "v470",
+        "verifications": [
+         {
+          "id": 470,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 471,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "v471",
+        "verifications": []
+       },
+       {
+        "id": 100000434,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "n100000434@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 469,
+        "player_id": 157,
+        "kind": "email",
+        "value": "v469",
+        "verifications": []
+       },
+       {
+        "id": 470,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "v470",
+        "verifications": [
+         {
+          "id": 470,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 471,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "v471",
+        "verifications": []
+       },
+       {
+        "id": 100000434,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "n100000434@example.com",
+        "verifications": []
+       },
+       {
+        "id": 100000434,
+        "player_id": 157,
+        "kind": "phone",
+        "value": "n100000434@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "started": "2026-12-05T05:14:01Z",
+ "load": {
+  "applied_per_s": 4.6,
+  "latency": {
+   "name": {
+    "n": 118,
+    "pending": 1,
+    "p50": 0.5330073833465576,
+    "p95": 0.8992648124694824,
+    "p99": 0.9524965286254883,
+    "max": 0.9983088970184326
+   },
+   "bet": {
+    "n": 119,
+    "pending": 0,
+    "p50": 0.29695773124694824,
+    "p95": 0.3947634696960449,
+    "p99": 0.4926717281341553,
+    "max": 0.4948303699493408
+   }
+  },
+  "unarrived_after_grace": 1
+ },
+ "errors_in_logs": {
+  "count": 13,
+  "first": [
+   "bench-connect-1: 2026-12-05 05:14:41,274 ERROR  Postgres|crm|streaming  Producer failure   [io.debezium.pipeline.ErrorHandler]",
+   "bench-connect-1: org.postgresql.util.PSQLException: FATAL: terminating connection due to administrator command",
+   "bench-connect-1: 2026-12-05 05:14:41,322 WARN   ||  WorkerSourceTask{id=crm-0} failed to poll records from SourceTask. Will retry operation.   [org.apache.kafka.connect.runtime.AbstractWorkerSourceTask]",
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: org.postgresql.util.PSQLException: FATAL: terminating connection due to administrator command",
+   "bench-connect-1: 2026-12-05 05:15:49,608 ERROR  MySQL|wagers|binlog  Error during binlog processing. Last offset stored = {ts_sec=1796447741, file=mysql-bin.000003, pos=10582036, gtids=84d65114-f05d-11f1-81de-aed874786443:1-20072, server_id=1, event=1}, binlog reader near position = mysql-bin.000003/10582036   [io.debezium.connector.binlog.BinlogStreamingChangeEventSource]"
+  ],
+  "last": [
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: io.debezium.DebeziumException: Failed to read next byte from position 386307",
+   "bench-connect-1: Caused by: java.io.EOFException: Failed to read next byte from position 386307"
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 725.3
+}

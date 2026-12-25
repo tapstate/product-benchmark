@@ -1,0 +1,162 @@
+{
+ "system": "rw",
+ "case": "b1a_oversize",
+ "steps": [
+  {
+   "t": 0.1,
+   "step": "17 MB bio on 191 (over the 16 MB BSON limit)"
+  },
+  {
+   "t": 120.8,
+   "step": "check oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ]
+  },
+  {
+   "t": 211.7,
+   "step": "other changes still flowing",
+   "ok": false,
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 211.7,
+   "step": "bio set back to NULL"
+  },
+  {
+   "t": 211.8,
+   "step": "check after removing the oversized value",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "t": 302.3,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 312.6,
+   "step": "restart processing component",
+   "out": "bench-risingwave-1"
+  },
+  {
+   "t": 493.7,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 510.1,
+   "step": "rebuild",
+   "out": " the user-defined schema from SQL. For backward compatibility, all columns from the source will be included at the beginning. For clarity, consider adding a wildcard (\"*\") to indicate where the columns from the source should be included, or specifying the columns you want to include from the source."
+  },
+  {
+   "t": 510.3,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "oversized row",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    191
+   ],
+   "sample": {
+    "191": {
+     "want": {
+      "id": 191,
+      "name": "Player 409778",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 3572,
+      "last_game": "Baccarat",
+      "bio": "<17000000 characters: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...>"
+     },
+     "got": {
+      "id": 191,
+      "name": "Player 409778",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 572,
+        "player_id": 191,
+        "kind": "email",
+        "value": "v572",
+        "verifications": [
+         {
+          "id": 572,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 13,
+      "total_wagered": 3572,
+      "last_game": "Baccarat",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after removing the oversized value",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:38:45Z",
+ "errors_in_logs": {
+  "count": 7,
+  "first": [
+   "bench-risingwave-1: 2026-12-05T04:38:47.56063915Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744727868178432 curr_epoch=11744727933845504}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai",
+   "bench-risingwave-1: 2026-12-05T04:38:48.89843864Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744727933845504 curr_epoch=11744727999381504}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai",
+   "bench-risingwave-1: 2026-12-05T04:38:51.645974967Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744728130453504 curr_epoch=11744728195923968}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fa",
+   "bench-risingwave-1: 2026-12-05T04:38:59.254005439Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744728654675968 curr_epoch=11744728720211968}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fa",
+   "bench-risingwave-1: 2026-12-05T04:39:15.44049193Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744729703317504 curr_epoch=11744729768787968}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai",
+   "bench-risingwave-1: 2026-12-05T04:39:38.61038116Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744731210645504 curr_epoch=11744731276181504}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai"
+  ],
+  "last": [
+   "bench-risingwave-1: 2026-12-05T04:39:15.44049193Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744729703317504 curr_epoch=11744729768787968}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai",
+   "bench-risingwave-1: 2026-12-05T04:39:38.61038116Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744731210645504 curr_epoch=11744731276181504}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fai",
+   "bench-risingwave-1: 2026-12-05T04:41:09.478459661Z ERROR            rw-streaming actor{otel.name=\"Actor 94\" actor_id=94 prev_epoch=11744737174355968 curr_epoch=11744737239891968}:executor{otel.name=\"Sink 5E00000001\"}: risingwave_stream::executor::sink: reset log reader stream successfully after sink error; retrying after backoff error=Mongodb error: sending bulk write command failed, database: views: Kind: Command fa"
+  ]
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "rebuilt",
+ "seconds": 510.3
+}

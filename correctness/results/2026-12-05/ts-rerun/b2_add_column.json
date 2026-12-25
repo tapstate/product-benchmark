@@ -1,0 +1,331 @@
+{
+ "system": "ts",
+ "case": "b2_add_column",
+ "steps": [
+  {
+   "t": 20.0,
+   "step": "PG: ALTER TABLE players ADD COLUMN vip"
+  },
+  {
+   "t": 25.0,
+   "step": "PG: backfill vip for every tenth player",
+   "rows": 200
+  },
+  {
+   "t": 55.9,
+   "step": "Tapstate: discover-schema crm",
+   "out": " to quit.\ntapstate(demo@127.0.0.1:8080)> crm (postgres)  5 tables\n  contacts             5 fields  pk(id)\n  dbz_signal           3 fields  pk(id)\n  filler               2 fields  pk(id)\n  players              5 fields  pk(id)\n  verifications        3 fields  pk(id)\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 56.8,
+   "step": "redeploy the pipeline with vip in the document",
+   "out": " 2002 rows. This start runs a new full load without clearing it, so rows whose source rows were deleted will stay.\n      1) clear  Clear player_360 before the full load, and set on_full_load: clear on player_360  [changes the pipeline: player_360 on_full_load append -> clear]\n      2) keep  Keep the rows already in player_360 and start anyway\n\nplayer_360  running\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 602.1,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 251,
+     "pending": 1224,
+     "p50": 0.6553750038146973,
+     "p95": 1.0815563201904297,
+     "p99": 1.5932469367980957,
+     "max": 1.8292133808135986
+    },
+    "bet": {
+     "n": 252,
+     "pending": 1224,
+     "p50": 0.32344698905944824,
+     "p95": 0.5490801334381104,
+     "p99": 1.2865793704986572,
+     "max": 1.6785542964935303
+    }
+   },
+   "unarrived_after_grace": 2449
+  },
+  {
+   "t": 783.7,
+   "step": "full check vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.7,
+   "mismatches": {
+    "name_tier": 529,
+    "extra_cols": 1725,
+    "contacts": 555,
+    "bets_count": 1243,
+    "total_wagered": 1404,
+    "last_game": 590
+   }
+  },
+  {
+   "t": 784.4,
+   "step": "refresh history the product's way",
+   "out": " 2002 rows. This start runs a new full load without clearing it, so rows whose source rows were deleted will stay.\n      1) clear  Clear player_360 before the full load, and set on_full_load: clear on player_360  [changes the pipeline: player_360 on_full_load append -> clear]\n      2) keep  Keep the rows already in player_360 and start anyway\n\nplayer_360  running\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 1025.6,
+   "step": "full check vip after refreshing history",
+   "ok": false,
+   "seconds": 241.2,
+   "mismatches": {
+    "name_tier": 529,
+    "extra_cols": 1725,
+    "contacts": 555,
+    "bets_count": 1243,
+    "total_wagered": 1404,
+    "last_game": 590
+   }
+  },
+  {
+   "t": 1116.6,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": "ge=The lifecycle intent no longer owns its captured storage binding or Pipeline state generation., solution=Load the current trusted storage and Pipeline state before starting a new lifecycle operation. Do not retarget the old operation.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye"
+  },
+  {
+   "t": 1132.2,
+   "step": "restart processing component",
+   "out": "bench-server-1\nbench-browser-gateway-1"
+  },
+  {
+   "t": 1312.4,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 1356.1,
+   "step": "rebuild",
+   "out": "  Creating\n Volume bench_ts-installation  Created\n Container bench-mongo-1  Running\n Container bench-server-1  Running\n Container bench-browser-gateway-1  Running\n Container bench-mongo-1  Waiting\n Container bench-mongo-1  Healthy\n Container bench-server-1  Waiting\n Container bench-server-1  Healthy"
+  },
+  {
+   "t": 1576.5,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 220.3,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.7,
+   "mismatches": {
+    "name_tier": 529,
+    "extra_cols": 1725,
+    "contacts": 555,
+    "bets_count": 1243,
+    "total_wagered": 1404,
+    "last_game": 590
+   },
+   "samples": [
+    {
+     "id": 9,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 9,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c25@example.com",
+        "verifications": []
+       },
+       {
+        "id": 27,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c27@example.com",
+        "verifications": []
+       },
+       {
+        "id": 300000281,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "n300000281@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c25@example.com",
+        "verifications": []
+       },
+       {
+        "id": 27,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c27@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 11,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  },
+  {
+   "check": "vip after refreshing history",
+   "ok": false,
+   "seconds": 241.2,
+   "mismatches": {
+    "name_tier": 529,
+    "extra_cols": 1725,
+    "contacts": 555,
+    "bets_count": 1243,
+    "total_wagered": 1404,
+    "last_game": 590
+   },
+   "samples": [
+    {
+     "id": 9,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 9,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c25@example.com",
+        "verifications": []
+       },
+       {
+        "id": 27,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c27@example.com",
+        "verifications": []
+       },
+       {
+        "id": 300000281,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "n300000281@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c25@example.com",
+        "verifications": []
+       },
+       {
+        "id": 27,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "c27@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 11,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 220.3,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:43:44Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 251,
+    "pending": 1224,
+    "p50": 0.6553750038146973,
+    "p95": 1.0815563201904297,
+    "p99": 1.5932469367980957,
+    "max": 1.8292133808135986
+   },
+   "bet": {
+    "n": 252,
+    "pending": 1224,
+    "p50": 0.32344698905944824,
+    "p95": 0.5490801334381104,
+    "p99": 1.2865793704986572,
+    "max": 1.6785542964935303
+   }
+  },
+  "unarrived_after_grace": 2449
+ },
+ "errors_in_logs": {
+  "count": 13,
+  "first": [
+   "bench-server-1: 2026-12-05T04:44:41.830Z  INFO 1 --- [] [] [] [ached.thread-10] c.hazelcast.jet.impl.MasterJobContext    : [127.0.0.1]:5701 [99b3fb58-cadd-4e53-b84d-607c00c2d5a1] [5.7.0] Execution of job 'player_360', execution 1065-5d31-2e85-0001 got terminated, reason=com.hazelcast.jet.impl.exception.CancellationByUserException",
+   "bench-server-1: 2026-12-05T04:44:43.179Z  WARN 1 --- [] [] [player_360] [e-convergence-4] io.tapstate.app.ConvergenceDriver        : Reconcile pass for pipeline player_360 failed 1 time(s) in a row; retrying on the next tick",
+   "bench-server-1: io.tapstate.core.common.TapstateException: TS0480018",
+   "bench-server-1: 2026-12-05T04:44:43.182Z  WARN 1 --- [] [] [player_360] [e-convergence-4] io.tapstate.app.ConvergenceDriver        : Could not publish the reconcile failure for pipeline player_360",
+   "bench-server-1: io.tapstate.core.common.TapstateException: TS0480018",
+   "bench-server-1: 2026-12-05T04:44:47.223Z ERROR 1 --- [] [] [player_360] [e-convergence-1] io.tapstate.app.ConvergenceDriver        : Pipeline player_360 entered FAILED [TS0480015]: {}"
+  ],
+  "last": [
+   "bench-server-1: io.tapstate.core.common.TapstateException: TS0480018",
+   "bench-server-1: 2026-12-05T04:56:53.784Z ERROR 1 --- [] [] [player_360] [e-convergence-2] io.tapstate.app.ConvergenceDriver        : Pipeline player_360 entered FAILED [TS0480015]: {}",
+   "bench-server-1: diagnostic={code=TS0480015, message=The lifecycle intent no longer owns its captured storage binding or Pipeline state generation., solution=Load the current trusted storage and Pipeline state before starting a new lifecycle operation. Do not retarget the old operation., stackTrace=io.tapstate.core.common.TapstateException"
+  ]
+ },
+ "state_end": "ge=The lifecycle intent no longer owns its captured storage binding or Pipeline state generation., solution=Load the current trusted storage and Pipeline state before starting a new lifecycle operation. Do not retarget the old operation.}\n  next       Open the logs for pipeline player_360. [OPEN_PIPELINE_LOGS]\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- the run failed\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "rebuilt",
+ "seconds": 1576.5
+}

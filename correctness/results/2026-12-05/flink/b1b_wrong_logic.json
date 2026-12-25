@@ -1,0 +1,353 @@
+{
+ "system": "flink",
+ "case": "b1b_wrong_logic",
+ "steps": [
+  {
+   "t": 34.7,
+   "step": "deploy wrong logic (soft-deleted contacts kept)",
+   "out": "Flink SQL> \nShutting down the session...\ndone."
+  },
+  {
+   "t": 154.8,
+   "step": "full check while the wrong logic runs (expected: wrong documents)",
+   "ok": false,
+   "seconds": 0.2,
+   "mismatches": {
+    "missing_doc": 1,
+    "name_tier": 1,
+    "contacts": 995,
+    "bets_count": 3,
+    "total_wagered": 4,
+    "last_game": 1
+   }
+  },
+  {
+   "t": 169.6,
+   "step": "deploy corrected logic",
+   "out": "Flink SQL> \nShutting down the session...\ndone."
+  },
+  {
+   "t": 333.4,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1627,
+     "pending": 0,
+     "p50": 0.5670666694641113,
+     "p95": 24.500234842300415,
+     "p99": 27.74197268486023,
+     "max": 29.900266647338867
+    },
+    "bet": {
+     "n": 1628,
+     "pending": 0,
+     "p50": 0.3806595802307129,
+     "p95": 47.91883063316345,
+     "p99": 54.91906189918518,
+     "max": 58.11901545524597
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 574.6,
+   "step": "full check after the corrected logic",
+   "ok": false,
+   "seconds": 241.3,
+   "mismatches": {
+    "missing_doc": 2
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "while the wrong logic runs (expected: wrong documents)",
+   "ok": false,
+   "seconds": 0.2,
+   "mismatches": {
+    "missing_doc": 1,
+    "name_tier": 1,
+    "contacts": 995,
+    "bets_count": 3,
+    "total_wagered": 4,
+    "last_game": 1
+   },
+   "samples": [
+    {
+     "id": 2,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 4,
+        "player_id": 2,
+        "kind": "email",
+        "value": "v4",
+        "verifications": [
+         {
+          "id": 4,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 6,
+        "player_id": 2,
+        "kind": "email",
+        "value": "v6",
+        "verifications": [
+         {
+          "id": 6,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 4,
+        "player_id": 2,
+        "kind": "email",
+        "value": "v4",
+        "verifications": [
+         {
+          "id": 4,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 5,
+        "player_id": 2,
+        "kind": "email",
+        "value": "v5",
+        "verifications": []
+       },
+       {
+        "id": 6,
+        "player_id": 2,
+        "kind": "email",
+        "value": "v6",
+        "verifications": [
+         {
+          "id": 6,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 9,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "v25",
+        "verifications": []
+       },
+       {
+        "id": 100000024,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "v100000024",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 25,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "v25",
+        "verifications": []
+       },
+       {
+        "id": 26,
+        "player_id": 9,
+        "kind": "email",
+        "value": "v26",
+        "verifications": [
+         {
+          "id": 26,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 27,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "v27",
+        "verifications": []
+       },
+       {
+        "id": 100000024,
+        "player_id": 9,
+        "kind": "phone",
+        "value": "v100000024",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 11,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 31,
+        "player_id": 11,
+        "kind": "email",
+        "value": "v31",
+        "verifications": []
+       },
+       {
+        "id": 32,
+        "player_id": 11,
+        "kind": "email",
+        "value": "v32",
+        "verifications": [
+         {
+          "id": 32,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 400000117,
+        "player_id": 11,
+        "kind": "phone",
+        "value": "n400000117@example.com",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 31,
+        "player_id": 11,
+        "kind": "email",
+        "value": "v31",
+        "verifications": []
+       },
+       {
+        "id": 32,
+        "player_id": 11,
+        "kind": "email",
+        "value": "v32",
+        "verifications": [
+         {
+          "id": 32,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 33,
+        "player_id": 11,
+        "kind": "phone",
+        "value": "v33",
+        "verifications": []
+       },
+       {
+        "id": 400000117,
+        "player_id": 11,
+        "kind": "phone",
+        "value": "n400000117@example.com",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "after the corrected logic",
+   "ok": false,
+   "seconds": 241.3,
+   "mismatches": {
+    "missing_doc": 2
+   },
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:31:05Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1627,
+    "pending": 0,
+    "p50": 0.5670666694641113,
+    "p95": 24.500234842300415,
+    "p99": 27.74197268486023,
+    "max": 29.900266647338867
+   },
+   "bet": {
+    "n": 1628,
+    "pending": 0,
+    "p50": 0.3806595802307129,
+    "p95": 47.91883063316345,
+    "p99": 54.91906189918518,
+    "max": 58.11901545524597
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 10,
+  "first": [
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-1",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-0",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-0",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-1",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client"
+  ],
+  "last": [
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client"
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "CANCELED"
+   ],
+   [
+    "player_360",
+    "RUNNING"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 576.0
+}

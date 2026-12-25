@@ -1,0 +1,324 @@
+{
+ "system": "ts",
+ "case": "b4_three_level",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "b moves to another parent with its c",
+   "contact": 75001415
+  },
+  {
+   "t": 120.5,
+   "step": "check b move: old and new parent",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    141
+   ]
+  },
+  {
+   "t": 120.5,
+   "step": "b primary key change, c follows in the same transaction",
+   "contact": 428
+  },
+  {
+   "t": 121.8,
+   "step": "check b rekey with c",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 121.8,
+   "step": "b primary key change, c left on the old key",
+   "contact": 430
+  },
+  {
+   "t": 123.1,
+   "step": "check b rekey, orphaned c leaves",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 123.1,
+   "step": "c moves to a b under another parent",
+   "frm": 75001458,
+   "to": 436
+  },
+  {
+   "t": 243.5,
+   "step": "check c move",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    145
+   ]
+  },
+  {
+   "t": 243.5,
+   "step": "b soft-deleted with c",
+   "contact": 440
+  },
+  {
+   "t": 244.7,
+   "step": "check b soft delete",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 244.7,
+   "step": "b undeleted"
+  },
+  {
+   "t": 246.0,
+   "step": "check b undelete brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 246.0,
+   "step": "c arrives before its b"
+  },
+  {
+   "t": 248.0,
+   "step": "b inserted"
+  },
+  {
+   "t": 249.2,
+   "step": "check c before b",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 249.3,
+   "step": "b hard-deleted, c kept",
+   "contact": 446
+  },
+  {
+   "t": 250.5,
+   "step": "check b hard delete",
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "t": 250.5,
+   "step": "b re-inserted"
+  },
+  {
+   "t": 251.8,
+   "step": "check b re-insert brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "t": 251.8,
+   "step": "c deleted"
+  },
+  {
+   "t": 253.0,
+   "step": "check c delete",
+   "ok": true,
+   "seconds": 1.2
+  }
+ ],
+ "checks": [
+  {
+   "check": "b move: old and new parent",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    141
+   ],
+   "sample": {
+    "141": {
+     "want": {
+      "id": 141,
+      "name": "Player 193045",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "c421@example.com",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "c423@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2325,
+      "last_game": "Poker",
+      "bio": null
+     },
+     "got": {
+      "id": 141,
+      "name": "Player 193045",
+      "tier": "Bronze",
+      "contacts": [
+       {
+        "id": 421,
+        "player_id": 141,
+        "kind": "email",
+        "value": "c421@example.com",
+        "verifications": []
+       },
+       {
+        "id": 423,
+        "player_id": 141,
+        "kind": "phone",
+        "value": "c423@example.com",
+        "verifications": []
+       },
+       {
+        "id": 75001415,
+        "player_id": 141,
+        "kind": "email",
+        "value": "mk75001415@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 9,
+      "total_wagered": 2325,
+      "last_game": "Poker",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "b rekey with c",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "b rekey, orphaned c leaves",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "c move",
+   "ok": false,
+   "seconds": 120,
+   "bad_ids": [
+    145
+   ],
+   "sample": {
+    "145": {
+     "want": {
+      "id": 145,
+      "name": "Player 145",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "c433@example.com",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "c435@example.com",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "mk75001458@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 18,
+      "total_wagered": 5194,
+      "last_game": "Baccarat",
+      "bio": null
+     },
+     "got": {
+      "id": 145,
+      "name": "Player 145",
+      "tier": "Silver",
+      "contacts": [
+       {
+        "id": 433,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "c433@example.com",
+        "verifications": []
+       },
+       {
+        "id": 435,
+        "player_id": 145,
+        "kind": "phone",
+        "value": "c435@example.com",
+        "verifications": []
+       },
+       {
+        "id": 75001458,
+        "player_id": 145,
+        "kind": "email",
+        "value": "mk75001458@example.com",
+        "verifications": [
+         {
+          "id": 75001458,
+          "method": "sms"
+         }
+        ]
+       }
+      ],
+      "bets": 18,
+      "total_wagered": 5194,
+      "last_game": "Baccarat",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "b soft delete",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "b undelete brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "c before b",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "b hard delete",
+   "ok": true,
+   "seconds": 1.2
+  },
+  {
+   "check": "b re-insert brings c back",
+   "ok": true,
+   "seconds": 1.3
+  },
+  {
+   "check": "c delete",
+   "ok": true,
+   "seconds": 1.2
+  }
+ ],
+ "started": "2026-12-05T02:31:15Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": "360  4 in all (4 per member on 1 member), requested 4 (node-default); batch 1024 records, 0ms wait\n  resources  view.player_360  4 writers, 4 isolated connectors; at most 8192 records buffered and 36864 queued\n  rollup     player: $root.bets = count(true) over $rollup[b]\n  rollup     player: $root.total_wagered = sum($amount) over $rollup[b]\n  rollup     player: $root.last_game = last($game by $placed_at) over $rollup[b]\nmoving     not known -- one reading, and not a terminal to wait for a second; --rate waits for it, --watch streams them\nlag        player 6s\ntapstate(demo@127.0.0.1:8080)> bye",
+ "after": "healthy",
+ "seconds": 254.5
+}

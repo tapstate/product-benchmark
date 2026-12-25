@@ -1,0 +1,381 @@
+{
+ "system": "flink",
+ "case": "b3b_slot_invalidated",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "pause",
+   "out": "paused"
+  },
+  {
+   "t": 10.0,
+   "step": "50 updates on 201..250 while paused"
+  },
+  {
+   "t": 12.2,
+   "step": "slots after 300 MB of WAL",
+   "slots": [
+    [
+     "dbz_crm",
+     false,
+     "lost"
+    ]
+   ]
+  },
+  {
+   "t": 12.3,
+   "step": "resume",
+   "out": "resumed"
+  },
+  {
+   "t": 72.3,
+   "step": "state after resume",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 252.4,
+   "step": "check updates made before the slot was lost",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+   ]
+  },
+  {
+   "t": 342.8,
+   "step": "health probe failed: changes no longer reach the target",
+   "state": {
+    "jobs": [
+     [
+      "player_360",
+      "RUNNING"
+     ]
+    ],
+    "connectors": {
+     "crm": [
+      "RUNNING",
+      "RUNNING"
+     ],
+     "wagers": [
+      "RUNNING",
+      "RUNNING"
+     ]
+    }
+   }
+  },
+  {
+   "t": 353.1,
+   "step": "restart processing component",
+   "out": "bench-taskmanager-1"
+  },
+  {
+   "t": 533.1,
+   "step": "still not flowing after restart: rebuilding pipeline from the sources"
+  },
+  {
+   "t": 585.5,
+   "step": "rebuild",
+   "out": "exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 05, 2026 5:49:28 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)"
+  },
+  {
+   "t": 659.8,
+   "step": "full check after rebuild",
+   "ok": true,
+   "seconds": 74.3,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "updates made before the slot was lost",
+   "ok": false,
+   "seconds": 180,
+   "bad_ids": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250
+   ],
+   "sample": {
+    "201": {
+     "want": {
+      "id": 201,
+      "name": "lost-0",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 601,
+        "player_id": 201,
+        "kind": "email",
+        "value": "v601",
+        "verifications": []
+       },
+       {
+        "id": 602,
+        "player_id": 201,
+        "kind": "phone",
+        "value": "v602",
+        "verifications": [
+         {
+          "id": 602,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 603,
+        "player_id": 201,
+        "kind": "phone",
+        "value": "v603",
+        "verifications": []
+       },
+       {
+        "id": 300000407,
+        "player_id": 201,
+        "kind": "email",
+        "value": "n300000407@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3109,
+      "last_game": "Blackjack",
+      "bio": null
+     },
+     "got": {
+      "id": 201,
+      "name": "Player 201",
+      "tier": "Gold",
+      "contacts": [
+       {
+        "id": 601,
+        "player_id": 201,
+        "kind": "email",
+        "value": "v601",
+        "verifications": []
+       },
+       {
+        "id": 602,
+        "player_id": 201,
+        "kind": "phone",
+        "value": "v602",
+        "verifications": [
+         {
+          "id": 602,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 603,
+        "player_id": 201,
+        "kind": "phone",
+        "value": "v603",
+        "verifications": []
+       },
+       {
+        "id": 300000407,
+        "player_id": 201,
+        "kind": "email",
+        "value": "n300000407@example.com",
+        "verifications": []
+       }
+      ],
+      "bets": 14,
+      "total_wagered": 3109,
+      "last_game": "Blackjack",
+      "bio": null
+     }
+    },
+    "202": {
+     "want": {
+      "id": 202,
+      "name": "lost-1",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 604,
+        "player_id": 202,
+        "kind": "phone",
+        "value": "v604",
+        "verifications": [
+         {
+          "id": 604,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 605,
+        "player_id": 202,
+        "kind": "email",
+        "value": "v605",
+        "verifications": []
+       }
+      ],
+      "bets": 15,
+      "total_wagered": 4170,
+      "last_game": "Roulette",
+      "bio": null
+     },
+     "got": {
+      "id": 202,
+      "name": "Player 995051",
+      "tier": "Platinum",
+      "contacts": [
+       {
+        "id": 604,
+        "player_id": 202,
+        "kind": "phone",
+        "value": "v604",
+        "verifications": [
+         {
+          "id": 604,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 605,
+        "player_id": 202,
+        "kind": "email",
+        "value": "v605",
+        "verifications": []
+       }
+      ],
+      "bets": 15,
+      "total_wagered": 4170,
+      "last_game": "Roulette",
+      "bio": null
+     }
+    }
+   }
+  },
+  {
+   "check": "after rebuild",
+   "ok": true,
+   "seconds": 74.3,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T05:39:51Z",
+ "errors_in_logs": {
+  "count": 7,
+  "first": [
+   "bench-connect-1: 2026-12-05 05:40:01,909 ERROR  Postgres|crm|streaming  Producer failure   [io.debezium.pipeline.ErrorHandler]",
+   "bench-connect-1: org.postgresql.util.PSQLException: Database connection failed when reading from copy",
+   "bench-connect-1: Caused by: java.io.EOFException",
+   "bench-connect-1: 2026-12-05 05:40:03,379 WARN   ||  WorkerSourceTask{id=crm-0} failed to poll records from SourceTask. Will retry operation.   [org.apache.kafka.connect.runtime.AbstractWorkerSourceTask]",
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: org.postgresql.util.PSQLException: Database connection failed when reading from copy"
+  ],
+  "last": [
+   "bench-connect-1: org.apache.kafka.connect.errors.RetriableException: An exception occurred in the change event producer. This connector will be restarted.",
+   "bench-connect-1: Caused by: org.postgresql.util.PSQLException: Database connection failed when reading from copy",
+   "bench-connect-1: Caused by: java.io.EOFException"
+  ]
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "rebuilt",
+ "seconds": 659.8
+}

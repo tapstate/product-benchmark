@@ -1,0 +1,276 @@
+{
+ "system": "rw",
+ "case": "b1b_wrong_logic",
+ "steps": [
+  {
+   "t": 24.7,
+   "step": "deploy wrong logic (soft-deleted contacts kept)",
+   "out": "DROP_SINK\nDROP_MATERIALIZED_VIEW\nCREATE_MATERIALIZED_VIEW\nCREATE_SINK"
+  },
+  {
+   "t": 144.9,
+   "step": "full check while the wrong logic runs (expected: wrong documents)",
+   "ok": false,
+   "seconds": 0.2,
+   "mismatches": {
+    "name_tier": 2,
+    "contacts": 975,
+    "bets_count": 3,
+    "total_wagered": 5,
+    "last_game": 3
+   }
+  },
+  {
+   "t": 149.7,
+   "step": "deploy corrected logic",
+   "out": "DROP_SINK\nDROP_MATERIALIZED_VIEW\nCREATE_MATERIALIZED_VIEW\nCREATE_SINK"
+  },
+  {
+   "t": 333.9,
+   "step": "load finished",
+   "applied_per_s": 14.9,
+   "latency": {
+    "name": {
+     "n": 1627,
+     "pending": 0,
+     "p50": 0.5549108982086182,
+     "p95": 1.041156530380249,
+     "p99": 2.1287219524383545,
+     "max": 3.44326114654541
+    },
+    "bet": {
+     "n": 1628,
+     "pending": 0,
+     "p50": 0.7288448810577393,
+     "p95": 1.3268311023712158,
+     "p99": 1.6945741176605225,
+     "max": 2.743241310119629
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 334.0,
+   "step": "full check after the corrected logic",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {}
+  }
+ ],
+ "checks": [
+  {
+   "check": "while the wrong logic runs (expected: wrong documents)",
+   "ok": false,
+   "seconds": 0.2,
+   "mismatches": {
+    "name_tier": 2,
+    "contacts": 975,
+    "bets_count": 3,
+    "total_wagered": 5,
+    "last_game": 3
+   },
+   "samples": [
+    {
+     "id": 6,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 17,
+        "player_id": 6,
+        "kind": "email",
+        "value": "v17",
+        "verifications": []
+       },
+       {
+        "id": 18,
+        "player_id": 6,
+        "kind": "phone",
+        "value": "v18",
+        "verifications": [
+         {
+          "id": 18,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 16,
+        "player_id": 6,
+        "kind": "email",
+        "value": "v16",
+        "verifications": [
+         {
+          "id": 16,
+          "method": "sms"
+         }
+        ]
+       },
+       {
+        "id": 17,
+        "player_id": 6,
+        "kind": "email",
+        "value": "v17",
+        "verifications": []
+       },
+       {
+        "id": 18,
+        "player_id": 6,
+        "kind": "phone",
+        "value": "v18",
+        "verifications": [
+         {
+          "id": 18,
+          "method": "sms"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": 7,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 19,
+        "player_id": 7,
+        "kind": "phone",
+        "value": "v19",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 19,
+        "player_id": 7,
+        "kind": "phone",
+        "value": "v19",
+        "verifications": []
+       },
+       {
+        "id": 20,
+        "player_id": 7,
+        "kind": "email",
+        "value": "v20",
+        "verifications": [
+         {
+          "id": 20,
+          "method": "call"
+         }
+        ]
+       },
+       {
+        "id": 21,
+        "player_id": 7,
+        "kind": "email",
+        "value": "v21",
+        "verifications": []
+       }
+      ]
+     }
+    },
+    {
+     "id": 17,
+     "field": "contacts",
+     "want": {
+      "contacts": [
+       {
+        "id": 49,
+        "player_id": 17,
+        "kind": "phone",
+        "value": "v49",
+        "verifications": []
+       },
+       {
+        "id": 400000004,
+        "player_id": 17,
+        "kind": "phone",
+        "value": "v400000004",
+        "verifications": []
+       }
+      ]
+     },
+     "got": {
+      "contacts": [
+       {
+        "id": 49,
+        "player_id": 17,
+        "kind": "phone",
+        "value": "v49",
+        "verifications": []
+       },
+       {
+        "id": 50,
+        "player_id": 17,
+        "kind": "phone",
+        "value": "v50",
+        "verifications": [
+         {
+          "id": 50,
+          "method": "link"
+         }
+        ]
+       },
+       {
+        "id": 400000004,
+        "player_id": 17,
+        "kind": "phone",
+        "value": "v400000004",
+        "verifications": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "after the corrected logic",
+   "ok": true,
+   "seconds": 0.2,
+   "mismatches": {},
+   "samples": []
+  }
+ ],
+ "started": "2026-12-05T04:00:21Z",
+ "load": {
+  "applied_per_s": 14.9,
+  "latency": {
+   "name": {
+    "n": 1627,
+    "pending": 0,
+    "p50": 0.5549108982086182,
+    "p95": 1.041156530380249,
+    "p99": 2.1287219524383545,
+    "max": 3.44326114654541
+   },
+   "bet": {
+    "n": 1628,
+    "pending": 0,
+    "p50": 0.7288448810577393,
+    "p95": 1.3268311023712158,
+    "p99": 1.6945741176605225,
+    "max": 2.743241310119629
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 335.4
+}

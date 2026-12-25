@@ -1,0 +1,143 @@
+{
+ "system": "flink",
+ "case": "b1a_poison",
+ "steps": [
+  {
+   "t": 0.0,
+   "step": "poison: PG timestamp 'infinity' as deleted_at"
+  },
+  {
+   "t": 1.4,
+   "step": "check PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": true,
+   "seconds": 1.4
+  },
+  {
+   "t": 2.8,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 2.8,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 2.9,
+   "step": "check PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "t": 2.9,
+   "step": "poison: MySQL zero date"
+  },
+  {
+   "t": 3.6,
+   "step": "check MySQL zero date: affected and later rows",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "t": 4.9,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 4.9,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 5.1,
+   "step": "check MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "t": 5.8,
+   "step": "ALTER bets.amount to NULL-able"
+  },
+  {
+   "t": 5.8,
+   "step": "poison: NULL amount after the column became NULL-able"
+  },
+  {
+   "t": 6.6,
+   "step": "check NULL amount after the column became NULL-able: affected and later rows",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "t": 7.9,
+   "step": "changes still flowing",
+   "ok": true
+  },
+  {
+   "t": 7.9,
+   "step": "operator fixes the bad row"
+  },
+  {
+   "t": 8.6,
+   "step": "check NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "checks": [
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: affected and later rows",
+   "ok": true,
+   "seconds": 1.4
+  },
+  {
+   "check": "PG timestamp 'infinity' as deleted_at: after the fix",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "check": "MySQL zero date: affected and later rows",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "check": "MySQL zero date: after the fix",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: affected and later rows",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "check": "NULL amount after the column became NULL-able: after the fix",
+   "ok": true,
+   "seconds": 0.7
+  }
+ ],
+ "started": "2026-12-05T03:49:11Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "RUNNING"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 10.0
+}

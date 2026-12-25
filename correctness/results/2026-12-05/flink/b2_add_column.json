@@ -1,0 +1,231 @@
+{
+ "system": "flink",
+ "case": "b2_add_column",
+ "steps": [
+  {
+   "t": 20.0,
+   "step": "PG: ALTER TABLE players ADD COLUMN vip"
+  },
+  {
+   "t": 25.0,
+   "step": "PG: backfill vip for every tenth player",
+   "rows": 200
+  },
+  {
+   "t": 69.4,
+   "step": "redeploy the pipeline with vip in the document",
+   "out": "Flink SQL> \nShutting down the session...\ndone."
+  },
+  {
+   "t": 302.4,
+   "step": "load finished",
+   "applied_per_s": 15.0,
+   "latency": {
+    "name": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.4578287601470947,
+     "p95": 24.43036723136902,
+     "p99": 32.69791889190674,
+     "max": 35.43537640571594
+    },
+    "bet": {
+     "n": 1475,
+     "pending": 0,
+     "p50": 0.3072960376739502,
+     "p95": 53.520320892333984,
+     "p99": 65.32061243057251,
+     "max": 68.32053756713867
+    }
+   },
+   "unarrived_after_grace": 0
+  },
+  {
+   "t": 483.9,
+   "step": "full check vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.6,
+   "mismatches": {
+    "missing_doc": 4,
+    "extra_cols": 1278
+   }
+  },
+  {
+   "t": 483.9,
+   "step": "refresh history the product's way",
+   "out": "Debezium incremental snapshot of public.players requested"
+  },
+  {
+   "t": 725.8,
+   "step": "full check vip after refreshing history",
+   "ok": false,
+   "seconds": 241.8,
+   "mismatches": {
+    "missing_doc": 4,
+    "extra_cols": 1278
+   }
+  }
+ ],
+ "checks": [
+  {
+   "check": "vip after the plain redeploy",
+   "ok": false,
+   "seconds": 181.6,
+   "mismatches": {
+    "missing_doc": 4,
+    "extra_cols": 1278
+   },
+   "samples": [
+    {
+     "id": 2,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 6,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 9,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  },
+  {
+   "check": "vip after refreshing history",
+   "ok": false,
+   "seconds": 241.8,
+   "mismatches": {
+    "missing_doc": 4,
+    "extra_cols": 1278
+   },
+   "samples": [
+    {
+     "id": 2,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 6,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    },
+    {
+     "id": 9,
+     "field": "extra_cols",
+     "want": {
+      "bio": null,
+      "vip": false
+     },
+     "got": {
+      "bio": null,
+      "vip": null
+     }
+    }
+   ]
+  }
+ ],
+ "started": "2026-12-05T04:40:41Z",
+ "load": {
+  "applied_per_s": 15.0,
+  "latency": {
+   "name": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.4578287601470947,
+    "p95": 24.43036723136902,
+    "p99": 32.69791889190674,
+    "max": 35.43537640571594
+   },
+   "bet": {
+    "n": 1475,
+    "pending": 0,
+    "p50": 0.3072960376739502,
+    "p95": 53.520320892333984,
+    "p99": 65.32061243057251,
+    "max": 68.32053756713867
+   }
+  },
+  "unarrived_after_grace": 0
+ },
+ "errors_in_logs": {
+  "count": 5,
+  "first": [
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-0",
+   "bench-taskmanager-1: javax.management.InstanceAlreadyExistsException: kafka.consumer:type=app-info,id=flink-1",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client",
+   "bench-jobmanager-1: javax.management.InstanceAlreadyExistsException: kafka.admin.client:type=app-info,id=flink-enumerator-admin-client"
+  ],
+  "last": []
+ },
+ "state_end": {
+  "jobs": [
+   [
+    "player_360",
+    "CANCELED"
+   ],
+   [
+    "player_360",
+    "RUNNING"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ],
+   [
+    "player_360",
+    "CANCELED"
+   ]
+  ],
+  "connectors": {
+   "crm": [
+    "RUNNING",
+    "RUNNING"
+   ],
+   "wagers": [
+    "RUNNING",
+    "RUNNING"
+   ]
+  }
+ },
+ "after": "healthy",
+ "seconds": 727.2
+}

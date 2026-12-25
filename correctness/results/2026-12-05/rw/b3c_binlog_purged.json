@@ -1,0 +1,54 @@
+{
+ "system": "rw",
+ "case": "b3c_binlog_purged",
+ "steps": [
+  {
+   "t": 0.1,
+   "step": "pause",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 10.2,
+   "step": "60 bets on 251..300 while paused, binlogs purged",
+   "kept": "mysql-bin.000006"
+  },
+  {
+   "t": 10.2,
+   "step": "resume",
+   "out": "* please set `RW_META_ADDR` to the address of the meta node.\n\nNote: the default value of `RW_META_ADDR` is 'http://127.0.0.1:5690'."
+  },
+  {
+   "t": 70.3,
+   "step": "state after resume",
+   "state": {
+    "up": "running",
+    "sinks": "player_360_sink"
+   }
+  },
+  {
+   "t": 70.5,
+   "step": "check bets written into the purged binlogs",
+   "ok": true,
+   "seconds": 0.2
+  }
+ ],
+ "checks": [
+  {
+   "check": "bets written into the purged binlogs",
+   "ok": true,
+   "seconds": 0.2
+  }
+ ],
+ "started": "2026-12-05T04:53:27Z",
+ "errors_in_logs": {
+  "count": 0,
+  "first": [],
+  "last": []
+ },
+ "state_end": {
+  "up": "running",
+  "sinks": "player_360_sink"
+ },
+ "after": "healthy",
+ "seconds": 71.9
+}
