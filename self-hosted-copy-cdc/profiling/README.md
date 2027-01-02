@@ -245,9 +245,11 @@ harness commit in `~/s4/shc` (each header gives its usage):
 | `c2156-round.sh PHASE ROUND [GROUP...]` | one round: a run per group, then its record (`c2156_record.py`); `extra-groups.tsv` adds the forced-overwrite groups |
 | `c2156-profile.sh GROUP` | a profiling run: `p-rt.sh` on the runtime, `p-mprof.sh` on the store, then the probe and profile checks |
 | `c2156-diag.sh` | the na-stall diagnostic: one run of the NA image with thread dumps (`p-diag-rt.sh`) from the timer start to the first target update; writes no record |
+| `c2156-reload-commands.sh LABEL SECONDS` | during a replay, every SRS and cache-identity read of the store in a window with its filter, plus the ring's context and chain rows; `c2156_reload_txns.py` groups them into transactions |
 
 `l2-chain.sh`, `p4n-slot.sh` and `l2-tail.sh` are the sequence the second lease ran; `l3-na.sh` and `l3-na3.sh` the
-third lease's two na diagnostics (the pipeline-diagnostics logger at DEBUG, then a control with the default options).
+third lease's two na diagnostics (the pipeline-diagnostics logger at DEBUG, then a control with the default options);
+`l4-ow3.sh` the fourth lease's OW3 run whose reload transactions `c2156-reload-commands.sh` captured.
 
 ## 12-28 profile of the final stack (`s4-2026-12-28/`)
 
