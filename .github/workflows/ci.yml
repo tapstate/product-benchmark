@@ -17,3 +17,13 @@ jobs:
         run: |
           ! git ls-files | grep -E '(^|/)bench\.env$'
           ! git grep -nE 'mongodb\+srv://[^<]+:[^<@]+@' -- . ':!cloud-oracle-to-atlas/bench.env.example' ':!cloud-oracle-to-atlas/README.md'
+  copy-cdc-rig:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: self-hosted-copy-cdc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m unittest discover -s tests

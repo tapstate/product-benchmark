@@ -13,14 +13,14 @@ final class Options {
                      [--insert-ratio 0.5] [--update-fields small|full]
                      [--batch 1024 (prewrite 10000)] [--concurrency 4 (direct only)] [--write-concern majority] [--journal true]
                      [--out result.json]
-                   java -jar copybench.jar await-writes --uri <mongodb-uri> --expect-updates N --ready-file F
+                   java -jar copybench.jar await-writes --uri <mongodb-uri> --ns DB.COLL --expect-updates N --ready-file F
                      [--timeout-s 600] [--poll-ms 100] [--store-uri <mongodb-uri> --store-db D --timeline f.jsonl]
                      [--out result.json]""";
 
     private static final Set<String> VALUED = Set.of("uri", "db", "coll", "seed", "initial", "backlog",
             "insert-ratio", "update-fields", "batch", "concurrency", "write-concern", "journal", "timeout-s",
-            "poll-ms", "out", "expect-updates", "ready-file", "store-uri", "store-db", "timeline");
-    private static final Set<String> AWAIT_ONLY = Set.of("expect-updates", "ready-file", "timeout-s", "poll-ms",
+            "poll-ms", "out", "ns", "expect-updates", "ready-file", "store-uri", "store-db", "timeline");
+    private static final Set<String> AWAIT_ONLY = Set.of("ns", "expect-updates", "ready-file", "timeout-s", "poll-ms",
             "store-uri", "store-db", "timeline");
     private static final Set<String> TIMELINE = Set.of("store-uri", "store-db", "timeline");
     static final String AWAIT_WRITES = "await-writes";
@@ -41,6 +41,8 @@ final class Options {
     final int concurrency;
     final String writeConcern;
     final boolean journal;
+    /** await-writes: the namespace (db.coll) whose update statements it counts. */
+    final String ns;
     final long expectUpdates;
     final String readyFile;
     final int timeoutSeconds;
@@ -81,6 +83,10 @@ final class Options {
                     throw new UsageException("--" + name + " does not apply to " + AWAIT_WRITES);
                 }
             }
+            ns = required(v, "ns");
+            if (ns.indexOf('.') <= 0 || ns.endsWith(".")) {
+                throw new UsageException("--ns must be db.coll: " + ns);
+            }
             expectUpdates = parseLong(required(v, "expect-updates"), "expect-updates");
             if (expectUpdates <= 0) {
                 throw new UsageException("--expect-updates must be positive: " + expectUpdates);
@@ -96,7 +102,7 @@ final class Options {
             storeDb = v.get("store-db");
             timeline = v.get("timeline");
             db = "admin";
-            coll = "unused"; // Target opens a collection handle; await-writes only runs serverStatus
+            coll = "unused"; // Target opens a collection handle; await-writes only runs top
             workload = null;
             batch = 0;
             concurrency = 0;
@@ -109,6 +115,7 @@ final class Options {
                 throw new UsageException("--" + name + " only applies to " + AWAIT_WRITES);
             }
         }
+        ns = null;
         expectUpdates = 0;
         readyFile = null;
         timeoutSeconds = 0;

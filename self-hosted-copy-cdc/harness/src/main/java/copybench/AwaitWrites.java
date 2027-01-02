@@ -18,15 +18,14 @@ import org.bson.json.JsonMode;
 import org.bson.json.JsonWriterSettings;
 
 /**
- * Waits until the target mongod has executed a given number of update statements. Each poll is one serverStatus,
- * so its cost does not grow with the data. The baseline is read before the ready file is written, so the caller
+ * Waits until the target mongod has executed a given number of update statements on one collection: the update count
+ * of that namespace in the top command, not serverStatus, whose server-wide counters also count mongod's own writes
+ * (the logical session refresh of config.system.sessions). Each poll is one top command, so its cost does not grow
+ * with the data. The baseline is read before the ready file is written, so the caller
  * must not let anything write to the target until that file exists. With a store, every poll also appends the SRS ring
  * bounds to a timeline file.
  */
 final class AwaitWrites {
-    record Counters(long updateStatements, long updateCommands) {
-    }
-
     private AwaitWrites() {
     }
 
@@ -73,13 +72,11 @@ final class AwaitWrites {
         }
     }
 
-    static Counters read(Target target) {
-        BsonDocument s = target.client.getDatabase("admin")
-                .runCommand(new BsonDocument("serverStatus", new BsonInt32(1)), BsonDocument.class);
-        long statements = s.getDocument("opcounters").getNumber("update").longValue();
-        long commands = s.getDocument("metrics").getDocument("commands").getDocument("update")
-                .getNumber("total").longValue();
-        return new Counters(statements, commands);
+    /** Update statements on the namespace so far; 0 while top has no entry for it. */
+    static long read(Target target, String ns) {
+        BsonDocument totals = target.client.getDatabase("admin")
+                .runCommand(new BsonDocument("top", new BsonInt32(1)), BsonDocument.class).getDocument("totals");
+        return totals.isDocument(ns) ? totals.getDocument(ns).getDocument("update").getNumber("count").longValue() : 0;
     }
 
     /**
@@ -95,7 +92,7 @@ final class AwaitWrites {
     }
 
     private static boolean run(Options o, Target target, Timeline timeline, Document result) throws Exception {
-        Counters base = read(target);
+        long base = read(target, o.ns);
         Files.writeString(Path.of(o.readyFile), System.currentTimeMillis() + "\n", StandardCharsets.UTF_8);
         long period = o.pollMillis * 1_000_000L;
         long deadline = System.nanoTime() + o.timeoutSeconds * 1_000_000_000L;
@@ -103,12 +100,12 @@ final class AwaitWrites {
         int polls = 0;
         Long lastBelowEpochMs = null;
         Long firstMatchEpochMs = null;
-        Counters at;
+        long at;
         while (true) {
             long pollStartEpochMs = System.currentTimeMillis();
-            at = read(target);
+            at = read(target, o.ns);
             polls++;
-            long updates = at.updateStatements() - base.updateStatements();
+            long updates = at - base;
             boolean matched = updates >= o.expectUpdates;
             if (matched) {
                 firstMatchEpochMs = System.currentTimeMillis();
@@ -130,17 +127,15 @@ final class AwaitWrites {
                 Thread.sleep(sleep / 1_000_000, (int) (sleep % 1_000_000));
             }
         }
-        result.append("expectUpdates", o.expectUpdates).append("pollMillis", o.pollMillis)
+        result.append("namespace", o.ns).append("expectUpdates", o.expectUpdates).append("pollMillis", o.pollMillis)
                 .append("timeoutSeconds", o.timeoutSeconds)
-                .append("baseline", new Document("updateStatements", base.updateStatements())
-                        .append("updateCommands", base.updateCommands()))
-                .append("atLastPoll", new Document("updateStatements", at.updateStatements() - base.updateStatements())
-                        .append("updateCommands", at.updateCommands() - base.updateCommands()))
+                .append("baseline", new Document("updateStatements", base))
+                .append("atLastPoll", new Document("updateStatements", at - base))
                 .append("polls", polls).append("lastBelowEpochMs", lastBelowEpochMs)
                 .append("firstMatchEpochMs", firstMatchEpochMs).append("timedOut", firstMatchEpochMs == null);
         if (firstMatchEpochMs == null) {
             System.err.println(Options.AWAIT_WRITES + " TIMED OUT after " + o.timeoutSeconds + "s: "
-                    + (at.updateStatements() - base.updateStatements()) + " of " + o.expectUpdates + " update statements");
+                    + (at - base) + " of " + o.expectUpdates + " update statements on " + o.ns);
         }
         return firstMatchEpochMs != null;
     }

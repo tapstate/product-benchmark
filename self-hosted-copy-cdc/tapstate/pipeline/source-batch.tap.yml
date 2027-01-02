@@ -1,0 +1,8 @@
+version: tapstate/v1
+kind: source
+id: ${SRC_ID}
+connector: mongodb
+mode: cdc
+tables: [${COLL}]
+config: {uri: '${SRC_URI}'}
+execution: {batch: {max_records: ${SOURCE_BATCH}}}

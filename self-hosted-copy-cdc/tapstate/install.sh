@@ -15,7 +15,7 @@
 # Environment:
 #   NET          Docker network (default host; with another network PORT is published on 127.0.0.1)
 #   SUFFIX       database name suffix (default empty)
-#   JAVA_OPTS    JAVA_TOOL_OPTIONS for the server (default -XX:MaxRAMPercentage=65.0)
+#   JAVA_OPTS    JAVA_TOOL_OPTIONS for the server (default -XX:MaxRAMPercentage=65.0); GC_LOG is always appended
 #   DOCKER_OPTS  extra `docker run` options, e.g. "--cpuset-cpus=0-7 --memory=24g"
 #   CONNECTORS   directory holding mongodb-connector.jar (default ./connectors next to this script);
 #                fetched from the public connectors-preview release when missing
@@ -25,7 +25,11 @@ set -eu
 N=$1; IMG=$2; PORT=$3; STORE_URI=$4; CREDS=$5
 NET=${NET:-host}
 SUFFIX=${SUFFIX:-}
-JAVA_OPTS=${JAVA_OPTS:--XX:MaxRAMPercentage=65.0}
+# Every server JVM of the container logs its GC to its own file in the data volume (%t: the JVM's start time), which
+# rig/run-copy.sh copies into the run directory. The gc tag alone carries each pause's end and duration;
+# filecount=0 keeps one unrotated file per JVM.
+GC_LOG='-Xlog:gc:file=/var/lib/tapstate/logs/gc-%t.log:time,uptime:filecount=0'
+JAVA_OPTS="${JAVA_OPTS:--XX:MaxRAMPercentage=65.0} $GC_LOG"
 DOCKER_OPTS=${DOCKER_OPTS:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 CONNECTORS=${CONNECTORS:-$HERE/connectors}

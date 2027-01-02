@@ -7,16 +7,18 @@
 #   BACKLOG -> start the server -> server ready -> resume the pipeline -> await-writes -> full verify (untimed).
 # Nothing of Tapstate runs during the prewrite, including the source connection's own SRS capture, which a pipeline
 # stop leaves running at 1b8c0e08; any SRS ring that advances during the prewrite makes the run invalid.
-# Timer: server start -> first await-writes poll with BACKLOG more update statements (docs/method.md#timing);
+# Timer: server start -> first await-writes poll with BACKLOG more update statements on the target collection (docs/method.md#timing);
 # the startup (start -> ready -> resume accepted) is reported separately inside it.
 # Evidence: the store's SRS ring bounds with the server down before and after the prewrite, on every await-writes poll
 # (srs-timeline.jsonl) and after the replay,
 # the target mongod's write counters around the replay, the resolved plan parallelism and, with PROFILE=1, a
 # profile of the target db.
-# Writes OUT/LABEL/{summary.json,server.json (image, JVM options, JDK),srs-evidence.json,srs-timeline.jsonl,plan.json,target-writes.json,await-writes.json,
+# Writes OUT/LABEL/{summary.json,server.json (image, JVM options, JDK),gc-*.log (the server's GC logs),gc.json,server.log.gz (the server's full stdout and stderr),srs-store-metrics.json,srs-store.json,bench-lines.txt,bench.json,srs-evidence.json,srs-timeline.jsonl,plan.json,quiet.json,target-writes.json,await-writes.json,
 # verify.json,phases.jsonl,...}; exits 1 when the resolved plan's parallelism and batch are not verified equal to params.env,
 # an SRS ring advanced during the prewrite or by other than BACKLOG during the replay, the server is not ready in time, await-writes times out, verify fails,
-# the store holds no SRS ring or the pipeline has other than one SRS consumer reading COLL only.
+# the store holds no SRS ring or the pipeline has other than one SRS consumer reading COLL only, or the server's SRS
+# store metrics are missing or unreadable after the replay, the pipeline is not RUNNING when they are read, or the GC
+# logs, the server's full output or its benchmark-only lines cannot be copied or read.
 # Environment: SOURCE_URI, STORE_URI, TARGET_URI, TAPSTATE_API, TAPSTATE_CREDS, OUT, MONGOSH
 #   (see rig/params.env); COPYBENCH (default: java $COPYBENCH_JAVA_OPTS -jar <this repo>/harness/target/copybench.jar);
 #   PROFILE=1; TAPSTATE_CONTAINER (default copybench-ts, the name rig/reset-runtime.sh installs).
@@ -33,6 +35,30 @@ PIPE=copy_$LABEL SRC_ID=src_$LABEL TGT_ID=tgt_$LABEL SRC_DB=src_$LABEL TGT_DB=tg
 RUN=$OUT/$LABEL
 [ ! -e "$RUN" ] || { echo "run-copy: $RUN already exists" >&2; exit 2; }
 mkdir -p "$RUN"
+# copy_server_output: into RUN, once, the GC logs of every server JVM this container ran (tapstate/install.sh), the
+# container's full stdout and stderr across those JVMs (server.log.gz) and the benchmark-only lines a patched server
+# prints to stdout (bench-lines.txt, rig/bench_lines.py; empty for an unpatched server). docker cp and docker logs also
+# read a stopped container, so the EXIT trap keeps all three for a run that fails at any step.
+# Each step runs and reports on its own, because errexit does not hold inside a function called from the trap's ||.
+SERVER_OUTPUT_COPIED=
+copy_server_output() {
+  [ -z "$SERVER_OUTPUT_COPIED" ] || return 0
+  SERVER_OUTPUT_COPIED=1
+  rc=0
+  docker cp "$TS_CONTAINER:/var/lib/tapstate/logs" - | tar -x -C "$RUN" --strip-components=1 --wildcards 'logs/gc-*' \
+    || { echo "run-copy: could not copy the GC logs into $RUN" >&2; rc=1; }
+  docker logs "$TS_CONTAINER" > "$RUN/server.log" 2>&1 && gzip "$RUN/server.log" \
+    || { echo "run-copy: could not write the server's full output into $RUN/server.log.gz" >&2; rc=1; }
+  # The patches print to the server's stdout; its stderr is left out.
+  if ! docker logs "$TS_CONTAINER" > "$RUN/server-stdout.tmp" 2> /dev/null \
+      || ! { grep -E '^SRS_(SEQUENCE_GAP|LOAD_COMMANDS|READ_DURABLE|DUPLICATE_APPEND|FORCED_OVERWRITE) ' "$RUN/server-stdout.tmp" \
+          || [ $? = 1 ]; } > "$RUN/bench-lines.txt"; then
+    echo "run-copy: could not read the server's stdout into $RUN/bench-lines.txt" >&2; rc=1
+  fi
+  rm -f "$RUN/server-stdout.tmp"
+  return "$rc"
+}
+trap 'copy_server_output || true' EXIT
 WORKLOAD="--seed $SEED --initial $INITIAL --backlog $BACKLOG --insert-ratio $INSERT_RATIO --update-fields $UPDATE_FIELDS"
 WORKLOAD="$WORKLOAD --write-concern $WRITE_CONCERN --journal $JOURNAL"
 
@@ -85,10 +111,11 @@ TOKEN=$(login) || { echo "run-copy: login returned no token" >&2; exit 1; }
 # RUN/server.json: the server image, the JVM options the running container was started with and its JDK. The base
 # revision is the image's org.opencontainers.image.revision label; a patched image also carries the commit it was built
 # from in io.tapstate.benchmark.patched-commit (README, Running), null when absent. javaVersion is the container's
-# `java -version` output without the JVM's "Picked up ..." lines.
+# `java -version` output without the JVM's "Picked up ..." lines, run with JAVA_TOOL_OPTIONS empty so that it writes no
+# GC log of its own.
 SERVER_CONTAINER=$(docker container inspect "$TS_CONTAINER")
 SERVER_IMAGE=$(docker image inspect "$(docker container inspect -f '{{.Image}}' "$TS_CONTAINER")")
-SERVER_JAVA=$(docker exec "$TS_CONTAINER" java -version 2>&1)
+SERVER_JAVA=$(docker exec -e JAVA_TOOL_OPTIONS= "$TS_CONTAINER" java -version 2>&1)
 SERVER_CONTAINER=$SERVER_CONTAINER SERVER_IMAGE=$SERVER_IMAGE SERVER_JAVA=$SERVER_JAVA python3 - "$RUN" <<'EOF'
 import json, os, sys
 c, i = (json.loads(os.environ[k])[0] for k in ("SERVER_CONTAINER", "SERVER_IMAGE"))
@@ -107,12 +134,12 @@ copybench load "$SRC_URI" "$SRC_DB" load.json
 echo "== connections + pipeline $PIPE"
 # The connection and pipeline documents live in tapstate/pipeline/; ${VAR} placeholders are filled from this
 # script's variables and newlines become \n so each document fits into the JSON drafts below.
-export PIPE SRC_ID TGT_ID SRC_URI TGT_URI COLL WRITE_CONCERN JOURNAL
+export PIPE SRC_ID TGT_ID SRC_URI TGT_URI COLL WRITE_CONCERN JOURNAL SOURCE_BATCH
 render() {
   python3 -c 'import os, string, sys; print(string.Template(open(sys.argv[1]).read()).substitute(os.environ).replace("\n", "\\n"), end="")' \
     "$HERE/../tapstate/pipeline/$1"
 }
-SRC_YML=$(render source.tap.yml)
+SRC_YML=$(render "$SOURCE_TEMPLATE")
 TGT_YML=$(render target.tap.yml)
 PIPE_YML=$(render copy.tap.yml)
 api POST /api/artifacts:apply "{\"drafts\":[{\"source\":\"source.tap.yml\",\"content\":\"$SRC_YML\"},{\"source\":\"target.tap.yml\",\"content\":\"$TGT_YML\"}]}"; echo
@@ -167,22 +194,21 @@ echo "run-copy: snapshot phase drained, the pipeline read the $DRAIN_EVENTS SRS 
 
 # Parallelism assertion, before the timer: GET /api/pipelines/<id>/status carries plan.nodes[] with each node's
 # effective parallelism and batch.maxRecords (PipelineObservationApiTest at 1b8c0e08). The run's plan is fixed
-# by the same pipeline config the resume runs on. Sink nodes are named serve.<...>; the other node is the source.
-# Anything but a plan whose every node matches params.env fails the run.
+# by the same pipeline config the resume runs on. The plan must hold exactly the source node src_<label> and the
+# sink node serve.output, each with the effective parallelism and batch of params.env; anything else fails the run.
+# An access token expires 15 minutes after its login (accessExpiresAt), so each API use after a long wait (here the
+# snapshot and its drain, below the replay) logs in again.
+TOKEN=$(login) || { echo "run-copy: login after the snapshot returned no token" >&2; exit 1; }
 api GET "/api/pipelines/$PIPE/status" > "$RUN/plan.json"
-python3 - "$RUN/plan.json" "$SINK_PARALLELISM" "$SINK_BATCH" "$SOURCE_PARALLELISM" <<'EOF' || {
+python3 - "$RUN/plan.json" "$SRC_ID" "$SOURCE_PARALLELISM" "$SOURCE_BATCH" "$SINK_PARALLELISM" "$SINK_BATCH" <<'EOF' || {
 import json, sys
 plan = json.load(open(sys.argv[1])).get("plan")
-sp, sb, src = (int(v) for v in sys.argv[2:5])
+src_id, src, srcb, sp, sb = sys.argv[2], *(int(v) for v in sys.argv[3:7])
 if not plan or not plan.get("nodes"):
     sys.exit("status carries no plan.nodes")
-bad = []
-for n in plan["nodes"]:
-    eff, batch = n.get("effective"), (n.get("batch") or {}).get("maxRecords")
-    if n["node"].startswith("serve."):
-        if eff != sp or batch != sb: bad.append(f"{n['node']}: effective={eff} batch={batch}, want {sp}/{sb}")
-    elif eff != src: bad.append(f"{n['node']}: effective={eff}, want {src}")
-if bad: sys.exit("mismatch: " + "; ".join(bad))
+got = {n["node"]: [n.get("effective"), (n.get("batch") or {}).get("maxRecords")] for n in plan["nodes"]}
+want = {src_id: [src, srcb], "serve.output": [sp, sb]}
+if got != want: sys.exit(f"mismatch: node -> [effective, batch] {got}, want {want}")
 EOF
   echo "run-copy: parallelism not verified, see $RUN/plan.json" >&2; exit 1; }
 echo "run-copy: parallelism verified (see $RUN/plan.json)"
@@ -217,13 +243,15 @@ EOF
 [ "$(srs_evidence)" = UNCHANGED ] || { echo "run-copy: invalid run, an SRS ring advanced during the prewrite, see $RUN/srs-evidence.json" >&2; exit 1; }
 [ "$SRS_SERVER_DOWN" != '{}' ] || { echo "run-copy: the store holds no SRS ring, see $RUN/srs-evidence.json" >&2; exit 1; }
 
+# The server starts once every database node is as idle as before path A's timer (rig/wait-quiet.sh).
+quiet_point "$RUN"
 # Target-side write counters (rig/lib.sh); PROFILE=1 also profiles the target db.
-BEFORE=$(mongo "$TARGET_URI" "$COUNTERS")
+BEFORE=$(mongo "$TARGET_URI" "$(counters "$TGT_DB.$COLL")")
 [ "$PROFILE" != 1 ] || mongo "$TARGET_URI" "const d = db.getSiblingDB('$TGT_DB'); d.setProfilingLevel(0); d.system.profile.drop();
   d.createCollection('system.profile', {capped: true, size: 1024 * 1024 * 1024}); return d.setProfilingLevel(2).ok;" > /dev/null
 
 echo "== start the Tapstate server, resume"
-# await-writes reads its update-counter baseline, then creates READY; nothing writes to the target until the server
+# await-writes reads its baseline of the target collection's update count, then creates READY; nothing writes to the target until the server
 # is started below, so the baseline holds. On path B every backlog op reaches the target as one update statement
 # (an upsert with $set), so BACKLOG statements mark the end of the replay.
 # Every poll also appends the SRS ring bounds to srs-timeline.jsonl; the rings all live in one cache database.
@@ -233,7 +261,7 @@ if len(dbs) != 1: sys.exit(f"want SRS rings in exactly one cache db, found {sort
 print(dbs.pop())') || { echo "run-copy: no single SRS cache db, see $RUN/srs-evidence.json" >&2; exit 1; }
 READY=$RUN/await-writes.ready
 # shellcheck disable=SC2086
-$COPYBENCH await-writes --uri "$TARGET_URI" --expect-updates "$BACKLOG" --ready-file "$READY" \
+$COPYBENCH await-writes --uri "$TARGET_URI" --ns "$TGT_DB.$COLL" --expect-updates "$BACKLOG" --ready-file "$READY" \
   --timeout-s "$TIMEOUT_S" --poll-ms "$POLL_MS" --store-uri "$STORE_URI" --store-db "$CACHE_DB" \
   --timeline "$RUN/srs-timeline.jsonl" --out "$RUN/await-writes.json" &
 AWAIT_PID=$!
@@ -255,8 +283,27 @@ AWAIT_RC=0
 wait "$AWAIT_PID" || AWAIT_RC=$?
 [ "$AWAIT_RC" = 0 ] || { echo "run-copy: await-writes failed (exit $AWAIT_RC), see $RUN/await-writes.json" >&2; exit 1; }
 MATCH_MS=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["firstMatchEpochMs"])' "$RUN/await-writes.json")
-AFTER=$(mongo "$TARGET_URI" "$COUNTERS")
+AFTER=$(mongo "$TARGET_URI" "$(counters "$TGT_DB.$COLL")")
 SRS_AFTER_REPLAY=$(srs_bounds)
+# The server's SRS store metrics (rig/srs_store_metrics.py), read while the pipeline still runs from an observation
+# stamped METRICS_COLLECTION_MS after the replay ended, so that its metrics collection followed the replay (rig/params.env):
+# the raw response in srs-store-metrics.json, the summary in srs-store.json. Missing facts fail the run once
+# METRICS_TIMEOUT_S has passed.
+TOKEN=$(login) || { echo "run-copy: login after the replay returned no token" >&2; exit 1; }
+METRICS_DEADLINE=$(( $(now_ms) + METRICS_TIMEOUT_S * 1000 ))
+while :; do
+  api GET "/api/pipelines/$PIPE/metrics" > "$RUN/srs-store-metrics.json"
+  MRC=0
+  python3 "$HERE/srs_store_metrics.py" "$((MATCH_MS + METRICS_COLLECTION_MS))" "$RUN/srs-store-metrics.json" \
+    > "$RUN/srs-store.json" || MRC=$?
+  [ "$MRC" = 3 ] || break
+  [ "$(now_ms)" -le "$METRICS_DEADLINE" ] \
+    || { echo "run-copy: no SRS store metrics observed after the replay in $METRICS_TIMEOUT_S s: $(cat "$RUN/srs-store.json")" >&2; exit 1; }
+  sleep 1
+done
+[ "$MRC" = 0 ] || { echo "run-copy: unreadable SRS store metrics, see $RUN/srs-store-metrics.json" >&2; exit 1; }
+api GET "/api/pipelines/$PIPE/status" | grep -q '"state":"RUNNING"' \
+  || { echo "run-copy: pipeline $PIPE was not RUNNING when its SRS store metrics were read" >&2; exit 1; }
 RC=0
 copybench verify "$TGT_URI" "$TGT_DB" verify.json || RC=$?
 
@@ -278,6 +325,11 @@ mongo "$TARGET_URI" "const b = $BEFORE; const a = $AFTER; const delta = {};
 
 srs_evidence "$SRS_AFTER_REPLAY" > /dev/null
 
+# The GC pauses (gc.json) and the benchmark-only lines (bench.json) inside the timer.
+copy_server_output || exit 1
+(cd "$RUN" && python3 "$HERE/gc_summary.py" "$START_MS" "$MATCH_MS" gc-*.log) > "$RUN/gc.json"
+python3 "$HERE/bench_lines.py" "$START_MS" "$MATCH_MS" "$RUN/bench-lines.txt" > "$RUN/bench.json"
+
 # Phase bounds: the load, the untimed prewrite and the timed start + replay (server start -> await-writes first match).
 write_phases "$RUN" load prewrite
 printf '{"phase": "replay", "start": %s, "end": %s}\n' "$START_MS" "$MATCH_MS" >> "$RUN/phases.jsonl"
@@ -298,7 +350,9 @@ cat > "$RUN/summary.json" <<EOF
  "readyToResumeMs": $((RESUME_MS - READY_MS)), "resumeToMatchMs": $((MATCH_MS - RESUME_MS)),
  "timerEnd": "await-writes.json firstMatchEpochMs", "awaitWrites": $(cat "$RUN/await-writes.json"),
  "verify": "$VERIFY", "verifyNote": $COUNTER_NOTE, "srsOk": $SRS_OK, "srsEvidence": "srs-evidence.json",
- "parallelism": {"status": "verified", "sink": $SINK_PARALLELISM, "sinkBatch": $SINK_BATCH, "source": $SOURCE_PARALLELISM},
+ "gc": $(cat "$RUN/gc.json"), "srsStore": $(cat "$RUN/srs-store.json"), "bench": $(cat "$RUN/bench.json"),
+ "parallelism": {"status": "verified", "sink": $SINK_PARALLELISM, "sinkBatch": $SINK_BATCH, "source": $SOURCE_PARALLELISM,
+   "sourceBatch": $SOURCE_BATCH, "sourceTemplate": "$SOURCE_TEMPLATE"},
  "targetWrites": $(cat "$RUN/target-writes.json")}
 EOF
 cat "$RUN/summary.json"
